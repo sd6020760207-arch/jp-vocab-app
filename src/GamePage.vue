@@ -1,5 +1,8 @@
 <script setup>
 import { ref ,onMounted} from 'vue';
+import { useAppStore } from './stores/appStore'
+
+const appStore = useAppStore();
 
 
 // 2) 遊戲狀態
@@ -21,23 +24,13 @@ let skipBtn = ref("跳過（當作答錯丟到最後)");
 let ButtonsDisabled = ref(false);
 let stats = ref("對：0｜錯：0");
 let queueColor = ref("msg");
-let lastWord = ref(null);
 let selectedIndex = ref(null);
 
 const props = defineProps({
   level: Object,
-  saveState: Object
 });//接收傳進來的資料
 
 const emit = defineEmits(["back","prevCard","backCard",]);
-
-let goReviewCard = function(){
-  emit('prevCard', 
-    {lastWord:lastWord.value,
-    queue:queue.value,
-    correctCount:correctCount.value,
-    wrongCount:wrongCount.value});
-}
 
 function speak(text) {
   if(!text) return;
@@ -69,12 +62,20 @@ function shuffle(arr){
 
 //進關卡
 onMounted(()=>{
-  if(props.saveState){
-    restore(props.saveState)//有存檔資料執行restore(props.saveState)跑讀檔函式
+  if(appStore.gameState){
+    restore(appStore.gameState)//有存檔資料執行restore(props.saveState)跑讀檔函式
   }else{
     restart();//沒存檔資料執行restart()重頭開始
   }
 });
+
+let goReviewCard = function(){
+  appStore.backCard({
+    lastWord : appStore.lastWord,
+    queue : queue.value,
+    correctCount : correctCount.value,
+    wrongCount : wrongCount.value})
+}
 
 //題目生成器
 let generateQuestions = function(words){
@@ -112,7 +113,7 @@ let generateQuestions = function(words){
 }
 
 function pickWrongZh(correctZh){
-      const pool = props.level.words
+      const pool = appStore.selectedLevel.words
         .map(w => w.zh)
         .filter(zh => zh !== correctZh);
       const shuffled = shuffle(pool);
@@ -120,7 +121,7 @@ function pickWrongZh(correctZh){
     }//把正確的中文拿走，剩下的洗牌留第0個第1個
     
 function pickWrongJp(correctJp){
-  const pool = props.level.words
+  const pool = appStore.selectedLevel.words
     .map(w => w.jp)
     .filter(jp => jp !== correctJp);
 
@@ -189,7 +190,7 @@ function render(){
 
         const correctItem = queue.value.shift();
         speak(correctItem.word.jp);
-        lastWord.value = correctItem.word;
+        appStore.lastWord = correctItem.word;
         correctCount.value++;
         msg.value = "✅ 對了。下一題。";
         queueColor.value = "ok"
@@ -202,12 +203,12 @@ function render(){
         wrongCount.value++;
         // 答錯：把題目移到隊尾
         const wrongItem = queue.value.shift();
-        lastWord.value = wrongItem.word;
-        console.log(lastWord.value);
+        appStore.lastWord = wrongItem.word;
         queue.value.push(wrongItem);
         msg.value = "❌ 錯。它去隊尾排隊，等等再來煩你。";
         queueColor.value = "ng"
         ButtonsDisabled.value = true;
+
         setTimeout(goReviewCard, 1150);
       }
       stats.value = `對：${correctCount.value}｜錯：${wrongCount.value}`;}
@@ -218,7 +219,7 @@ function render(){
       if(queue.value.length === 0) return;
       wrongCount.value++;
       const item = queue.value.shift();
-      lastWord.value = item.word;
+      appStore.lastWord = item.word;
       queue.value.push(item);
       msg.value = "⏭️ 跳過。它去後面等你。";
       queueColor.value = "ng"
@@ -229,13 +230,13 @@ function render(){
 
 let restart=function(){
   // 初始化一輪：把 10 題洗牌放進 queue
-  if(!props.level)return;//防bug如果沒有關卡資料先停住
+  if(!appStore.selectedLevel)return;//防bug如果沒有關卡資料先停住
   
-  queue.value = generateQuestions(props.level.words);
+  queue.value = generateQuestions(appStore.selectedLevel.words);
   //props.level.words就是10個單字的各屬性，生成30題10個單子每個單式三種類形
   //queue.value就會是一個陣列有30個物件每個物件就是一提的資料
   
-  total.value = props.level.words.length * 3;
+  total.value = appStore.selectedLevel.words.length * 3;
   //10個單字*3是三種類型共30題，total.value主要顯示介面而已
   
   correctCount.value = 0;//答對題數歸0
@@ -248,10 +249,10 @@ let restart=function(){
 
 let restore = function(saveState){
   queue.value = saveState.queue;
-  total.value = props.level.words.length * 3;
+  total.value = appStore.selectedLevel.words.length * 3;
   correctCount.value = saveState.correctCount;
   wrongCount.value = saveState.wrongCount;
-  lastWord.value = saveState.lastWord;
+  appStore.lastWord = saveState.lastWord;
 
   render();
 }
@@ -262,7 +263,7 @@ let restore = function(saveState){
   <nav>
     <div class="card">
       <div class="card-header">
-        <button class="back-icon-btn" @click="emit('back')">
+        <button class="back-icon-btn" @click="appStore.backMenu">
           ←
         </button>
 
@@ -307,9 +308,8 @@ let restore = function(saveState){
 
         <div class="footer">
           <button 
-          @click="goReviewCard"
-           :disabled="queue.length === 0 || !lastWord">
-          {{ !lastWord?'上一個單字':'上一個 | '+lastWord.jp }}</button>
+          @click="goReviewCard" :disabled="queue.length === 0 || !appStore.lastWord">
+          {{ !appStore.lastWord?'上一個單字':'上一個 | '+appStore.lastWord.jp }}</button>
           <button :disabled="ButtonsDisabled" @click="skip">{{ skipBtn }}</button>
         </div>
       </div>

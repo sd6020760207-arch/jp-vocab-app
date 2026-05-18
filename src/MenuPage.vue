@@ -1,11 +1,7 @@
 <script setup>
 import { ref ,onMounted} from 'vue';
-
-const props = defineProps({
-    levels: Array
-});//接收傳進來的資料
-
-const emit = defineEmits(["start"]);
+import { useAppStore } from './stores/appStore';
+const appStore = useAppStore();
 
 </script>
 
@@ -17,10 +13,10 @@ const emit = defineEmits(["start"]);
 
       <div class="level-list">
         <button
-          v-for="level in props.levels"
+          v-for="level in appStore.levels"
           :key="level.id"
           class="level-btn"
-          @click="emit('start',level)"
+          @click = appStore.startLevel(level)
         >
           {{ level.title }}
         </button>

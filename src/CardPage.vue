@@ -1,15 +1,13 @@
 <script setup>
 import { ref,onMounted, watch } from 'vue';
+import { useAppStore } from './stores/appStore'
+
+const appStore = useAppStore();
 
 let index = ref(0); //第幾張卡
 let sentenceZh = ref(false);
-const emit = defineEmits(["back","startGame","backGame",]);
+const emit = defineEmits(["back"]);
 
-const props = defineProps({
-    level: Object,
-    lastWord: Object,
-    cardState: String
-});//接收傳進來的資料
 
 function speak(text) {
   if(!text) return;
@@ -25,14 +23,14 @@ function speak(text) {
 }
 
 onMounted(() => {
-  if (props.lastWord) {
+  if (appStore.lastWord) {
     index.value =
-    props.level.words.findIndex(
-      w => w.jp === props.lastWord.jp
+    appStore.selectedLevel.words.findIndex(
+      w => w.jp === appStore.lastWord.jp
     );
   }
 
-  speak(props.level.words[index.value].jp);
+  speak(appStore.selectedLevel.words[index.value].jp);
 }
 );
 
@@ -52,12 +50,12 @@ let sentenceSwitch = function(){
 }
 
 let next = function(){
-  if(index.value < props.level.words.length - 1){
+  if(index.value < appStore.selectedLevel.words.length - 1){
     index.value++
   };
   sentenceZh.value = false;
   playSound("/sounds/button.mp3");
-  speak(props.level.words[index.value].jp);
+  speak(appStore.selectedLevel.words[index.value].jp);
 };
 
 let prev = function(){
@@ -66,7 +64,7 @@ let prev = function(){
   };
   sentenceZh.value = false;
   playSound("/sounds/button.mp3");
-  speak(props.level.words[index.value].jp);
+  speak(appStore.selectedLevel.words[index.value].jp);
 };
 
 </script>
@@ -74,7 +72,7 @@ let prev = function(){
 <template>
   <div class="card">
     <div class="card-header">
-      <button class="back-icon-btn" @click="emit('back')">
+      <button class="back-icon-btn" @click="appStore.backMenu">
         ←
       </button>
 
@@ -85,23 +83,23 @@ let prev = function(){
   
     <div class="card-body">
       <div class="top">
-        第 {{ index + 1 }} / {{ props.level.words.length }}
+        第 {{ index + 1 }} / {{ appStore.selectedLevel.words.length }}
       </div>
 
       <div class="jp">
-        {{ props.level.words[index].jp }}
+        {{ appStore.selectedLevel.words[index].jp }}
       </div>
 
       <div class="hiragana">
-        {{ '['+props.level.words[index].hiragana+']' }}
+        {{ '['+appStore.selectedLevel.words[index].hiragana+']' }}
       </div>
 
       <div class="annotation">
-        <span class="pos">{{ props.level.words[index].pos }}</span>
-        <span class="zh">{{ props.level.words[index].zh }}</span>
+        <span class="pos">{{ appStore.selectedLevel.words[index].pos }}</span>
+        <span class="zh">{{ appStore.selectedLevel.words[index].zh }}</span>
       </div>
 
-      <button @click="speak(props.level.words[index].jp)"
+      <button @click="speak(appStore.selectedLevel.words[index].jp)"
        class="sound-btn">
         🔊 
       </button>
@@ -109,10 +107,10 @@ let prev = function(){
       <div class="sentenceBack">
         <div class="sentence-line">
           <span class="sentence-text">
-            {{ props.level.words[index].sentence }}
+            {{ appStore.selectedLevel.words[index].sentence }}
           </span>
           <button
-          @click="speak(props.level.words[index].sentence)"
+          @click="speak(appStore.selectedLevel.words[index].sentence)"
           class="sound-btn2"
           >
           🔊
@@ -120,7 +118,7 @@ let prev = function(){
         </div>
         <div class="sentence-line">
           <span class="sentence-text">
-            {{sentenceZh === true? props.level.words[index].sentenceZh:'---[中文翻譯]---' }}
+            {{sentenceZh === true? appStore.selectedLevel.words[index].sentenceZh:'---[中文翻譯]---' }}
           </span>
           <button
           @click="sentenceSwitch"
@@ -131,23 +129,23 @@ let prev = function(){
         </div>
       </div>
 
-      <div  class="buttons" v-if="props.cardState === 'study'">
+      <div  class="buttons" v-if="appStore.mode === 'study'">
         <button 
         :disabled="index===0" 
         @click="prev" 
         >上一個</button>
         <button 
-        @click="index < props.level.words.length - 1?next():emit('startGame')"
-        >{{index < props.level.words.length - 1?'下一個':'開始測驗'}}</button>
+        @click="index < appStore.selectedLevel.words.length - 1?next():appStore.startGame()"
+        >{{index < appStore.selectedLevel.words.length - 1?'下一個':'開始測驗'}}</button>
       </div>
 
       <button 
-      @click="emit('startGame')"
-      v-if="props.cardState === 'study'"
+      @click="appStore.startGame()"
+      v-if="appStore.mode === 'study'"
       >跳過單字卡直接開始</button>
       <button 
-      @click="emit('backGame')"
-      v-if="props.cardState === 'review'"
+      @click="appStore.page='game'"
+      v-if="appStore.mode === 'review'"
       >繼續</button>
     </div>
   </div>
