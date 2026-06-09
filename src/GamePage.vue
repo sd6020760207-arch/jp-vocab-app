@@ -233,6 +233,7 @@ let restart=function(){
   if(!appStore.selectedLevel)return;//防bug如果沒有關卡資料先停住
   
   queue.value = generateQuestions(appStore.selectedLevel.words);
+  console.log(queue.value[0].type);
   //props.level.words就是10個單字的各屬性，生成30題10個單子每個單式三種類形
   //queue.value就會是一個陣列有30個物件每個物件就是一提的資料
   
@@ -260,203 +261,510 @@ let restore = function(saveState){
 </script>
 
 <template>
-  <nav>
-    <div class="card">
-      <div class="card-header">
-        <button class="back-icon-btn" @click="appStore.backMenu">
-          ←
-        </button>
+  <div class="game-page">
+    <!-- 頂部 -->
+    <header class="game-header">
+      <button class="header-icon" @click="appStore.backMenu">×</button>
 
-        <div class="header-right">
-          <!-- 先留白，以後可以放 icon 或按鈕 -->
-        </div>
+      <div class="header-title">
+        <div class="level-title">地塊 61</div>
+        <div class="level-subtitle">Lv.3</div>
       </div>
 
-      <div class="card-body">
-        <div class="topbar">
-          <div>{{ progress }}</div>
-          <div>{{ stats }}</div>
-        </div>
+      <button class="header-icon music-icon">♫</button>
+    </header>
 
-        <div class="jp">{{ question }}</div>
-        <div class="hint">選出正確的答案（答錯會被丟到最後再來一次）</div>
+    <!-- 進度條 -->
+    <div class="progress-row">
+      <div class="progress-track">
+        <div class="progress-fill"></div>
+      </div>
+      <span class="progress-text">{{ progress }}</span>
+    </div>
 
-        <div class="options">
-          <button :disabled="ButtonsDisabled" 
-          class="choice" 
+    <!-- 題目卡 -->
+    <main class="quiz-card">
+      <div class="card-top">
+        <button class="bookmark-btn">♡</button>
+        <button class="sound-btn" @click="speak(question)">🔊</button>
+      </div>
+
+      <div class="question-area">
+        <div class="question-text"
+        :class="{sentence:current && current.type === 'fill'}"
+        >{{ question }}</div>
+        <div class="question-type">請選擇最適合的答案</div>
+      </div>
+
+      <div class="divider-row">
+        <span></span>
+        <p>三選一測驗</p>
+        <span></span>
+      </div>
+
+      <div class="options">
+        <button
+          :disabled="ButtonsDisabled"
+          class="choice"
           :class="{
-            correct : selectedIndex !== null && correctIndex === 0,
-            wrong : selectedIndex === 0 && correctIndex !== 0
+            correct: selectedIndex !== null && correctIndex === 0,
+            wrong: selectedIndex === 0 && correctIndex !== 0
           }"
           @click="pick(0)"
-          >{{ c0 }}</button>
-          <button :disabled="ButtonsDisabled" 
-          class="choice" 
-          :class="{
-            correct : selectedIndex !== null && correctIndex === 1,
-            wrong : selectedIndex === 1 && correctIndex !== 1}"
-          @click="pick(1)">{{ c1 }}</button>
-          <button :disabled="ButtonsDisabled" 
-          class="choice" 
-          :class="{
-            correct : selectedIndex !== null && correctIndex === 2,
-            wrong : selectedIndex === 2 && correctIndex !== 2}"
-          @click="pick(2)">{{ c2 }}</button>
-        </div>
+        >
+          {{ c0.replace('A. ', '') }}
+        </button>
 
-        <div :class="queueColor">{{ msg }}</div>
+        <button
+          :disabled="ButtonsDisabled"
+          class="choice"
+          :class="{
+            correct: selectedIndex !== null && correctIndex === 1,
+            wrong: selectedIndex === 1 && correctIndex !== 1
+          }"
+          @click="pick(1)"
+        >
+          {{ c1.replace('B. ', '') }}
+        </button>
 
-        <div class="footer">
-          <button 
-          @click="goReviewCard" :disabled="queue.length === 0 || !appStore.lastWord">
-          {{ !appStore.lastWord?'上一個單字':'上一個 | '+appStore.lastWord.jp }}</button>
-          <button :disabled="ButtonsDisabled" @click="skip">{{ skipBtn }}</button>
+        <button
+          :disabled="ButtonsDisabled"
+          class="choice"
+          :class="{
+            correct: selectedIndex !== null && correctIndex === 2,
+            wrong: selectedIndex === 2 && correctIndex !== 2
+          }"
+          @click="pick(2)"
+        >
+          {{ c2.replace('C. ', '') }}
+        </button>
+      </div>
+
+      <div :class="['message', queueColor]">
+        {{ msg || '答錯會回到單字卡複習，這就是知識的復仇。' }}
+      </div>
+    </main>
+
+    <!-- 狸貓提示區，先用 emoji 當佔位 -->
+    <section class="mascot-area">
+      <div class="tanuki">🦝</div>
+      <div class="talk-bubble">
+        {{ appStore.lastWord ? '上一個：' + appStore.lastWord.jp : '這題我先放著～' }}
+      </div>
+      <div class="stone-light">🏮</div>
+    </section>
+
+    <!-- 底部狀態卡 -->
+    <section class="bottom-status">
+      <div class="status-item">
+        <div class="status-icon">🌳</div>
+        <div>
+          <span>村莊等級</span>
+          <strong>Lv.3</strong>
         </div>
       </div>
-    </div>
-  </nav>
+
+      <div class="status-item">
+        <div class="status-icon">🪙</div>
+        <div>
+          <span>答題狀態</span>
+          <strong>{{ stats }}</strong>
+        </div>
+      </div>
+
+      <div class="status-item">
+        <div class="status-icon">🏠</div>
+        <div>
+          <span>小屋進度</span>
+          <strong>45%</strong>
+        </div>
+      </div>
+    </section>
+
+    <!-- 底部操作 -->
+    <footer class="game-footer">
+      <button
+        class="footer-btn"
+        @click="goReviewCard"
+        :disabled="queue.length === 0 || !appStore.lastWord"
+      >
+        {{ !appStore.lastWord ? '上一個單字' : '上一個｜' + appStore.lastWord.jp }}
+      </button>
+
+      <button
+        class="footer-btn"
+        :disabled="ButtonsDisabled"
+        @click="skip"
+      >
+        {{ skipBtn }}
+      </button>
+    </footer>
+  </div>
 </template>
 <style scoped>
-nav {
+.game-page {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
   font-family: Arial, "Noto Sans TC", sans-serif;
-  max-width: 720px;
-  margin: 24px auto;
-  padding: 0 16px;
-  line-height: 1.6;
+  background:
+    radial-gradient(circle at 10% 10%, rgba(190, 170, 120, 0.16), transparent 26%),
+    radial-gradient(circle at 95% 70%, rgba(250, 170, 185, 0.2), transparent 24%),
+    linear-gradient(180deg, #fffdf8 0%, #fbfaf6 58%, #f6efe4 100%);
+  padding: 18px 18px 18px;
+  box-sizing: border-box;
 }
 
-.card {
-  border: 1px solid #ddd;
-  border-radius: 16px;
-  background: #fff;
+/* 淡淡鳥居 */
+.game-page::before {
+  content: "⛩";
+  position: absolute;
+  left: 18px;
+  top: 72px;
+  font-size: 58px;
+  opacity: 0.13;
+}
+
+/* 右側竹葉感 */
+.game-page::after {
+  content: "🎋";
+  position: absolute;
+  right: 8px;
+  top: 78px;
+  font-size: 54px;
+  opacity: 0.18;
+}
+
+/* 頂部 */
+.game-header {
+  position: relative;
+  z-index: 2;
+  height: 72px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.header-icon {
+  width: 42px;
+  height: 42px;
+  border: none;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.78);
+  color: #555;
+  font-size: 30px;
+  line-height: 1;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+  cursor: pointer;
+}
+
+.music-icon {
+  font-size: 30px;
+  color: #666;
+}
+
+.header-title {
+  text-align: center;
+  color: #333;
+}
+
+.level-title {
+  font-size: 24px;
+  letter-spacing: 2px;
+  margin-top: 3px;
+}
+
+.level-subtitle {
+  font-size: 14px;
+  color: #888;
+  margin-top: 2px;
+}
+
+/* 進度 */
+.progress-row {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 18px 16px;
+}
+
+.progress-track {
+  flex: 1;
+  height: 8px;
+  border-radius: 999px;
+  background: rgba(220, 220, 215, 0.8);
   overflow: hidden;
 }
 
-.card-header {
-  height: 60px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0 16px;
-  border-bottom: 2px solid #ddd;
-  background: #fff;
+.progress-fill {
+  width: 42%;
+  height: 100%;
+  border-radius: 999px;
+  background: #f2c84b;
 }
 
-.back-icon-btn {
-  width: 40px;
-  height: 40px;
+.progress-text {
+  min-width: 44px;
+  font-size: 13px;
+  color: #b69b38;
+}
+
+/* 主卡片 */
+.quiz-card {
+  position: relative;
+  z-index: 2;
+  height: 410px;
+  background: rgba(255, 255, 255, 0.82);
+  border: 1px solid rgba(220, 220, 220, 0.88);
+  border-radius: 26px;
+  box-shadow: 0 10px 32px rgba(0, 0, 0, 0.08);
+  padding: 18px 18px 20px;
+  box-sizing: border-box;
+}
+
+.card-top {
+  height: 34px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.bookmark-btn {
+  width: 34px;
+  height: 34px;
   border: none;
   background: transparent;
-  font-size: 24px;
+  color: #888;
+  font-size: 28px;
   cursor: pointer;
-  padding: 0;
-  margin-bottom: 0;
 }
 
-.back-icon-btn:hover {
-  background: #f0f0f0;
+.sound-btn {
+  width: 42px;
+  height: 42px;
+  border: none;
   border-radius: 50%;
+  background: rgba(238, 238, 238, 0.92);
+  color: #777;
+  font-size: 18px;
+  cursor: pointer;
 }
 
-.header-right {
-  width: 40px;
-  height: 40px;
+/* 題目區 */
+.question-area {
+  text-align: center;
+  margin: 30px 0 20px;
 }
 
-.card-body {
-  padding: 16px;
+.question-text {
+  font-size: 38px;
+  font-weight: 500;
+  color: #3d352f;
+  line-height: 1.25;
+  min-height: 48px;
 }
 
-.topbar {
+.question-text.sentence {
+  font-size: 18px;
+  font-weight: 500;
+  color: #3d352f;
+  line-height: 1.25;
+  min-height: 48px;
+}
+
+.question-type {
+  margin-top: 10px;
+  font-size: 15px;
+  color: #888;
+}
+
+.divider-row {
   display: flex;
-  justify-content: space-between;
-  gap: 12px;
   align-items: center;
-  margin-bottom: 12px;
-  font-size: 14px;
-  color: #444;
+  gap: 12px;
+  margin: 16px 0 14px;
 }
 
-.jp {
-  font-size: 36px;
-  font-weight: 700;
-  text-align: center;
-  margin: 18px 0 8px;
+.divider-row span {
+  flex: 1;
+  height: 1px;
+  background: #e0ded8;
 }
 
-.hint {
-  text-align: center;
-  color: #666;
-  font-size: 14px;
-  margin-bottom: 18px;
+.divider-row p {
+  margin: 0;
+  font-size: 13px;
+  color: #8a8178;
 }
 
+/* 選項 */
 .options {
   display: grid;
-  gap: 10px;
+  gap: 12px;
 }
 
-button.choice {
+.choice {
   width: 100%;
-  padding: 12px 14px;
-  border-radius: 10px;
-  border: 1px solid #ccc;
-  background: #fff;
+  height: 52px;
+  border-radius: 14px;
+  border: 1px solid #e1e1e1;
+  background: rgba(255, 255, 255, 0.92);
+  color: #222;
+  font-size: 20px;
+  text-align: center;
   cursor: pointer;
-  font-size: 16px;
-  text-align: left;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.04);
 }
 
-button.choice:disabled {
-  cursor: not-allowed;
-  opacity: 0.7;
+.choice:hover {
+  background: #f8f8f8;
 }
 
-.msg {
-  margin-top: 12px;
-  font-size: 14px;
-  min-height: 22px;
-}
-
-.ok {
-  color: #0a7a0a;
-}
-
-.ng {
-  color: #b00020;
-}
-
-.footer {
-  display: flex;
-  gap: 10px;
-  margin-top: 14px;
-}
-
-.footer button {
-  padding: 10px 12px;
-  border-radius: 10px;
-  border: 1px solid #ccc;
-  background: #f7f7f7;
-  cursor: pointer;
-  font-size: 14px;
-}
-
-.footer button:disabled {
-  opacity: 0.6;
+.choice:disabled {
+  opacity: 0.8;
   cursor: not-allowed;
 }
 
-button.choice.correct {
+/* 答題回饋 */
+.choice.correct {
   background: #e8f6f7;
   border-color: #55aaa7;
   color: #0d80a6;
   font-weight: 700;
 }
 
-button.choice.wrong {
+.choice.wrong {
   background: #f7e8e8;
   border-color: #aa5555;
   color: #a60d0d;
   font-weight: 700;
+}
+
+.message {
+  min-height: 24px;
+  margin-top: 14px;
+  text-align: center;
+  font-size: 13px;
+  color: #777;
+}
+
+.message.ok {
+  color: #0a7a0a;
+}
+
+.message.ng {
+  color: #b00020;
+}
+
+/* 狸貓提示 */
+.mascot-area {
+  position: relative;
+  z-index: 3;
+  height: 92px;
+  margin-top: -4px;
+}
+
+.tanuki {
+  position: absolute;
+  left: 4px;
+  bottom: 0;
+  font-size: 58px;
+  line-height: 1;
+}
+
+.talk-bubble {
+  position: absolute;
+  left: 82px;
+  bottom: 22px;
+  max-width: 190px;
+  background: rgba(255, 255, 255, 0.88);
+  border-radius: 999px;
+  padding: 11px 16px;
+  color: #5f5650;
+  font-size: 14px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.stone-light {
+  position: absolute;
+  right: 16px;
+  bottom: 8px;
+  font-size: 48px;
+  opacity: 0.9;
+}
+
+/* 底部狀態 */
+.bottom-status {
+  position: relative;
+  z-index: 4;
+  height: 68px;
+  margin-top: -4px;
+  background: rgba(255, 255, 255, 0.92);
+  border-radius: 24px;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.12);
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  align-items: center;
+  padding: 0 12px;
+  box-sizing: border-box;
+}
+
+.status-item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+}
+
+.status-icon {
+  font-size: 24px;
+}
+
+.status-item span {
+  display: block;
+  color: #777;
+  font-size: 11px;
+}
+
+.status-item strong {
+  display: block;
+  color: #3d352f;
+  font-size: 14px;
+  line-height: 1.2;
+}
+
+/* 底部操作 */
+.game-footer {
+  position: absolute;
+  z-index: 5;
+  left: 18px;
+  right: 18px;
+  bottom: 14px;
+  display: flex;
+  gap: 10px;
+}
+
+.footer-btn {
+  flex: 1;
+  height: 44px;
+  border: none;
+  border-radius: 999px;
+  background: rgba(205, 226, 155, 0.96);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 5px 16px rgba(0, 0, 0, 0.08);
+}
+
+.footer-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
 }
 </style>

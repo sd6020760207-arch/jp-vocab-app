@@ -9,41 +9,74 @@ export const useAppStore = defineStore('app', () => {
   let reviewWord = ref(null);//儲存上一個關卡的單字
   let gameState = ref(null);//遊戲暫停後狀態
   let lastWord = ref(null);
+  let wordDetailList = ref([]);//單字總表的單字資料
+  let wordDetailIndex = ref(0);//單字總表的單字卡位置
+  let selectedJlpt = ref("N5");//村莊關卡
+
+
+  async function changeJlpt(jlpt) {
+    selectedJlpt.value = jlpt//選擇的村莊等級
+
+    const response = await fetch(`/dist/${jlpt}.json`)//抓選擇的村莊API
+    const data = await response.json()//整理成json
+
+    levels.value = data.levels//傳進去levels給畫面做渲染
+
+    page.value = 'menu'//版面切到主選單
+}
 
 
   let backCard = function(payload){
-  page.value = "card"
-  reviewWord.value = payload.lastWord;
-  mode.value = "review"
-  gameState.value = payload;
+    page.value = "card"
+    reviewWord.value = payload.lastWord;
+    mode.value = "review"
+    gameState.value = payload;
 }
 
   let backMenu = function(){
-  page.value = 'menu'
-  reviewWord.value = null;
-  mode.value = null;
-  gameState.value = null;
-  lastWord.value = null;
+    page.value = 'menu'
+    reviewWord.value = null;
+    mode.value = null;
+    gameState.value = null;
+    lastWord.value = null;
 } 
 
   let startGame = function(){
-  playSound("/sounds/button.mp3");
-  page.value='game';
+    playSound("/sounds/button.mp3");
+    page.value='game';
 }
   function playSound(src) {
-  const audio = new Audio(src);
-  audio.volume = 0.3;
-  audio.play();
+    const audio = new Audio(src);
+    audio.volume = 0.3;
+    audio.play();
 }//播放音效
   //Menu選了關卡後會回傳關卡物件進去跑這個涵式
+  
   let startLevel = function(level){
-  selectedLevel.value = level;//選擇的關卡資料傳到selectedLevel.value
-  page.value = "card";//頁面ID切斷成page
-  mode.value = "study"//選擇關卡後的單字卡要能上下切換
-  playSound("/sounds/button.mp3");
+    selectedLevel.value = level;//選擇的關卡資料傳到selectedLevel.value
+    page.value = "card";//頁面ID切斷成page
+    mode.value = "study"//選擇關卡後的單字卡要能上下切換
+    playSound("/sounds/button.mp3");
 };
 
+  function wordList(){
+    page.value = "wordList"
+  }
+
+  let openWordDetail = function(list, index) {
+    wordDetailList.value = list
+    //這裡會接收到allWords的陣列資料
+    //格式是陣列裡面包了所有單字
+    wordDetailIndex.value = index
+    //這裡會接收到是第幾個單子抓出位置
+    page.value = 'wordDetail'
+    //切換到單字總表的單字卡
+}
+
+
   return { 
-    page, levels, selectedLevel, mode, reviewWord, gameState, lastWord,
-    startLevel, startGame, backMenu, backCard}
+    page, levels, selectedLevel, mode, reviewWord, gameState,
+    lastWord, wordDetailList, wordDetailIndex, selectedJlpt,
+    startLevel, startGame, backMenu, backCard, 
+    wordList,openWordDetail, changeJlpt}
 })

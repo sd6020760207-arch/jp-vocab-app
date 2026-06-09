@@ -70,275 +70,571 @@ let prev = function(){
 </script>
 
 <template>
-  <div class="card">
-    <div class="card-header">
-      <button class="back-icon-btn" @click="appStore.backMenu">
-        ←
-      </button>
+  <div class="card-page">
+    <!-- 頂部 -->
+    <header class="card-header">
+      <button class="header-icon" @click="appStore.backMenu">×</button>
 
-      <div class="header-right">
-        <!-- 先留白，以後可以放按鈕或 icon -->
+
+      <div class="header-title">
+        <div class="level-title">地塊學習</div>
+        <div class="level-subtitle">Lv.3</div>
       </div>
+
+
+      <button
+        class="header-icon music-icon"
+        @click="speak(appStore.selectedLevel.words[index].jp)"
+      >
+        ♫
+      </button>
+    </header>
+
+
+    <!-- 進度條 -->
+    <div class="progress-row">
+      <div class="progress-track">
+        <div
+          class="progress-fill"
+          :style="{ width: ((index + 1) / appStore.selectedLevel.words.length * 100) + '%' }"
+        ></div>
+      </div>
+
+
+      <span class="progress-text">
+        {{ index + 1 }} / {{ appStore.selectedLevel.words.length }}
+      </span>
     </div>
-  
-    <div class="card-body">
-      <div class="top">
-        第 {{ index + 1 }} / {{ appStore.selectedLevel.words.length }}
+
+
+    <!-- 單字卡 -->
+    <main class="study-card">
+      <div class="card-top">
+        <button class="bookmark-btn">♡</button>
+
+
+        <button
+          class="sound-btn"
+          @click="speak(appStore.selectedLevel.words[index].jp)"
+        >
+          🔊
+        </button>
       </div>
 
-      <div class="jp">
-        {{ appStore.selectedLevel.words[index].jp }}
+
+      <section class="word-area">
+        <div class="jp-word">
+          {{ appStore.selectedLevel.words[index].jp }}
+        </div>
+
+
+        <div class="hiragana">
+          {{ appStore.selectedLevel.words[index].hiragana }}
+        </div>
+
+
+        <div class="tag-row">
+          <span class="pos-tag">
+            {{ appStore.selectedLevel.words[index].pos }}
+          </span>
+
+
+          <span class="meaning">
+            {{ appStore.selectedLevel.words[index].zh }}
+          </span>
+        </div>
+      </section>
+
+
+      <div class="divider-row">
+        <span></span>
+        <p>例句練習</p>
+        <span></span>
       </div>
 
-      <div class="hiragana">
-        {{ '['+appStore.selectedLevel.words[index].hiragana+']' }}
-      </div>
 
-      <div class="annotation">
-        <span class="pos">{{ appStore.selectedLevel.words[index].pos }}</span>
-        <span class="zh">{{ appStore.selectedLevel.words[index].zh }}</span>
-      </div>
-
-      <button @click="speak(appStore.selectedLevel.words[index].jp)"
-       class="sound-btn">
-        🔊 
-      </button>
-
-      <div class="sentenceBack">
+      <section class="sentence-box">
         <div class="sentence-line">
           <span class="sentence-text">
             {{ appStore.selectedLevel.words[index].sentence }}
           </span>
+
+
           <button
-          @click="speak(appStore.selectedLevel.words[index].sentence)"
-          class="sound-btn2"
+            class="mini-sound"
+            @click="speak(appStore.selectedLevel.words[index].sentence)"
           >
-          🔊
+            🔊
           </button>
         </div>
-        <div class="sentence-line">
+
+
+        <div class="sentence-line translation-line">
           <span class="sentence-text">
-            {{sentenceZh === true? appStore.selectedLevel.words[index].sentenceZh:'---[中文翻譯]---' }}
+            {{ sentenceZh ? appStore.selectedLevel.words[index].sentenceZh : '--- 中文翻譯 ---' }}
           </span>
+
+
           <button
-          @click="sentenceSwitch"
-          class="sound-btn2"
+            class="mini-toggle"
+            @click="sentenceSwitch"
           >
-          {{ sentenceZh === true ?'關':'開'}}
+            {{ sentenceZh ? '開' : '關' }}
           </button>
         </div>
+      </section>
+    </main>
+
+
+    <!-- 狸貓提示 -->
+    <section class="mascot-area">
+      <div class="tanuki">🦝</div>
+
+
+      <div class="talk-bubble">
+        {{ appStore.mode === 'review' ? '剛剛那題再看一下～' : '先把單字看熟吧～' }}
       </div>
 
-      <div  class="buttons" v-if="appStore.mode === 'study'">
-        <button 
-        :disabled="index===0" 
-        @click="prev" 
-        >上一個</button>
-        <button 
-        @click="index < appStore.selectedLevel.words.length - 1?next():appStore.startGame()"
-        >{{index < appStore.selectedLevel.words.length - 1?'下一個':'開始測驗'}}</button>
-      </div>
 
-      <button 
-      @click="appStore.startGame()"
+      <div class="stone-light">🏮</div>
+    </section>
+
+
+    <!-- 底部操作 -->
+    <footer class="card-footer" v-if="appStore.mode === 'study'">
+      <button
+        class="footer-btn ghost"
+        :disabled="index === 0"
+        @click="prev"
+      >
+        上一個
+      </button>
+
+
+      <button
+        class="footer-btn primary"
+        @click="index < appStore.selectedLevel.words.length - 1 ? next() : appStore.startGame()"
+      >
+        {{ index < appStore.selectedLevel.words.length - 1 ? '下一個' : '開始測驗' }}
+      </button>
+    </footer>
+
+
+    <footer class="card-footer" v-if="appStore.mode === 'review'">
+      <button
+        class="footer-btn ghost"
+        @click="appStore.backMenu"
+      >
+        回主選單
+      </button>
+
+
+      <button
+        class="footer-btn primary"
+        @click="appStore.page = 'game'"
+      >
+        繼續測驗
+      </button>
+    </footer>
+
+
+    <button
+      class="skip-btn"
       v-if="appStore.mode === 'study'"
-      >跳過單字卡直接開始</button>
-      <button 
-      @click="appStore.page='game'"
-      v-if="appStore.mode === 'review'"
-      >繼續</button>
-    </div>
+      @click="appStore.startGame()"
+    >
+      跳過單字卡，直接開始測驗
+    </button>
   </div>
 </template>
+
+
 <style scoped>
-.card {
+.card-page {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
   font-family: Arial, "Noto Sans TC", sans-serif;
-  max-width: 720px;
-  margin: 24px auto;
-  border: 1px solid #ddd;
-  border-radius: 16px;
-  background: #fff;
+  background:
+    radial-gradient(circle at 8% 10%, rgba(190, 170, 120, 0.14), transparent 26%),
+    radial-gradient(circle at 95% 70%, rgba(250, 170, 185, 0.2), transparent 24%),
+    linear-gradient(180deg, #fffdf8 0%, #fbfaf6 58%, #f6efe4 100%);
+  padding: 18px 18px 18px;
+  box-sizing: border-box;
+}
+
+
+/* 淡淡鳥居 */
+.card-page::before {
+  content: "⛩";
+  position: absolute;
+  left: 16px;
+  top: 76px;
+  font-size: 58px;
+  opacity: 0.13;
+}
+
+
+/* 右側竹葉 */
+.card-page::after {
+  content: "🎋";
+  position: absolute;
+  right: 8px;
+  top: 78px;
+  font-size: 54px;
+  opacity: 0.18;
+}
+
+
+/* 頂部 */
+.card-header {
+  position: relative;
+  z-index: 2;
+  height: 72px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+
+.header-icon {
+  width: 42px;
+  height: 42px;
+  border: none;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.78);
+  color: #555;
+  font-size: 30px;
+  line-height: 1;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+  cursor: pointer;
+}
+
+
+.music-icon {
+  font-size: 28px;
+  color: #666;
+}
+
+
+.header-title {
+  text-align: center;
+  color: #333;
+}
+
+
+.level-title {
+  font-size: 24px;
+  letter-spacing: 2px;
+  margin-top: 3px;
+}
+
+
+.level-subtitle {
+  font-size: 14px;
+  color: #888;
+  margin-top: 2px;
+}
+
+
+/* 進度條 */
+.progress-row {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 18px 16px;
+}
+
+
+.progress-track {
+  flex: 1;
+  height: 8px;
+  border-radius: 999px;
+  background: rgba(220, 220, 215, 0.8);
   overflow: hidden;
 }
 
-.top {
-  text-align: right;
-  font-size: 14px;
-  color: #666;
-  margin-bottom: 16px;
+
+.progress-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: #f2c84b;
+  transition: width 0.25s ease;
 }
 
-.jp {
-  font-size: 36px;
-  font-weight: 700;
-  text-align: center;
-  margin: 24px 0 6px;
+
+.progress-text {
+  min-width: 44px;
+  font-size: 13px;
+  color: #b69b38;
 }
 
-.annotation{
-  text-align: center;
-  color: #333;
-  margin-bottom: 20px;
+
+/* 主卡片 */
+.study-card {
+  position: relative;
+  z-index: 2;
+  height: 430px;
+  background: rgba(255, 255, 255, 0.84);
+  border: 1px solid rgba(220, 220, 220, 0.88);
+  border-radius: 26px;
+  box-shadow: 0 10px 32px rgba(0, 0, 0, 0.08);
+  padding: 18px 18px 20px;
+  box-sizing: border-box;
 }
 
-.zh {
-  font-size: 24px;
-  margin-left: 10px;
-  margin-right: 10px;
-}
 
-.pos {
-  font-size: 20px;
-  margin-right: 10px;
-  margin-left: 10px;
-  background-color: #ebe6e6;
-  padding: 6px 6px;
-  border-radius: 5px;
-}
-
-.hiragana {
-  font-size: 18px;
-  text-align: center;
-  color: #777676;
-  margin-bottom: 10px;
-}
-
-.sentenceBack {
-  border: 1px solid #eee;
-  border-radius: 12px;
-  background: #fafafa;
-  padding: 16px;
-  font-size: 18px;
-  line-height: 2.4;
-  margin-bottom: 24px;
-}
-
-.buttons {
+.card-top {
+  height: 34px;
   display: flex;
-  gap: 12px;
-  margin-bottom: 16px;
-}
-
-.buttons button {
-  flex: 1;
-  padding: 12px 14px;
-  border-radius: 10px;
-  border: 1px solid #ccc;
-  background: #f7f7f7;
-  cursor: pointer;
-  font-size: 16px;
-}
-
-.buttons button:hover {
-  background: #eee;
-}
-
-.buttons button:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
-}
-
-button {
-  padding: 12px 14px;
-  border-radius: 10px;
-  border: 1px solid #ccc;
-  background: #f7f7f7;
-  cursor: pointer;
-  font-size: 16px;
-  width: 100%;
-  margin-bottom: 10px;
-}
-
-button:hover {
-  background: #eee;
-}
-
-button:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
-}
-
-/* 🔥 上面那條 */
-.card-header {
-  height: 60px;
-  display: flex;
-  align-items: center;
   justify-content: space-between;
-  padding: 0 16px;
-  border-bottom: 2px solid #ddd;
-  background: #fff;
+  align-items: center;
 }
 
-/* 🔥 左上角返回 */
-.back-icon-btn {
-  width: 40px;
-  height: 40px;
+
+.bookmark-btn {
+  width: 34px;
+  height: 34px;
   border: none;
   background: transparent;
-  font-size: 24px;
+  color: #888;
+  font-size: 28px;
   cursor: pointer;
-  padding: 0;
 }
 
-/* hover效果 */
-.back-icon-btn:hover {
-  background: #f0f0f0;
-  border-radius: 50%;
-}
-
-/* 🔥 右邊留白 */
-.header-right {
-  width: 40px;
-  height: 40px;
-}
-
-/* 🔥 下面內容 */
-.card-body {
-  padding: 20px;
-}
 
 .sound-btn {
-  width: 44px;
-  height: 44px;
+  width: 42px;
+  height: 42px;
+  border: none;
   border-radius: 50%;
-  border: 1px solid #ccc;
-  background: #f7f7f7;
+  background: rgba(238, 238, 238, 0.92);
+  color: #777;
+  font-size: 18px;
   cursor: pointer;
+}
+
+
+/* 單字區 */
+.word-area {
+  text-align: center;
+  margin: 26px 0 18px;
+}
+
+
+.jp-word {
+  font-size: 42px;
+  font-weight: 500;
+  color: #3d352f;
+  line-height: 1.2;
+  min-height: 52px;
+}
+
+
+.hiragana {
+  margin-top: 8px;
+  font-size: 20px;
+  color: #777;
+}
+
+
+.tag-row {
+  margin-top: 14px;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 20px;
-  padding: 0;
-  margin: 0 auto 16px;
+  gap: 12px;
 }
+
+
+.pos-tag {
+  border: 1px solid #d7d2ca;
+  background: rgba(245, 242, 237, 0.9);
+  color: #776f67;
+  padding: 5px 10px;
+  border-radius: 999px;
+  font-size: 13px;
+}
+
+
+.meaning {
+  color: #3d352f;
+  font-size: 22px;
+}
+
+
+/* 分隔線 */
+.divider-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 16px 0 12px;
+}
+
+
+.divider-row span {
+  flex: 1;
+  height: 1px;
+  background: #e0ded8;
+}
+
+
+.divider-row p {
+  margin: 0;
+  font-size: 13px;
+  color: #8a8178;
+}
+
+
+/* 例句盒 */
+.sentence-box {
+  background: rgba(250, 250, 247, 0.92);
+  border: 1px solid #ece8df;
+  border-radius: 18px;
+  padding: 12px;
+  box-sizing: border-box;
+}
+
 
 .sentence-line {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 12px;
+  gap: 10px;
+  min-height: 42px;
 }
+
+
+.translation-line {
+  border-top: 1px solid #e7e2d9;
+  margin-top: 8px;
+  padding-top: 8px;
+}
+
 
 .sentence-text {
   flex: 1;
-  line-height: 2.4;
+  color: #504941;
+  font-size: 14px;
+  line-height: 1.6;
 }
 
-.sound-btn2 {
-  width: 28px;
-  height: 28px;
-  min-width: 28px;
+
+.mini-sound,
+.mini-toggle {
+  width: 34px;
+  height: 34px;
+  border: none;
   border-radius: 50%;
-  border: 1px solid #ccc;
-  background: #f7f7f7;
-  cursor: pointer;
-
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
+  background: rgba(232, 232, 232, 0.95);
+  color: #666;
   font-size: 13px;
-  padding: 0;
-  margin: 0;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+
+/* 狸貓提示 */
+.mascot-area {
+  position: relative;
+  z-index: 3;
+  height: 76px;
+  margin-top: -2px;
+}
+
+
+.tanuki {
+  position: absolute;
+  left: 4px;
+  bottom: 0;
+  font-size: 48px;
+  line-height: 1;
+}
+
+
+.talk-bubble {
+  position: absolute;
+  left: 70px;
+  bottom: 18px;
+  max-width: 190px;
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 999px;
+  padding: 10px 15px;
+  color: #5f5650;
+  font-size: 13px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+
+.stone-light {
+  position: absolute;
+  right: 14px;
+  bottom: 6px;
+  font-size: 42px;
+  opacity: 0.9;
+}
+
+
+/* 底部按鈕 */
+.card-footer {
+  position: absolute;
+  z-index: 5;
+  left: 18px;
+  right: 18px;
+  bottom: 52px;
+  display: flex;
+  gap: 10px;
+}
+
+
+.footer-btn {
+  flex: 1;
+  height: 42px;
+  border: none;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 5px 16px rgba(0, 0, 0, 0.08);
+}
+
+
+.footer-btn.primary {
+  background: rgba(205, 226, 155, 0.98);
+  color: #fff;
+}
+
+
+.footer-btn.ghost {
+  background: rgba(255, 255, 255, 0.88);
+  color: #8a8178;
+}
+
+
+.footer-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+
+.skip-btn {
+  position: absolute;
+  z-index: 5;
+  left: 18px;
+  right: 18px;
+  bottom: 12px;
+  height: 34px;
+  border: none;
+  border-radius: 999px;
+  background: transparent;
+  color: #9b8f82;
+  font-size: 12px;
+  cursor: pointer;
 }
 </style>
+
