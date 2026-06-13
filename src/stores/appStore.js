@@ -12,15 +12,37 @@ export const useAppStore = defineStore('app', () => {
   let wordDetailList = ref([]);//單字總表的單字資料
   let wordDetailIndex = ref(0);//單字總表的單字卡位置
   let selectedJlpt = ref("N5");//村莊關卡
+  let levelsByJlpt = ref({//字庫完整資料
+    N5: [],
+    N4: []
+  })
+
+
+  async function loadJlptLevels(jlpt) {
+    if (levelsByJlpt.value[jlpt].length > 0) {
+      return levelsByJlpt.value[jlpt]
+    }//API抓過資的話就直接回傳資料就好
+
+
+    const response = await fetch(`/dist/${jlpt}.json`)//沒抓過的話就去抓
+    const data = await response.json()//取出json
+
+
+    levelsByJlpt.value[jlpt] = data.levels//存到字庫資料
+
+
+    return data.levels
+}
+
 
 
   async function changeJlpt(jlpt) {
     selectedJlpt.value = jlpt//選擇的村莊等級
 
-    const response = await fetch(`/dist/${jlpt}.json`)//抓選擇的村莊API
-    const data = await response.json()//整理成json
 
-    levels.value = data.levels//傳進去levels給畫面做渲染
+    const loadedLevels = await loadJlptLevels(jlpt)
+    
+    levels.value = loadedLevels//抓到的API資料丟給levels渲染畫面
 
     page.value = 'menu'//版面切到主選單
 }
@@ -76,7 +98,7 @@ export const useAppStore = defineStore('app', () => {
 
   return { 
     page, levels, selectedLevel, mode, reviewWord, gameState,
-    lastWord, wordDetailList, wordDetailIndex, selectedJlpt,
+    lastWord, wordDetailList, wordDetailIndex, selectedJlpt, levelsByJlpt,
     startLevel, startGame, backMenu, backCard, 
-    wordList,openWordDetail, changeJlpt}
+    wordList,openWordDetail, changeJlpt, loadJlptLevels}
 })

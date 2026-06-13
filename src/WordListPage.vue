@@ -1,26 +1,43 @@
 <script setup>
-import { computed } from 'vue'
+import { computed ,onMounted, ref} from 'vue'
 import { useAppStore } from './stores/appStore'
 
 const appStore = useAppStore()
 
-const allWords = computed(() => {//渲染畫面的時候觸發這個涵式
+
+const selectedTab = ref('all')
+
+
+onMounted(async () => {//開啟畫面抓全部單字API資料
+  await appStore.loadJlptLevels('N5')//抓N5
+  await appStore.loadJlptLevels('N4')//抓N4
+})
+
+
+const allWords = computed(() => {
   const result = []
 
-  for (const level of appStore.levels) {//目前五個關卡拆分出來
-    for (const word of level.words) {
-      result.push({
-        ...word,//每關的words放到新的物件
-        levelTitle: level.title,//標駐第幾關
-        levelId: level.id//標註ID
-      })
+
+  const jlptList = selectedTab.value === 'all'//如果selectedTab.value === 'all'
+    ? ['N5', 'N4']//jlptList=['N5', 'N4']
+    : [selectedTab.value]//不然就是選擇的那個等級
+
+
+  for (const jlpt of jlptList) {//all的話就會是N5丟進去跑一次完換N4
+    for (const level of appStore.levelsByJlpt[jlpt]) {//把各個等級的關卡一關關放進去跑
+      for (const word of level.words) {//每一個關卡的每個單字拆開放進去跑
+        result.push({//每一個單字重組成一個新的物件
+          ...word,//原本words的內容
+          jlpt,//單字等級
+          levelTitle: level.title,//第幾關
+          levelId: level.id//所屬關卡ID
+        })
+      }
     }
   }
-  return result
-  //出來會變成一個陣列，陣列裡面有物件，
-  // 每個物件是一個單子，物件裡面是單子的屬性，
-  // 全部的單字都放在這個陣列裡面，
+  return result //傳出來後會變成全部單字放在一個陣列裡面，會有原本的內容、等級、關卡、ID等屬性
 })
+
 
 </script>
 
@@ -31,6 +48,30 @@ const allWords = computed(() => {//渲染畫面的時候觸發這個涵式
       <h1>單字總表</h1>
       <div class="header-space"></div>
     </header>
+
+    <div class="tab-bar">
+    <button
+      :class="{ active: selectedTab === 'all' }"
+      @click="selectedTab = 'all'"
+      >
+      All
+    </button>
+
+      <button
+        :class="{ active: selectedTab === 'N5' }"
+        @click="selectedTab = 'N5'"
+        >
+        N5
+      </button>
+
+      <button
+        :class="{ active: selectedTab === 'N4' }"
+        @click="selectedTab = 'N4'"
+        >
+        N4
+      </button>
+  </div>
+
 
     <section class="word-scroll">
       <article
@@ -113,15 +154,6 @@ const allWords = computed(() => {//渲染畫面的時候觸發這個涵式
   padding-bottom: 16px;
 }
 
-.word-row {
-  background: #fff;
-  border: 1px solid #e6e0d8;
-  border-radius: 16px;
-  padding: 16px;
-  margin-bottom: 12px;
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
-}
-
 .jp {
   font-size: 28px;
   color: #2d9fb0;
@@ -176,28 +208,15 @@ const allWords = computed(() => {//渲染畫面的時候觸發這個涵式
   display: flex;
   justify-content: space-between;
   align-items: center;
-}
-
-
-.word-content {
-  flex: 1;
-}
-
-
-.detail-btn {
-  border: none;
-  border-radius: 999px;
-  background: #2d9fb0;
-  color: white;
-  padding: 8px 14px;
-  font-size: 14px;
-  cursor: pointer;
-  flex-shrink: 0;
-}
-.word-row {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  background: #fff;
+  border: 1px solid #e6e0d8;
+  border-radius: 16px;
+  padding: 16px;
+  margin-bottom: 12px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
 }
 
 
@@ -217,4 +236,43 @@ const allWords = computed(() => {//渲染畫面的時候觸發這個涵式
   flex-shrink: 0;
 }
 
+.word-content {
+  flex: 1;
+}
+
+
+.detail-btn {
+  border: none;
+  border-radius: 999px;
+  background: #2d9fb0;
+  color: white;
+  padding: 8px 14px;
+  font-size: 14px;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.tab-bar {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 14px;
+  flex-shrink: 0;
+}
+
+.tab-bar button {
+  flex: 1;
+  border: none;
+  border-radius: 999px;
+  padding: 10px 0;
+  background: #eee8df;
+  color: #5f554d;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.tab-bar button.active {
+  background: #2d9fb0;
+  color: white;
+}
 </style>

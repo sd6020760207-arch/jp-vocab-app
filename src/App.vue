@@ -10,7 +10,7 @@ import { useAppStore } from './stores/appStore'
 const appStore = useAppStore()
 
 onMounted(async function loadLevels() {
-  await appStore.changeJlpt('N5')
+  await appStore.changeJlpt('N5')//畫面一開啟先抓N5資料
 })
 </script>
 

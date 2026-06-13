@@ -48,7 +48,7 @@ function wordList(){
       <button class="icon-btn">×</button>
 
       <div class="title-block">
-        <h1>日文村莊</h1>
+        <h1>{{appStore.selectedJlpt}}日文村莊</h1>
         <p>一起建造你的單字村莊吧！🌸</p>
       </div>
 
