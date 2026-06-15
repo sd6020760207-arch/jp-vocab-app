@@ -1,11 +1,17 @@
 <script setup>
-import { computed,ref } from 'vue'
+import { computed, ref, onMounted} from 'vue'
 import { useAppStore } from './stores/appStore'
 
 
 const appStore = useAppStore();
 
 let sentenceZh = ref(false);
+
+onMounted(() => {
+  if (currentWord.value) {
+    speak(currentWord.value.jp)
+  }
+})
 
 
 function playSound(src) {
@@ -80,8 +86,15 @@ function speak(text) {
       <div class="header-space"></div>
     </header>
 
-
     <main v-if="currentWord" class="detail-card">
+      <button
+      class="heart-btn"
+      :class="{ active: appStore.isFavorite(currentWord) }"
+      @click="appStore.toggleFavorite(currentWord)"
+      >
+      {{ appStore.isFavorite(currentWord) ? '♥' : '♡' }}
+      </button>
+
       <div class="level">
         {{ currentWord.levelTitle }}
       </div>
@@ -222,6 +235,7 @@ function speak(text) {
 
 
 .detail-card {
+  position: relative;
   flex: 1;
   background: #fff;
   border: 1px solid #e6e0d8;
@@ -232,6 +246,8 @@ function speak(text) {
   overflow-y: auto;
   box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
 }
+
+
 
 
 .level {
@@ -406,6 +422,26 @@ function speak(text) {
 .sentence-zh {
   gap: 10px;
   align-items: center;
+}
+
+.heart-btn {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  width: 36px;
+  height: 36px;
+  border: none;
+  border-radius: 50%;
+  background: #f2eee8;
+  color: #aaa;
+  font-size: 22px;
+  cursor: pointer;
+  line-height: 1;
+}
+
+.heart-btn.active {
+  background: #ffe8ec;
+  color: #e85d75;
 }
 
 </style>

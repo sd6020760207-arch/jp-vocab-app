@@ -15,24 +15,39 @@ export const useAppStore = defineStore('app', () => {
   let levelsByJlpt = ref({//字庫完整資料
     N5: [],
     N4: []
-  })
+  });
+  const FAVORITE_WORDS_KEY = 'favoriteWordIds'
+  let favoriteWordIds = ref([]);//加入愛心收藏的單字會顯示在個陣列裡
 
 
   async function loadJlptLevels(jlpt) {
     if (levelsByJlpt.value[jlpt].length > 0) {
       return levelsByJlpt.value[jlpt]
-    }//API抓過資的話就直接回傳資料就好
+    }
 
+    const response = await fetch(`/dist/${jlpt}.json`)
+    const data = await response.json()
 
-    const response = await fetch(`/dist/${jlpt}.json`)//沒抓過的話就去抓
-    const data = await response.json()//取出json
+    const normalizedLevels = data.levels.map(level => {
+      return {
+        ...level,
+        jlpt,
+        words: level.words.map(word => {
+          return {
+            ...word,
+            jlpt,
+            levelId: level.id,
+            levelTitle: level.title
+          }
+        })
+      }
+    })
 
+  levelsByJlpt.value[jlpt] = normalizedLevels
 
-    levelsByJlpt.value[jlpt] = data.levels//存到字庫資料
-
-
-    return data.levels
+  return normalizedLevels
 }
+
 
 
 
@@ -95,10 +110,55 @@ export const useAppStore = defineStore('app', () => {
     //切換到單字總表的單字卡
 }
 
+  function getWordId(word) {
+    return `${word.jlpt}-${word.levelId}-${word.jp}`
+}//每個單字給他一個標籤給他管理，會像是 N5-2-立つ
+
+  function isFavorite(word) {
+    const wordId = getWordId(word)//給標籤
+    return favoriteWordIds.value.includes(wordId)
+    //wordId接收到的單字有在favoriteWordId陣列裡面的話就是true，反之false
+    //就可以用來表示true等於有加入收藏會是true，按鈕顯示紅色愛心
+    //反之沒加入蒐藏會是false就顯示透明愛心
+}
+
+function toggleFavorite(word) {
+  const wordId = getWordId(word)
+
+  if (favoriteWordIds.value.includes(wordId)) {
+    favoriteWordIds.value = favoriteWordIds.value.filter(id => id !== wordId)
+  } else {
+    favoriteWordIds.value.push(wordId)
+  }
+
+  saveFavoriteWords()
+}
+
+
+function loadFavoriteWords() {
+  const saved = localStorage.getItem(FAVORITE_WORDS_KEY)
+
+  if (saved) {
+    favoriteWordIds.value = JSON.parse(saved)
+  }
+}
+
+function saveFavoriteWords() {
+  localStorage.setItem(
+    FAVORITE_WORDS_KEY,
+    JSON.stringify(favoriteWordIds.value)
+  )
+}
+
+loadFavoriteWords();
+
 
   return { 
     page, levels, selectedLevel, mode, reviewWord, gameState,
-    lastWord, wordDetailList, wordDetailIndex, selectedJlpt, levelsByJlpt,
+    lastWord, wordDetailList, wordDetailIndex, selectedJlpt, 
+    levelsByJlpt, favoriteWordIds, FAVORITE_WORDS_KEY,
     startLevel, startGame, backMenu, backCard, 
-    wordList,openWordDetail, changeJlpt, loadJlptLevels}
+    wordList,openWordDetail, changeJlpt, loadJlptLevels,
+    getWordId, isFavorite, toggleFavorite, loadFavoriteWords,
+    loadFavoriteWords}
 })

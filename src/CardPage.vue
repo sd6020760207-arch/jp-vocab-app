@@ -110,7 +110,11 @@ let prev = function(){
     <!-- 單字卡 -->
     <main class="study-card">
       <div class="card-top">
-        <button class="bookmark-btn">♡</button>
+        <button class="bookmark-btn"
+          @click="appStore.toggleFavorite(appStore.selectedLevel.words[index])"
+          :class="{ active: appStore.isFavorite(appStore.selectedLevel.words[index]) }">
+          {{ appStore.isFavorite(appStore.selectedLevel.words[index]) ? '♥' : '♡' }}
+        </button>
 
 
         <button
@@ -636,5 +640,12 @@ let prev = function(){
   font-size: 12px;
   cursor: pointer;
 }
+
+.bookmark-btn.active {
+  background: #ffe8ec;
+  color: #e85d75;
+  border-radius: 50%;
+}
+
 </style>
 

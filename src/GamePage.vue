@@ -1,5 +1,5 @@
 <script setup>
-import { ref ,onMounted} from 'vue';
+import { ref ,onMounted, computed} from 'vue';
 import { useAppStore } from './stores/appStore'
 
 const appStore = useAppStore();
@@ -31,6 +31,10 @@ const props = defineProps({
 });//接收傳進來的資料
 
 const emit = defineEmits(["back","prevCard","backCard",]);
+
+const currentWord = computed(() => {
+  return current.value?.word
+})
 
 function speak(text) {
   if(!text) return;
@@ -179,54 +183,54 @@ function render(){
   
 }
 
-    function pick(i){
-      if(queue.value.length === 0) return;
+function pick(i){
+  if(queue.value.length === 0) return;
 
-      selectedIndex.value = i;//記錄我的答題選項
+  selectedIndex.value = i;//記錄我的答題選項
 
-      const isCorrect = (i === correctIndex.value);
-      if(isCorrect){
-        playSound("/sounds/correct.mp3");
+  const isCorrect = (i === correctIndex.value);
+  if(isCorrect){
+    playSound("/sounds/correct.mp3");
 
-        const correctItem = queue.value.shift();
-        speak(correctItem.word.jp);
-        appStore.lastWord = correctItem.word;
-        correctCount.value++;
-        msg.value = "✅ 對了。下一題。";
-        queueColor.value = "ok"
-        // 小延遲讓你看到回饋
-        ButtonsDisabled.value = true;
-        setTimeout(render, 1150);
-      }else{
-        playSound("/sounds/wrong.mp3");
+    const correctItem = queue.value.shift();
+    speak(correctItem.word.jp);
+    appStore.lastWord = correctItem.word;
+    correctCount.value++;
+    msg.value = "✅ 對了。下一題。";
+    queueColor.value = "ok"
+    // 小延遲讓你看到回饋
+    ButtonsDisabled.value = true;
+    setTimeout(render, 1150);
+  }else{
+    playSound("/sounds/wrong.mp3");
 
-        wrongCount.value++;
-        // 答錯：把題目移到隊尾
-        const wrongItem = queue.value.shift();
-        appStore.lastWord = wrongItem.word;
-        queue.value.push(wrongItem);
-        msg.value = "❌ 錯。它去隊尾排隊，等等再來煩你。";
-        queueColor.value = "ng"
-        ButtonsDisabled.value = true;
+    wrongCount.value++;
+    // 答錯：把題目移到隊尾
+    const wrongItem = queue.value.shift();
+    appStore.lastWord = wrongItem.word;
+    queue.value.push(wrongItem);
+    msg.value = "❌ 錯。它去隊尾排隊，等等再來煩你。";
+    queueColor.value = "ng"
+    ButtonsDisabled.value = true;
 
-        setTimeout(goReviewCard, 1150);
-      }
-      stats.value = `對：${correctCount.value}｜錯：${wrongCount.value}`;}
+    setTimeout(goReviewCard, 1150);
+  }
+  stats.value = `對：${correctCount.value}｜錯：${wrongCount.value}`;}
 
 
-      function skip(){
-      // 跳過 = 當作答錯（丟隊尾）
-      if(queue.value.length === 0) return;
-      wrongCount.value++;
-      const item = queue.value.shift();
-      appStore.lastWord = item.word;
-      queue.value.push(item);
-      msg.value = "⏭️ 跳過。它去後面等你。";
-      queueColor.value = "ng"
-      ButtonsDisabled.value = true;
-      setTimeout(render, 300);
-      stats.value = `對：${correctCount.value}｜錯：${wrongCount.value}`;
-    }
+  function skip(){
+  // 跳過 = 當作答錯（丟隊尾）
+  if(queue.value.length === 0) return;
+  wrongCount.value++;
+  const item = queue.value.shift();
+  appStore.lastWord = item.word;
+  queue.value.push(item);
+  msg.value = "⏭️ 跳過。它去後面等你。";
+  queueColor.value = "ng"
+  ButtonsDisabled.value = true;
+  setTimeout(render, 300);
+  stats.value = `對：${correctCount.value}｜錯：${wrongCount.value}`;
+}
 
 let restart=function(){
   // 初始化一輪：把 10 題洗牌放進 queue
@@ -285,7 +289,15 @@ let restore = function(saveState){
     <!-- 題目卡 -->
     <main class="quiz-card">
       <div class="card-top">
-        <button class="bookmark-btn">♡</button>
+        <button
+          class="bookmark-btn"
+          :class="{ active: currentWord && appStore.isFavorite(currentWord) }"
+          :disabled="!currentWord"
+          @click="appStore.toggleFavorite(currentWord)"
+          >
+          {{ currentWord && appStore.isFavorite(currentWord) ? '♥' : '♡' }}
+        </button>
+
         <button class="sound-btn" @click="speak(question)">🔊</button>
       </div>
 
@@ -767,4 +779,11 @@ let restore = function(saveState){
   opacity: 0.5;
   cursor: not-allowed;
 }
+
+.bookmark-btn.active {
+  background: #ffe8ec;
+  color: #e85d75;
+  border-radius: 50%;
+}
+
 </style>

@@ -88,13 +88,22 @@ const allWords = computed(() => {
           </div>
         </div>
 
+        <div class="row-actions">
+          <button
+            class="heart-btn"
+            :class="{ active: appStore.isFavorite(word) }"
+            @click="appStore.toggleFavorite(word)"
+            >
+            {{ appStore.isFavorite(word) ? '♥' : '♡' }}
+          </button>
 
-        <button
-          class="detail-btn"
-          @click="appStore.openWordDetail(allWords, index)"
-        >
-          查看
-        </button>
+          <button
+            class="detail-btn"
+            @click="appStore.openWordDetail(allWords, index)"
+            >
+            查看
+          </button>
+        </div>
       </article>
     </section>
   </div>
@@ -275,4 +284,29 @@ const allWords = computed(() => {
   background: #2d9fb0;
   color: white;
 }
+
+.row-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.heart-btn {
+  width: 36px;
+  height: 36px;
+  border: none;
+  border-radius: 50%;
+  background: #f2eee8;
+  color: #aaa;
+  font-size: 22px;
+  cursor: pointer;
+  line-height: 1;
+}
+
+.heart-btn.active {
+  background: #ffe8ec;
+  color: #e85d75;
+}
+
 </style>
