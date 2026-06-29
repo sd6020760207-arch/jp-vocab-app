@@ -6,6 +6,7 @@ import CardPage from './CardPage.vue'
 import WordListPage from './WordListPage.vue'
 import WordDetailPage from './WordDetailPage.vue'
 import { useAppStore } from './stores/appStore'
+import ResultPage from './ResultPage.vue'
 
 const appStore = useAppStore()
 
@@ -29,6 +30,10 @@ onMounted(async function loadLevels() {
         <CardPage
           v-else-if="appStore.page === 'card'"
         />
+
+        <ResultPage 
+          v-else-if="appStore.page === 'result'" 
+         />
 
         <WordListPage
           v-else-if="appStore.page === 'wordList'"

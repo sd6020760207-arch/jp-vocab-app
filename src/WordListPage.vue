@@ -4,13 +4,31 @@ import { useAppStore } from './stores/appStore'
 
 const appStore = useAppStore()
 
-
-const selectedTab = ref('all')
-
+const selectedTab = ref('all');//jlpt標籤
+const selectedMode = ref('all');//總表、收藏、學過 標籤
 
 onMounted(async () => {//開啟畫面抓全部單字API資料
   await appStore.loadJlptLevels('N5')//抓N5
   await appStore.loadJlptLevels('N4')//抓N4
+})
+
+
+const filteredWords = computed(() => {
+  if (selectedMode.value === 'favorite') {
+    return allWords.value.filter(word => appStore.isFavorite(word))
+  }
+
+
+  if (selectedMode.value === 'learned') {
+    return allWords.value.filter(word => word.levelClearCount >= 1)
+  }
+
+  if (selectedMode.value === 'finish') {
+    return allWords.value.filter(word => word.levelCompleted)
+  }
+
+
+  return allWords.value
 })
 
 
@@ -25,12 +43,16 @@ const allWords = computed(() => {
 
   for (const jlpt of jlptList) {//all的話就會是N5丟進去跑一次完換N4
     for (const level of appStore.levelsByJlpt[jlpt]) {//把各個等級的關卡一關關放進去跑
+      const record = appStore.getLevelRecord(level)
+
       for (const word of level.words) {//每一個關卡的每個單字拆開放進去跑
         result.push({//每一個單字重組成一個新的物件
           ...word,//原本words的內容
           jlpt,//單字等級
           levelTitle: level.title,//第幾關
-          levelId: level.id//所屬關卡ID
+          levelId: level.id,//所屬關卡ID
+          levelClearCount: record.clearCount,
+          levelCompleted: record.completed
         })
       }
     }
@@ -48,6 +70,39 @@ const allWords = computed(() => {
       <h1>單字總表</h1>
       <div class="header-space"></div>
     </header>
+
+    <div class="mode-bar">
+      <button
+        :class="{ active: selectedMode === 'all' }"
+        @click="selectedMode = 'all'"
+        >
+        總表
+      </button>
+
+
+      <button
+        :class="{ active: selectedMode === 'favorite' }"
+        @click="selectedMode = 'favorite'"
+        >
+        收藏
+      </button>
+
+
+      <button
+        :class="{ active: selectedMode === 'learned' }"
+        @click="selectedMode = 'learned'"
+        >
+        學過
+      </button>
+
+      <button
+        :class="{ active: selectedMode === 'finish' }"
+        @click="selectedMode = 'finish'"
+        >
+        完成
+      </button>
+    </div>
+
 
     <div class="tab-bar">
     <button
@@ -75,7 +130,7 @@ const allWords = computed(() => {
 
     <section class="word-scroll">
       <article
-        v-for="(word, index) in allWords"
+        v-for="(word, index) in filteredWords"
         :key="word.levelId + '-' + word.jp"
         class="word-row"
         >
@@ -99,7 +154,7 @@ const allWords = computed(() => {
 
           <button
             class="detail-btn"
-            @click="appStore.openWordDetail(allWords, index)"
+            @click="appStore.openWordDetail(filteredWords, index)"
             >
             查看
           </button>
@@ -122,6 +177,8 @@ const allWords = computed(() => {
   flex-direction: column;
 }
 
+
+/* 頁首 */
 .page-header {
   height: 52px;
   display: flex;
@@ -130,6 +187,7 @@ const allWords = computed(() => {
   flex-shrink: 0;
   margin-bottom: 14px;
 }
+
 
 .close-btn {
   width: 42px;
@@ -144,6 +202,7 @@ const allWords = computed(() => {
   box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
 }
 
+
 .page-header h1 {
   margin: 0;
   font-size: 24px;
@@ -151,11 +210,71 @@ const allWords = computed(() => {
   letter-spacing: 2px;
 }
 
+
 .header-space {
   width: 42px;
   height: 42px;
 }
 
+
+/* 上排：總表 / 收藏 / 學過 / 完成，小按鈕 */
+.mode-bar {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+  margin-bottom: 8px;
+  flex-shrink: 0;
+}
+
+
+.mode-bar button {
+  border: none;
+  border-radius: 999px;
+  padding: 7px 0;
+  background: #eee8df;
+  color: #5f554d;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+
+.mode-bar button.active {
+  background: #f7d95d;
+  color: white;
+}
+
+
+/* 下排：All / N5 / N4，大按鈕 */
+.tab-bar {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-bottom: 12px;
+  flex-shrink: 0;
+}
+
+
+.tab-bar button {
+  border: none;
+  border-radius: 999px;
+  padding: 12px 0;
+  background: #eee8df;
+  color: #5f554d;
+  font-size: 15px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+
+.tab-bar button.active {
+  background: #2d9fb0;
+  color: white;
+}
+
+
+
+/* 單字列表滾動區 */
 .word-scroll {
   flex: 1;
   overflow-y: auto;
@@ -163,62 +282,12 @@ const allWords = computed(() => {
   padding-bottom: 16px;
 }
 
-.jp {
-  font-size: 28px;
-  color: #2d9fb0;
-  margin-bottom: 10px;
-  display: flex;
-  justify-content: space-between;
-}
 
-.meta {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.pos {
-  font-size: 14px;
-  color: #776f67;
-  background: #f2eee8;
-  border-radius: 999px;
-  padding: 4px 10px;
-  flex-shrink: 0;
-}
-
-.zh {
-  font-size: 18px;
-  color: #3d352f;
-}
-
-.sound-btn {
-  width: 30px;
-  height: 30px;
-  border: none;
-  border-radius: 50%;
-  background: rgba(238, 238, 238, 0.92);
-  color: #777;
-  font-size: 14px;
-  cursor: pointer;
-}
-
-.card-btn {
-  width: 30px;
-  height: 30px;
-  border: none;
-  border-radius: 50%;
-  background: rgba(238, 238, 238, 0.92);
-  color: #777;
-  font-size: 14px;
-  cursor: pointer;  
-}
-
+/* 單字卡片 */
 .word-row {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  display: flex;
-  justify-content: space-between;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 12px;
   align-items: center;
   background: #fff;
   border: 1px solid #e6e0d8;
@@ -230,67 +299,53 @@ const allWords = computed(() => {
 
 
 .word-content {
-  flex: 1;
+  min-width: 0;
 }
 
 
-.detail-btn {
-  border: none;
-  border-radius: 999px;
-  background: #2d9fb0;
-  color: white;
-  padding: 8px 14px;
-  font-size: 14px;
-  cursor: pointer;
-  flex-shrink: 0;
-}
-
-.word-content {
-  flex: 1;
+.jp {
+  font-size: 28px;
+  color: #2d9fb0;
+  margin-bottom: 10px;
+  line-height: 1.2;
+  word-break: keep-all;
 }
 
 
-.detail-btn {
-  border: none;
-  border-radius: 999px;
-  background: #2d9fb0;
-  color: white;
-  padding: 8px 14px;
-  font-size: 14px;
-  cursor: pointer;
-  flex-shrink: 0;
-}
-
-.tab-bar {
+.meta {
   display: flex;
-  gap: 8px;
-  margin-bottom: 14px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+}
+
+
+.pos {
+  font-size: 13px;
+  color: #776f67;
+  background: #f2eee8;
+  border-radius: 999px;
+  padding: 4px 10px;
   flex-shrink: 0;
 }
 
-.tab-bar button {
-  flex: 1;
-  border: none;
-  border-radius: 999px;
-  padding: 10px 0;
-  background: #eee8df;
-  color: #5f554d;
-  font-size: 14px;
-  font-weight: 700;
-  cursor: pointer;
+
+.zh {
+  font-size: 17px;
+  color: #3d352f;
+  line-height: 1.45;
+  word-break: keep-all;
 }
 
-.tab-bar button.active {
-  background: #2d9fb0;
-  color: white;
-}
 
+/* 右側按鈕 */
 .row-actions {
   display: flex;
   align-items: center;
   gap: 8px;
   flex-shrink: 0;
 }
+
 
 .heart-btn {
   width: 36px;
@@ -304,9 +359,35 @@ const allWords = computed(() => {
   line-height: 1;
 }
 
+
 .heart-btn.active {
   background: #ffe8ec;
   color: #e85d75;
 }
 
+
+.detail-btn {
+  border: none;
+  border-radius: 999px;
+  background: #2d9fb0;
+  color: white;
+  padding: 7px 12px;
+  font-size: 13px;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+
+/* 之後可能會用到，先留著不礙事 */
+.sound-btn,
+.card-btn {
+  width: 30px;
+  height: 30px;
+  border: none;
+  border-radius: 50%;
+  background: rgba(238, 238, 238, 0.92);
+  color: #777;
+  font-size: 14px;
+  cursor: pointer;
+}
 </style>

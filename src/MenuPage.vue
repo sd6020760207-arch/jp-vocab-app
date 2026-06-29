@@ -2,10 +2,44 @@
 import { computed, ref } from 'vue'
 import { useAppStore } from './stores/appStore'
 import VillagePanel from './VillagePanel.vue'//村莊
-
+import SettingsPanel from './SettingsPanel.vue'
+import LevelInfoPanel from './LevelInfoPanel.vue'
 const appStore = useAppStore()
+const showLevelInfoPanel = ref(false)
+const infoLevel = ref(null)
 
 const showVillagePanel = ref(false)//村莊選取頁面開關
+const showSettingsPanel = ref(false)
+
+const levelIcons = [
+  '', // 0 次：空地
+  '🌱', // 1 次：發芽
+  '🧱', // 2 次：木材
+  '⛺', // 3 次：帳篷
+  '🏗️', // 4 次：小屋
+  '🏠', // 5 次：房子
+  '🏡', // 6 次：大房子
+  '🏰'  // 7 次：完成
+]
+
+function getLevelIcon(level) {
+  const record = appStore.getLevelRecord(level)
+  const clearCount = Math.min(record.clearCount, 7)
+
+
+  return levelIcons[clearCount]
+}
+
+function isLevelCompleted(level) {
+  const record = appStore.getLevelRecord(level)
+  return record.completed
+}
+
+
+function getLevelClearText(level) {
+  const record = appStore.getLevelRecord(level)
+  return `${record.clearCount} / 7`
+}
 
 const tiles = computed(() => {
   const result = []
@@ -27,7 +61,22 @@ const tiles = computed(() => {
 
 function handleTileClick(tile) {
   if (!tile.unlocked) return
-  appStore.startLevel(tile.level)
+  openLevelInfo(tile.level)
+}
+
+function openLevelInfo(level) {//打開關卡面板
+  infoLevel.value = level//關卡
+  showLevelInfoPanel.value = true//面板開關
+}
+
+function closeLevelInfo() {//關閉關卡資訊面板
+  showLevelInfoPanel.value = false
+  infoLevel.value = null
+}
+
+function startSelectedLevel() {
+  appStore.startLevel(infoLevel.value)//開始關卡
+  closeLevelInfo()//關閉關卡資訊面板
 }
 
 function playSound(src) {
@@ -40,6 +89,12 @@ function wordList(){
   playSound("/sounds/button.mp3");
   appStore.page = "wordList"
 }
+
+function getLevelClearCount(level) {
+  const record = appStore.getLevelRecord(level)
+  return Math.min(record.clearCount, 7)
+}
+
 </script>
 
 <template>
@@ -52,7 +107,9 @@ function wordList(){
         <p>一起建造你的單字村莊吧！🌸</p>
       </div>
 
-      <button class="icon-btn">⚙</button>
+      <button 
+      class="icon-btn"
+      @click="showSettingsPanel = true">⚙</button>
     </header>
 
     <section class="status-card">
@@ -74,35 +131,39 @@ function wordList(){
 
     <main class="map-card">
       <div class="map-title">
-        <div class="house-icon">🏠</div>
+        <div class="house-icon">🏰</div>
         <h2>選擇地塊</h2>
         <p>選擇一塊地，開始學習單字吧！</p>
       </div>
 
       <div class="tile-grid">
         <button
-          v-for="tile in tiles"
-          :key="tile.id"
-          class="tile"
-          :class="{
-            unlocked: tile.unlocked,
-            locked: !tile.unlocked,
-            completed: tile.completed,
-            current: tile.current
-          }"
-          @click="handleTileClick(tile)"
-        >
-          <div class="tile-number">{{ tile.id }}</div>
-
-          <div v-if="tile.unlocked" class="tile-body">
-            <div v-if="tile.completed" class="house">🏠</div>
-            <div v-else-if="tile.current" class="sign">地塊 {{ tile.id }}</div>
-            <div v-else class="grass">🌱</div>
+          v-for="level in appStore.levels"
+          :key="level.id"
+          class="level-node"
+          :class="{ completed: isLevelCompleted(level) }"
+          @click="openLevelInfo(level)"
+          >
+          <div class="level-icon">
+            <div class="level-icon">
+            <span
+              v-if="getLevelClearCount(level) === 0"
+              class="empty-land"
+            ></span>
+            <span v-else>
+              {{ getLevelIcon(level) }}
+            </span>
           </div>
 
-          <div v-else class="lock">🔒</div>
+          </div>
 
-          <div v-if="tile.completed" class="stars">★★★</div>
+          <div class="level-number">
+            {{ level.id }}
+          </div>
+
+          <div class="level-clear">
+            {{ getLevelClearText(level) }}
+          </div>
         </button>
       </div>
     </main>
@@ -128,16 +189,26 @@ function wordList(){
         <span>收藏</span>
       </button>
 
-      <button>
+      <button  @click="showSettingsPanel = true">
         <span class="nav-icon">⚙</span>
         <span>設定</span>
       </button>
     </nav>
 
     <VillagePanel
-  v-if="showVillagePanel"
-  @close="showVillagePanel = false"
-  />
+      v-if="showVillagePanel"
+      @close="showVillagePanel = false"
+    />
+    <SettingsPanel
+      v-if="showSettingsPanel"
+      @close="showSettingsPanel = false"
+    />
+    <LevelInfoPanel
+      v-if="showLevelInfoPanel && infoLevel"
+      :level="infoLevel"
+      @close="closeLevelInfo"
+      @start="startSelectedLevel"
+    />
 
   </div>
   
@@ -250,11 +321,18 @@ function wordList(){
   padding: 15px 13px;
   box-sizing: border-box;
   box-shadow: 0 12px 36px rgba(0, 0, 0, 0.08);
+
+
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
 }
+
 
 .map-title {
   text-align: center;
   margin-bottom: 12px;
+  flex-shrink: 0;
 }
 
 .house-icon {
@@ -274,10 +352,22 @@ function wordList(){
 }
 
 .tile-grid {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+
+
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  gap: 10px;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  align-content: start;
+  gap: 6px;
+
+
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0 4px 18px 0;
 }
+
 
 .tile {
   height: 70px;
@@ -405,4 +495,87 @@ function wordList(){
 .bottom-nav button.active {
   color: #b9854f;
 }
+
+.level-node {
+  width: 100%;
+  height: 66px;
+  min-width: 0;
+  border: none;
+  border-radius: 13px;
+  background: #fff8ec;
+  border: 1px solid #eadfcd;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.055);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  cursor: pointer;
+  padding: 4px 2px;
+  box-sizing: border-box;
+}
+
+.level-icon {
+  font-size: 25px;
+  line-height: 1;
+}
+
+
+.level-number {
+  font-size: 12px;
+  font-weight: 800;
+  color: #4b4036;
+  line-height: 1.1;
+}
+
+
+.level-clear {
+  font-size: 10px;
+  color: #8b7d6f;
+  line-height: 1.1;
+}
+
+
+.level-node.completed {
+  background: #fff3bf;
+  border-color: #f7d95d;
+  box-shadow: 0 4px 12px rgba(247, 217, 93, 0.32);
+}
+
+
+.level-node.completed .level-clear {
+  color: #b88900;
+  font-weight: 800;
+}
+
+.tile-grid::-webkit-scrollbar {
+  width: 4px;
+}
+
+
+.tile-grid::-webkit-scrollbar-thumb {
+  background: rgba(120, 100, 80, 0.25);
+  border-radius: 999px;
+}
+
+
+.tile-grid::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.empty-land {
+  display: block;
+  width: 28px;
+  height: 22px;
+  border-radius: 7px;
+  background:
+    linear-gradient(135deg, rgba(255,255,255,0.25) 0 25%, transparent 25% 50%, rgba(255,255,255,0.18) 50% 75%, transparent 75%),
+    #c89462;
+  background-size: 8px 8px;
+  border: 2px solid #8f6848;
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.25),
+    0 2px 4px rgba(0, 0, 0, 0.12);
+}
+
 </style>

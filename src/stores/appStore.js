@@ -9,15 +9,108 @@ export const useAppStore = defineStore('app', () => {
   let reviewWord = ref(null);//儲存上一個關卡的單字
   let gameState = ref(null);//遊戲暫停後狀態
   let lastWord = ref(null);
+  
   let wordDetailList = ref([]);//單字總表的單字資料
   let wordDetailIndex = ref(0);//單字總表的單字卡位置
+  
   let selectedJlpt = ref("N5");//村莊關卡
   let levelsByJlpt = ref({//字庫完整資料
     N5: [],
     N4: []
   });
+
+  let gameResult = ref(null)
+
+
+  function setGameResult(result) {
+  gameResult.value = result
+}
+
+
+function goResultPage() {
+  page.value = 'result'
+}
+
+  
   const FAVORITE_WORDS_KEY = 'favoriteWordIds'
   let favoriteWordIds = ref([]);//加入愛心收藏的單字會顯示在個陣列裡
+
+  const LEVEL_RECORDS_KEY = 'levelRecords'
+  let levelRecords = ref({})
+  //關卡記錄
+  
+  const CLEAR_COOLDOWNS = [
+  12 * 60 * 60 * 1000,      // 第 1 次後：12 小時
+  1 * 24 * 60 * 60 * 1000,  // 第 2 次後：1 天
+  3 * 24 * 60 * 60 * 1000,  // 第 3 次後：3 天
+  7 * 24 * 60 * 60 * 1000,  // 第 4 次後：7 天
+  10 * 24 * 60 * 60 * 1000,  // 第 5 次後：10 天
+  14 * 24 * 60 * 60 * 1000, // 第 6 次後：14 天
+]
+
+  function getLevelId(level) {//給ID
+    return `${level.jlpt}-${level.id}`//XE : N5-3
+  }
+
+  function loadLevelRecords() {//讀取瀏覽器關卡記錄資料
+    const saved = localStorage.getItem(LEVEL_RECORDS_KEY)
+
+    if (saved) {
+      levelRecords.value = JSON.parse(saved)
+    }
+}
+
+  function saveLevelRecords() {//資料存到關卡記錄
+    localStorage.setItem(
+      LEVEL_RECORDS_KEY,
+      JSON.stringify(levelRecords.value)
+    )
+  }
+
+  function getLevelRecord(level) {//拿取關卡本身記錄
+    const levelId = getLevelId(level)
+
+    return levelRecords.value[levelId] || {
+      clearCount: 0,
+      lastClearedAt: null,
+      nextAvailableAt: null,
+      completed: false
+    }
+}
+
+  function recordLevelClear(level) {
+    const levelId = getLevelId(level)//拿ID
+
+    const oldRecord = getLevelRecord(level)//讀取舊記錄
+
+    const newClearCount = 
+    Math.min(oldRecord.clearCount + 1, 7)//過關次數+1
+
+    const now = Date.now()//拿此刻的時間
+
+    const completed = newClearCount >= 7//看破關次數是不是最後一關
+
+    let nextAvailableAt = null//宣告下次CD後時間，預設null
+
+    if (!completed) {//破關次數7次以內的話
+      const cooldown = CLEAR_COOLDOWNS[newClearCount - 1]//破關次數的冷卻時間
+      nextAvailableAt = now + cooldown//現在時間+CD時間
+    }
+
+    
+
+    levelRecords.value[levelId] = {
+      clearCount: newClearCount,
+      lastClearedAt: now,
+      nextAvailableAt,
+      completed
+    }
+
+    saveLevelRecords()
+}
+
+
+
 
 
   async function loadJlptLevels(jlpt) {
@@ -122,43 +215,69 @@ export const useAppStore = defineStore('app', () => {
     //反之沒加入蒐藏會是false就顯示透明愛心
 }
 
-function toggleFavorite(word) {
-  const wordId = getWordId(word)
+  function toggleFavorite(word) {
+    const wordId = getWordId(word)
 
-  if (favoriteWordIds.value.includes(wordId)) {
-    favoriteWordIds.value = favoriteWordIds.value.filter(id => id !== wordId)
-  } else {
-    favoriteWordIds.value.push(wordId)
+    if (favoriteWordIds.value.includes(wordId)) {
+      favoriteWordIds.value = favoriteWordIds.value.filter(id => id !== wordId)
+    } else {
+      favoriteWordIds.value.push(wordId)
+    }
+
+    saveFavoriteWords()
   }
 
-  saveFavoriteWords()
-}
-
-
-function loadFavoriteWords() {
-  const saved = localStorage.getItem(FAVORITE_WORDS_KEY)
-
-  if (saved) {
-    favoriteWordIds.value = JSON.parse(saved)
+  //讀取收藏單字資料
+  function loadFavoriteWords() {
+    const saved = localStorage.getItem(FAVORITE_WORDS_KEY)
+    //讀取瀏覽器中叫FAVORITE_WORDS_KEY的字串，並放到saved裡面
+    if (saved) {//如果saved有資料
+      favoriteWordIds.value = JSON.parse(saved)
+    }//就把它用JSON.parse轉成JS放到JSON.parse裡
   }
+
+  //存取收藏單字資料
+  function saveFavoriteWords() {
+    localStorage.setItem(//()內的內容忖到瀏覽器上，內容只能是字串(名稱，字串資料)
+      FAVORITE_WORDS_KEY,//名稱
+      JSON.stringify(favoriteWordIds.value)//字串資料
+    )
+  }
+
+  function clearFavoriteWords(){
+    favoriteWordIds.value = []
+    saveFavoriteWords()
+    playSound("/sounds/button.mp3")
+  };
+
+  function debugAdvanceCooldown(level, days = 1) {
+    const levelId = getLevelId(level)
+    const oldRecord = getLevelRecord(level)
+
+    if (!oldRecord.nextAvailableAt) return
+
+    levelRecords.value[levelId] = {
+      ...oldRecord,
+      nextAvailableAt: oldRecord.nextAvailableAt - days * 24 * 60 * 60 * 1000
+    }
+    saveLevelRecords()
 }
 
-function saveFavoriteWords() {
-  localStorage.setItem(
-    FAVORITE_WORDS_KEY,
-    JSON.stringify(favoriteWordIds.value)
-  )
-}
-
-loadFavoriteWords();
+  loadFavoriteWords();
+  loadLevelRecords();
 
 
   return { 
     page, levels, selectedLevel, mode, reviewWord, gameState,
     lastWord, wordDetailList, wordDetailIndex, selectedJlpt, 
     levelsByJlpt, favoriteWordIds, FAVORITE_WORDS_KEY,
+    LEVEL_RECORDS_KEY, levelRecords, CLEAR_COOLDOWNS,
+    gameResult,
     startLevel, startGame, backMenu, backCard, 
     wordList,openWordDetail, changeJlpt, loadJlptLevels,
     getWordId, isFavorite, toggleFavorite, loadFavoriteWords,
-    loadFavoriteWords}
+    loadFavoriteWords, clearFavoriteWords, getLevelId,
+    saveLevelRecords, getLevelRecord, recordLevelClear,
+    loadLevelRecords, debugAdvanceCooldown, setGameResult,
+    goResultPage}
 })

@@ -3,6 +3,7 @@ import { ref ,onMounted, computed} from 'vue';
 import { useAppStore } from './stores/appStore'
 
 const appStore = useAppStore();
+const isDev = import.meta.env.DEV
 
 
 // 2) 遊戲狀態
@@ -25,6 +26,11 @@ let ButtonsDisabled = ref(false);
 let stats = ref("對：0｜錯：0");
 let queueColor = ref("msg");
 let selectedIndex = ref(null);
+let clearRecorded = ref(false);
+
+let isRoundComplete = ref(false);//控制上一個單字，跳過?繼續?
+let firstWrongQuestionIds = ref([]);//第一次就答對的題目
+
 
 const props = defineProps({
   level: Object,
@@ -55,6 +61,14 @@ function playSound(src) {
   audio.play();
 }//播放音效
 
+function debugFinishRound() {
+  if (queue.value.length === 0) return
+
+  queue.value = []
+  render()
+}//通關測試
+
+
 function shuffle(arr){
   const a = arr.slice();
   for(let i=a.length-1;i>0;i--){
@@ -78,43 +92,51 @@ let goReviewCard = function(){
     lastWord : appStore.lastWord,
     queue : queue.value,
     correctCount : correctCount.value,
-    wrongCount : wrongCount.value})
+    wrongCount : wrongCount.value,
+    firstWrongQuestionIds: [...firstWrongQuestionIds.value]
+  })
 }
+
 
 //題目生成器
 let generateQuestions = function(words){
-  let questions = [];
+  let questions = []
+
 
   for(const w of words){
 
-    //1 日文 > 中文
+
     questions.push({
+      id: `${w.jlpt}-${w.levelId}-${w.jp}-jp-to-zh`,
       type: "jp-to-zh",
       question: w.jp,
       answer: w.zh,
       word: w
-    });
+    })
 
-    //2 中文 > 日文
+
     questions.push({
+      id: `${w.jlpt}-${w.levelId}-${w.jp}-zh-to-jp`,
       type: "zh-to-jp",
       question: w.zh,
       answer: w.jp,
       word: w
-    });
+    })
 
-    //3 例句填空
+
     questions.push({
+      id: `${w.jlpt}-${w.levelId}-${w.jp}-fill`,
       type: "fill",
       question: w.sentenceBlank,
       answer: w.jp,
       word: w
-    });
-  
+    })
   }
 
-  return shuffle(questions);
+
+  return shuffle(questions)
 }
+
 
 function pickWrongZh(correctZh){
       const pool = appStore.selectedLevel.words
@@ -132,16 +154,34 @@ function pickWrongJp(correctJp){
   return shuffle(pool).slice(0,2);
 }
 
-function render(){
-  if(queue.value.length === 0){
-    // 全部答對完成
-    question.value = "🎉 完成一輪";//完成後顯示
-    queueColor.value = "ok"
-    progress.value = `第 ${total.value}/${total.value} 題`;//完成後顯示
-    msg.value = "你終於把 10 題都答對了。人類的堅持偶爾也會派上用場。";//完成後顯示
-    ButtonsDisabled.value = true;
-    return;//強制結束
+function recordFirstWrong(question) {//第一次答錯打題目放到firstWrongQuestionIds陣列
+  if (!firstWrongQuestionIds.value.includes(question.id)) {
+    firstWrongQuestionIds.value.push(question.id)
   }
+}
+
+
+function render(){
+  if (queue.value.length === 0) {
+  if (!clearRecorded.value) {
+    appStore.recordLevelClear(appStore.selectedLevel)//更新關卡狀態
+    clearRecorded.value = true//防止執行兩次
+  }
+
+
+  isRoundComplete.value = true//控制上一個單字，跳過?繼續?這裡是繼續
+
+  //更新畫面
+  question.value = "🎉 完成一輪"
+  queueColor.value = "ok"
+  progress.value = `第 ${total.value}/${total.value} 題`
+  msg.value = "這輪完成了。人類記憶力勉強還能運作。"
+  ButtonsDisabled.value = true
+
+
+  return
+}
+
 
   selectedIndex.value = null;//清除答題選項
   ButtonsDisabled.value = false;//所有按鈕可以按
@@ -202,19 +242,28 @@ function pick(i){
     ButtonsDisabled.value = true;
     setTimeout(render, 1150);
   }else{
-    playSound("/sounds/wrong.mp3");
+  playSound("/sounds/wrong.mp3")
 
-    wrongCount.value++;
-    // 答錯：把題目移到隊尾
-    const wrongItem = queue.value.shift();
-    appStore.lastWord = wrongItem.word;
-    queue.value.push(wrongItem);
-    msg.value = "❌ 錯。它去隊尾排隊，等等再來煩你。";
-    queueColor.value = "ng"
-    ButtonsDisabled.value = true;
 
-    setTimeout(goReviewCard, 1150);
+  wrongCount.value++
+
+
+  const wrongItem = queue.value.shift()
+  recordFirstWrong(wrongItem)
+
+
+  appStore.lastWord = wrongItem.word
+  queue.value.push(wrongItem)
+
+
+  msg.value = "❌ 錯。它去隊尾排隊，等等再來煩你。"
+  queueColor.value = "ng"
+  ButtonsDisabled.value = true
+
+
+  setTimeout(goReviewCard, 1150)
   }
+
   stats.value = `對：${correctCount.value}｜錯：${wrongCount.value}`;}
 
 
@@ -223,6 +272,7 @@ function pick(i){
   if(queue.value.length === 0) return;
   wrongCount.value++;
   const item = queue.value.shift();
+  recordFirstWrong(item);
   appStore.lastWord = item.word;
   queue.value.push(item);
   msg.value = "⏭️ 跳過。它去後面等你。";
@@ -232,35 +282,68 @@ function pick(i){
   stats.value = `對：${correctCount.value}｜錯：${wrongCount.value}`;
 }
 
+function goResultPage() {
+  const record = appStore.getLevelRecord(appStore.selectedLevel)
+
+
+  const firstCorrectCount = total.value - firstWrongQuestionIds.value.length
+
+
+  appStore.setGameResult({
+    level: appStore.selectedLevel,
+    totalQuestions: total.value,
+    firstCorrectCount,
+    clearCount: record.clearCount,
+    nextAvailableAt: record.nextAvailableAt,
+    completed: record.completed
+  })
+
+
+  appStore.goResultPage()
+}
+
+
 let restart=function(){
-  // 初始化一輪：把 10 題洗牌放進 queue
-  if(!appStore.selectedLevel)return;//防bug如果沒有關卡資料先停住
-  
-  queue.value = generateQuestions(appStore.selectedLevel.words);
-  console.log(queue.value[0].type);
-  //props.level.words就是10個單字的各屬性，生成30題10個單子每個單式三種類形
-  //queue.value就會是一個陣列有30個物件每個物件就是一提的資料
-  
-  total.value = appStore.selectedLevel.words.length * 3;
-  //10個單字*3是三種類型共30題，total.value主要顯示介面而已
-  
-  correctCount.value = 0;//答對題數歸0
-  wrongCount.value = 0;//答錯題數歸0
-  msg.value = "";//清空互動介面
-  queueColor.value = "msg";//互動介面class回到預設
-  ButtonsDisabled.value = false;//解鎖按鈕
-  render();  
-};
+  if(!appStore.selectedLevel)return
+
+
+  queue.value = generateQuestions(appStore.selectedLevel.words)
+  total.value = appStore.selectedLevel.words.length * 3
+
+
+  clearRecorded.value = false//讓記錄過關次數的涵式是可以執行的狀態
+  isRoundComplete.value = false//ui按鈕顯示跳過跟上一個單字
+  firstWrongQuestionIds.value = []//錯題記錄清空
+
+
+  correctCount.value = 0
+  wrongCount.value = 0
+  msg.value = ""//提示詞清空
+  queueColor.value = "msg"//修改css屬性
+  ButtonsDisabled.value = false//解鎖按鈕
+
+
+  render()
+}
+
 
 let restore = function(saveState){
-  queue.value = saveState.queue;
-  total.value = appStore.selectedLevel.words.length * 3;
-  correctCount.value = saveState.correctCount;
-  wrongCount.value = saveState.wrongCount;
-  appStore.lastWord = saveState.lastWord;
+  queue.value = saveState.queue
+  total.value = appStore.selectedLevel.words.length * 3
+  correctCount.value = saveState.correctCount
+  wrongCount.value = saveState.wrongCount
+  firstWrongQuestionIds.value = saveState.firstWrongQuestionIds || []
+  appStore.lastWord = saveState.lastWord
 
-  render();
+
+  isRoundComplete.value = false
+  clearRecorded.value = false
+  ButtonsDisabled.value = false
+
+
+  render()
 }
+
 ;
 </script>
 
@@ -268,7 +351,7 @@ let restore = function(saveState){
   <div class="game-page">
     <!-- 頂部 -->
     <header class="game-header">
-      <button class="header-icon" @click="appStore.backMenu">×</button>
+      <button class="header-icon" @click="appStore.backMenu" :disabled="isRoundComplete" >×</button>
 
       <div class="header-title">
         <div class="level-title">地塊 61</div>
@@ -398,18 +481,39 @@ let restore = function(saveState){
       <button
         class="footer-btn"
         @click="goReviewCard"
+        v-if="!isRoundComplete"
         :disabled="queue.length === 0 || !appStore.lastWord"
-      >
+        >
         {{ !appStore.lastWord ? '上一個單字' : '上一個｜' + appStore.lastWord.jp }}
       </button>
 
       <button
         class="footer-btn"
         :disabled="ButtonsDisabled"
+        v-if="!isRoundComplete"
         @click="skip"
-      >
+        >
         {{ skipBtn }}
       </button>
+
+      <button
+        class="continue-btn"
+        v-if="isRoundComplete"
+        @click="goResultPage"
+        >
+        繼續
+      </button>
+
+
+      <button
+        v-if="isDev && !isRoundComplete"
+        class="footer-btn debug-btn"
+        @click="debugFinishRound"
+        >
+        測試通關
+      </button>
+
+
     </footer>
   </div>
 </template>
@@ -785,5 +889,25 @@ let restore = function(saveState){
   color: #e85d75;
   border-radius: 50%;
 }
+
+.debug-btn {
+  background: #bbb;
+  color: #fff;
+}
+
+.continue-btn {
+  flex: 1;
+  height: 44px;
+  border: none;
+  border-radius: 999px;
+  background: #68d0d8;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 5px 16px rgba(0, 0, 0, 0.08);
+}
+
+
 
 </style>
