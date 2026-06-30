@@ -16,7 +16,10 @@ export const useAppStore = defineStore('app', () => {
   let selectedJlpt = ref("N5");//村莊關卡
   let levelsByJlpt = ref({//字庫完整資料
     N5: [],
-    N4: []
+    N4: [],
+    N3: [],
+    N2: [],
+    N1: [],
   });
 
   let gameResult = ref(null)
@@ -118,7 +121,7 @@ function goResultPage() {
       return levelsByJlpt.value[jlpt]
     }
 
-    const response = await fetch(`/dist/${jlpt}.json`)
+    const response = await fetch(`/data/${jlpt}.json`)
     const data = await response.json()
 
     const normalizedLevels = data.levels.map(level => {
@@ -244,11 +247,18 @@ function goResultPage() {
     )
   }
 
-  function clearFavoriteWords(){
-    favoriteWordIds.value = []
-    saveFavoriteWords()
-    playSound("/sounds/button.mp3")
-  };
+  function clearFavoriteWords() {
+  favoriteWordIds.value = []
+  saveFavoriteWords()
+  playSound("/sounds/button.mp3")
+  }
+
+  function clearLevelRecords() {
+  levelRecords.value = {}
+  saveLevelRecords()
+  playSound("/sounds/button.mp3")
+  }
+
 
   function debugAdvanceCooldown(level, days = 1) {
     const levelId = getLevelId(level)
@@ -279,5 +289,5 @@ function goResultPage() {
     loadFavoriteWords, clearFavoriteWords, getLevelId,
     saveLevelRecords, getLevelRecord, recordLevelClear,
     loadLevelRecords, debugAdvanceCooldown, setGameResult,
-    goResultPage}
+    goResultPage, clearLevelRecords}
 })

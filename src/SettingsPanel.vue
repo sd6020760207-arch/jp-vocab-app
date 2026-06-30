@@ -14,17 +14,22 @@ const emit = defineEmits(['close'])
         <button class="close-btn" @click="emit('close')">×</button>
       </div>
 
-      <section class="setting-section">
-        <div>
-          <h3>重製資料</h3>
-          <p>清除收藏單字與本機保存資料。</p>
-        </div>
+      <div class="setting-section">
+        <h3>資料管理</h3>
+          <button
+            class="danger-btn"
+            @click="appStore.clearFavoriteWords()"
+            >
+            清除收藏愛心
+          </button>
 
-        <button class="danger-btn" 
-        @click="appStore.clearFavoriteWords(),emit('close')">
-          重製資料
-        </button>
-      </section>
+          <button
+            class="danger-btn"
+            @click="appStore.clearLevelRecords()"
+            >
+            清除關卡進度
+          </button>
+      </div>
     </div>
   </div>
 </template>
@@ -74,34 +79,33 @@ const emit = defineEmits(['close'])
 }
 
 .setting-section {
-  border: 1px solid #e6e0d8;
-  border-radius: 16px;
-  background: #fff;
-  padding: 16px;
+  margin-top: 18px;
 }
 
+
 .setting-section h3 {
-  margin: 0 0 6px;
-  font-size: 18px;
+  margin: 0 0 12px;
+  font-size: 16px;
   color: #3d352f;
 }
 
-.setting-section p {
-  margin: 0 0 14px;
-  font-size: 14px;
-  color: #777;
-  line-height: 1.5;
-}
 
 .danger-btn {
   width: 100%;
-  height: 42px;
   border: none;
-  border-radius: 999px;
-  background: #e85d75;
-  color: #fff;
+  border-radius: 16px;
+  background: #fff0f0;
+  color: #c94b4b;
+  padding: 14px 16px;
+  margin-bottom: 10px;
   font-size: 15px;
   font-weight: 700;
   cursor: pointer;
+  border: 1px solid #ffd0d0;
+}
+
+
+.danger-btn:active {
+  transform: scale(0.98);
 }
 </style>

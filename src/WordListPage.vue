@@ -10,6 +10,9 @@ const selectedMode = ref('all');//總表、收藏、學過 標籤
 onMounted(async () => {//開啟畫面抓全部單字API資料
   await appStore.loadJlptLevels('N5')//抓N5
   await appStore.loadJlptLevels('N4')//抓N4
+  await appStore.loadJlptLevels('N3')//抓N3
+  await appStore.loadJlptLevels('N2')//抓N2
+  await appStore.loadJlptLevels('N1')//抓N1
 })
 
 
@@ -37,7 +40,7 @@ const allWords = computed(() => {
 
 
   const jlptList = selectedTab.value === 'all'//如果selectedTab.value === 'all'
-    ? ['N5', 'N4']//jlptList=['N5', 'N4']
+    ? ['N5', 'N4', 'N3', 'N2', 'N1']//jlptList=['N5', 'N4']
     : [selectedTab.value]//不然就是選擇的那個等級
 
 
@@ -106,27 +109,14 @@ const allWords = computed(() => {
 
     <div class="tab-bar">
     <button
-      :class="{ active: selectedTab === 'all' }"
-      @click="selectedTab = 'all'"
+      v-for="tab in ['all', 'N5', 'N4', 'N3', 'N2', 'N1']"
+      :key="tab"
+      :class="{ active: selectedTab === tab }"
+      @click="selectedTab = tab"
       >
-      All
-    </button>
-
-      <button
-        :class="{ active: selectedTab === 'N5' }"
-        @click="selectedTab = 'N5'"
-        >
-        N5
+      {{ tab === 'all' ? 'All' : tab }}
       </button>
-
-      <button
-        :class="{ active: selectedTab === 'N4' }"
-        @click="selectedTab = 'N4'"
-        >
-        N4
-      </button>
-  </div>
-
+    </div>
 
     <section class="word-scroll">
       <article

@@ -41,32 +41,10 @@ function getLevelClearText(level) {
   return `${record.clearCount} / 7`
 }
 
-const tiles = computed(() => {
-  const result = []
-
-  for (let i = 1; i <= 20; i++) {
-    const level = appStore.levels[i - 1]
-
-    result.push({
-      id: i,
-      level,
-      unlocked: !!level,
-      completed: !!level && i < 5,
-      current: !!level && i === 5,
-    })
-  }
-
-  return result
-})
-
-function handleTileClick(tile) {
-  if (!tile.unlocked) return
-  openLevelInfo(tile.level)
-}
-
 function openLevelInfo(level) {//打開關卡面板
   infoLevel.value = level//關卡
   showLevelInfoPanel.value = true//面板開關
+  playSound("/sounds/button.mp3");
 }
 
 function closeLevelInfo() {//關閉關卡資訊面板
@@ -85,6 +63,16 @@ function playSound(src) {
   audio.play();
 }//播放音效
 
+function showVillagePanelButtun(){
+  showVillagePanel.value = true;
+  playSound("/sounds/button.mp3");
+}
+
+function showSettingsPanelButtun(){
+  showSettingsPanel.value = true;
+  playSound("/sounds/button.mp3");
+}
+
 function wordList(){
   playSound("/sounds/button.mp3");
   appStore.page = "wordList"
@@ -100,16 +88,10 @@ function getLevelClearCount(level) {
 <template>
   <div class="village-page">
     <header class="top-bar">
-      <button class="icon-btn">×</button>
-
       <div class="title-block">
         <h1>{{appStore.selectedJlpt}}日文村莊</h1>
         <p>一起建造你的單字村莊吧！🌸</p>
       </div>
-
-      <button 
-      class="icon-btn"
-      @click="showSettingsPanel = true">⚙</button>
     </header>
 
     <section class="status-card">
@@ -170,11 +152,11 @@ function getLevelClearCount(level) {
 
     <div class="tanuki-talk">
       <div class="tanuki">🦝</div>
-      <div class="bubble">先從這塊開始吧～</div>
+      <div class="bubble">選擇一塊地塊開始吧!</div>
     </div>
 
     <nav class="bottom-nav">
-      <button @click="showVillagePanel = true" class="active">
+      <button @click="showVillagePanelButtun()" class="active">
         <span class="nav-icon">⛩</span>
         <span>村莊</span>
       </button>
@@ -189,7 +171,7 @@ function getLevelClearCount(level) {
         <span>收藏</span>
       </button>
 
-      <button  @click="showSettingsPanel = true">
+      <button  @click="showSettingsPanelButtun()">
         <span class="nav-icon">⚙</span>
         <span>設定</span>
       </button>
@@ -253,20 +235,8 @@ function getLevelClearCount(level) {
 .top-bar {
   position: relative;
   z-index: 1;
-  display: flex;
   justify-content: space-between;
   align-items: flex-start;
-}
-
-.icon-btn {
-  width: 38px;
-  height: 38px;
-  border: none;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.82);
-  font-size: 22px;
-  color: #555;
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
 }
 
 .title-block {

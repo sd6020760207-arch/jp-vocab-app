@@ -22,26 +22,21 @@ async function selectVillage(jlpt) {//選擇村莊等級資料
         <h2>選擇村莊</h2>
         <button class="close-btn" @click="emit('close')">×</button>
       </div>
-
-
       <button
+        v-for="jlpt in ['N5', 'N4', 'N3', 'N2', 'N1']"
+        :key="jlpt"
         class="village-option"
-        :class="{ active: appStore.selectedJlpt === 'N5' }"
-        @click="selectVillage('N5')"
-      >
-        <div class="village-name">N5 村莊</div>
-        <div class="village-desc">基礎單字區</div>
+        :class="{ active: appStore.selectedJlpt === jlpt }"
+        @click="selectVillage(jlpt)"
+        >
+        <div class="village-name">
+          {{ jlpt }} 日文村莊
+        </div>
+        <div class="village-desc">
+          {{ jlpt }} 單字關卡
+        </div>
       </button>
 
-
-      <button
-        class="village-option"
-        :class="{ active: appStore.selectedJlpt === 'N4' }"
-        @click="selectVillage('N4')"
-      >
-        <div class="village-name">N4 村莊</div>
-        <div class="village-desc">初中級單字區</div>
-      </button>
     </div>
   </div>
 </template>

@@ -1,0 +1,3844 @@
+{
+  "levels": [
+    {
+      "id": 1,
+      "title": "第一關",
+      "words": [
+        {
+          "jp": "集める",
+          "hiragana": "あつめる",
+          "zh": "收集",
+          "pos": "動詞",
+          "sentenceBlank": "子どものころから切手を＿。",
+          "sentence": "子どものころから切手を集める。",
+          "sentenceZh": "從小時候開始收集郵票。"
+        },
+        {
+          "jp": "空港",
+          "hiragana": "くうこう",
+          "zh": "機場",
+          "pos": "名詞",
+          "sentenceBlank": "旅行の日に＿で友達と会う。",
+          "sentence": "旅行の日に空港で友達と会う。",
+          "sentenceZh": "旅行那天在機場和朋友見面。"
+        },
+        {
+          "jp": "深い",
+          "hiragana": "ふかい",
+          "zh": "深的",
+          "pos": "い形容詞",
+          "sentenceBlank": "この湖はとても＿。",
+          "sentence": "この湖はとても深い。",
+          "sentenceZh": "這個湖非常深。"
+        },
+        {
+          "jp": "壊れる",
+          "hiragana": "こわれる",
+          "zh": "壞掉",
+          "pos": "動詞",
+          "sentenceBlank": "古い時計が急に＿。",
+          "sentence": "古い時計が急に壊れる。",
+          "sentenceZh": "舊時鐘突然壞掉。"
+        },
+        {
+          "jp": "港",
+          "hiragana": "みなと",
+          "zh": "港口",
+          "pos": "名詞",
+          "sentenceBlank": "大きな船が＿に止まっている。",
+          "sentence": "大きな船が港に止まっている。",
+          "sentenceZh": "大船停在港口。"
+        },
+        {
+          "jp": "浅い",
+          "hiragana": "あさい",
+          "zh": "淺的",
+          "pos": "い形容詞",
+          "sentenceBlank": "この川は思ったより＿。",
+          "sentence": "この川は思ったより浅い。",
+          "sentenceZh": "這條河比想像中淺。"
+        },
+        {
+          "jp": "比べる",
+          "hiragana": "くらべる",
+          "zh": "比較",
+          "pos": "動詞",
+          "sentenceBlank": "買う前に二つの値段を＿。",
+          "sentence": "買う前に二つの値段を比べる。",
+          "sentenceZh": "買之前比較兩個價格。"
+        },
+        {
+          "jp": "勉強",
+          "hiragana": "べんきょう",
+          "zh": "學習",
+          "pos": "名詞・する動詞",
+          "sentenceBlank": "毎日少しずつ日本語を＿する。",
+          "sentence": "毎日少しずつ日本語を勉強する。",
+          "sentenceZh": "每天一點一點學習日文。"
+        },
+        {
+          "jp": "住所",
+          "hiragana": "じゅうしょ",
+          "zh": "地址",
+          "pos": "名詞",
+          "sentenceBlank": "申し込みの紙に＿を書く。",
+          "sentence": "申し込みの紙に住所を書く。",
+          "sentenceZh": "在報名表上寫地址。"
+        },
+        {
+          "jp": "さっき",
+          "hiragana": "さっき",
+          "zh": "剛才",
+          "pos": "副詞",
+          "sentenceBlank": "＿駅で友達に会った。",
+          "sentence": "さっき駅で友達に会った。",
+          "sentenceZh": "剛才在車站遇到朋友。"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "title": "第二關",
+      "words": [
+        {
+          "jp": "調べる",
+          "hiragana": "しらべる",
+          "zh": "查詢",
+          "pos": "動詞",
+          "sentenceBlank": "出かける前に電車の時間を＿。",
+          "sentence": "出かける前に電車の時間を調べる。",
+          "sentenceZh": "出門前查詢電車時間。"
+        },
+        {
+          "jp": "受付",
+          "hiragana": "うけつけ",
+          "zh": "櫃台／接待處",
+          "pos": "名詞",
+          "sentenceBlank": "病院に着いたらまず＿へ行く。",
+          "sentence": "病院に着いたらまず受付へ行く。",
+          "sentenceZh": "到醫院後先去櫃台。"
+        },
+        {
+          "jp": "固い",
+          "hiragana": "かたい",
+          "zh": "硬的",
+          "pos": "い形容詞",
+          "sentenceBlank": "このパンは少し＿。",
+          "sentence": "このパンは少し固い。",
+          "sentenceZh": "這個麵包有點硬。"
+        },
+        {
+          "jp": "見える",
+          "hiragana": "みえる",
+          "zh": "看得見",
+          "pos": "動詞",
+          "sentenceBlank": "晴れた日は遠くの山が＿。",
+          "sentence": "晴れた日は遠くの山が見える。",
+          "sentenceZh": "晴天時看得見遠方的山。"
+        },
+        {
+          "jp": "会場",
+          "hiragana": "かいじょう",
+          "zh": "會場",
+          "pos": "名詞",
+          "sentenceBlank": "イベントの＿は駅の近くだ。",
+          "sentence": "イベントの会場は駅の近くだ。",
+          "sentenceZh": "活動會場在車站附近。"
+        },
+        {
+          "jp": "柔らかい",
+          "hiragana": "やわらかい",
+          "zh": "柔軟的",
+          "pos": "い形容詞",
+          "sentenceBlank": "この肉はとても＿。",
+          "sentence": "この肉はとても柔らかい。",
+          "sentenceZh": "這塊肉非常嫩。"
+        },
+        {
+          "jp": "片付ける",
+          "hiragana": "かたづける",
+          "zh": "整理",
+          "pos": "動詞",
+          "sentenceBlank": "休みの日に部屋を＿。",
+          "sentence": "休みの日に部屋を片付ける。",
+          "sentenceZh": "假日整理房間。"
+        },
+        {
+          "jp": "練習",
+          "hiragana": "れんしゅう",
+          "zh": "練習",
+          "pos": "名詞・する動詞",
+          "sentenceBlank": "授業の後で発音を＿する。",
+          "sentence": "授業の後で発音を練習する。",
+          "sentenceZh": "下課後練習發音。"
+        },
+        {
+          "jp": "教室",
+          "hiragana": "きょうしつ",
+          "zh": "教室",
+          "pos": "名詞",
+          "sentenceBlank": "授業の前に＿を掃除する。",
+          "sentence": "授業の前に教室を掃除する。",
+          "sentenceZh": "上課前打掃教室。"
+        },
+        {
+          "jp": "あとで",
+          "hiragana": "あとで",
+          "zh": "等一下／之後",
+          "pos": "副詞",
+          "sentenceBlank": "このメールには＿返事する。",
+          "sentence": "このメールにはあとで返事する。",
+          "sentenceZh": "這封郵件等一下再回。"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "title": "第三關",
+      "words": [
+        {
+          "jp": "捨てる",
+          "hiragana": "すてる",
+          "zh": "丟掉",
+          "pos": "動詞",
+          "sentenceBlank": "掃除の時に古い雑誌を＿。",
+          "sentence": "掃除の時に古い雑誌を捨てる。",
+          "sentenceZh": "打掃時丟掉舊雜誌。"
+        },
+        {
+          "jp": "授業",
+          "hiragana": "じゅぎょう",
+          "zh": "課程",
+          "pos": "名詞",
+          "sentenceBlank": "今日の＿は午後から始まる。",
+          "sentence": "今日の授業は午後から始まる。",
+          "sentenceZh": "今天的課從下午開始。"
+        },
+        {
+          "jp": "細かい",
+          "hiragana": "こまかい",
+          "zh": "細小／詳細",
+          "pos": "い形容詞",
+          "sentenceBlank": "この説明はとても＿。",
+          "sentence": "この説明はとても細かい。",
+          "sentenceZh": "這個說明非常詳細。"
+        },
+        {
+          "jp": "聞こえる",
+          "hiragana": "きこえる",
+          "zh": "聽得見",
+          "pos": "動詞",
+          "sentenceBlank": "窓を開けると鳥の声が＿。",
+          "sentence": "窓を開けると鳥の声が聞こえる。",
+          "sentenceZh": "打開窗戶就聽得見鳥叫聲。"
+        },
+        {
+          "jp": "宿題",
+          "hiragana": "しゅくだい",
+          "zh": "作業",
+          "pos": "名詞",
+          "sentenceBlank": "寝る前に＿を終わらせる。",
+          "sentence": "寝る前に宿題を終わらせる。",
+          "sentenceZh": "睡前完成作業。"
+        },
+        {
+          "jp": "細い",
+          "hiragana": "ほそい",
+          "zh": "細的",
+          "pos": "い形容詞",
+          "sentenceBlank": "この道はとても＿。",
+          "sentence": "この道はとても細い。",
+          "sentenceZh": "這條路非常窄。"
+        },
+        {
+          "jp": "選ぶ",
+          "hiragana": "えらぶ",
+          "zh": "選擇",
+          "pos": "動詞",
+          "sentenceBlank": "店でゆっくり好きな服を＿。",
+          "sentence": "店でゆっくり好きな服を選ぶ。",
+          "sentenceZh": "在店裡慢慢選擇喜歡的衣服。"
+        },
+        {
+          "jp": "旅行",
+          "hiragana": "りょこう",
+          "zh": "旅行",
+          "pos": "名詞・する動詞",
+          "sentenceBlank": "来年の春に北海道を＿する。",
+          "sentence": "来年の春に北海道を旅行する。",
+          "sentenceZh": "明年春天去旅行北海道。"
+        },
+        {
+          "jp": "試験",
+          "hiragana": "しけん",
+          "zh": "考試",
+          "pos": "名詞",
+          "sentenceBlank": "来週の＿のために勉強する。",
+          "sentence": "来週の試験のために勉強する。",
+          "sentenceZh": "為了下週的考試而讀書。"
+        },
+        {
+          "jp": "もうすぐ",
+          "hiragana": "もうすぐ",
+          "zh": "快要",
+          "pos": "副詞",
+          "sentenceBlank": "電車が＿来る。",
+          "sentence": "電車がもうすぐ来る。",
+          "sentenceZh": "電車快要來了。"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "title": "第四關",
+      "words": [
+        {
+          "jp": "決める",
+          "hiragana": "きめる",
+          "zh": "決定",
+          "pos": "動詞",
+          "sentenceBlank": "家族と相談して旅行の日を＿。",
+          "sentence": "家族と相談して旅行の日を決める。",
+          "sentenceZh": "和家人商量後決定旅行日期。"
+        },
+        {
+          "jp": "結果",
+          "hiragana": "けっか",
+          "zh": "結果",
+          "pos": "名詞",
+          "sentenceBlank": "試験の＿をメールで見る。",
+          "sentence": "試験の結果をメールで見る。",
+          "sentenceZh": "用郵件查看考試結果。"
+        },
+        {
+          "jp": "太い",
+          "hiragana": "ふとい",
+          "zh": "粗的",
+          "pos": "い形容詞",
+          "sentenceBlank": "このペンは少し＿。",
+          "sentence": "このペンは少し太い。",
+          "sentenceZh": "這支筆有點粗。"
+        },
+        {
+          "jp": "変わる",
+          "hiragana": "かわる",
+          "zh": "改變",
+          "pos": "動詞",
+          "sentenceBlank": "春になると町の色が＿。",
+          "sentence": "春になると町の色が変わる。",
+          "sentenceZh": "到了春天，城市的色彩會改變。"
+        },
+        {
+          "jp": "予定",
+          "hiragana": "よてい",
+          "zh": "預定／計畫",
+          "pos": "名詞",
+          "sentenceBlank": "明日の＿を手帳に書く。",
+          "sentence": "明日の予定を手帳に書く。",
+          "sentenceZh": "把明天的預定寫在手帳上。"
+        },
+        {
+          "jp": "薄い",
+          "hiragana": "うすい",
+          "zh": "薄的／淡的",
+          "pos": "い形容詞",
+          "sentenceBlank": "このスープは味が＿。",
+          "sentence": "このスープは味が薄い。",
+          "sentenceZh": "這個湯味道很淡。"
+        },
+        {
+          "jp": "直す",
+          "hiragana": "なおす",
+          "zh": "修理",
+          "pos": "動詞",
+          "sentenceBlank": "父が家で壊れた時計を＿。",
+          "sentence": "父が家で壊れた時計を直す。",
+          "sentenceZh": "爸爸在家修理壞掉的時鐘。"
+        },
+        {
+          "jp": "予約",
+          "hiragana": "よやく",
+          "zh": "預約",
+          "pos": "名詞・する動詞",
+          "sentenceBlank": "旅行の前にホテルを＿する。",
+          "sentence": "旅行の前にホテルを予約する。",
+          "sentenceZh": "旅行前預約飯店。"
+        },
+        {
+          "jp": "約束",
+          "hiragana": "やくそく",
+          "zh": "約定",
+          "pos": "名詞",
+          "sentenceBlank": "友達との＿を忘れない。",
+          "sentence": "友達との約束を忘れない。",
+          "sentenceZh": "不忘記和朋友的約定。"
+        },
+        {
+          "jp": "しばらく",
+          "hiragana": "しばらく",
+          "zh": "一段時間",
+          "pos": "副詞",
+          "sentenceBlank": "ここで＿待ってください。",
+          "sentence": "ここでしばらく待ってください。",
+          "sentenceZh": "請在這裡等一段時間。"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "title": "第五關",
+      "words": [
+        {
+          "jp": "変える",
+          "hiragana": "かえる",
+          "zh": "改變",
+          "pos": "動詞",
+          "sentenceBlank": "雨が降ったので予定を＿。",
+          "sentence": "雨が降ったので予定を変える。",
+          "sentenceZh": "因為下雨，所以改變計畫。"
+        },
+        {
+          "jp": "用事",
+          "hiragana": "ようじ",
+          "zh": "事情／要事",
+          "pos": "名詞",
+          "sentenceBlank": "今日は＿があるので早く帰る。",
+          "sentence": "今日は用事があるので早く帰る。",
+          "sentenceZh": "今天有事，所以早點回家。"
+        },
+        {
+          "jp": "濃い",
+          "hiragana": "こい",
+          "zh": "濃的",
+          "pos": "い形容詞",
+          "sentenceBlank": "このコーヒーは味が＿。",
+          "sentence": "このコーヒーは味が濃い。",
+          "sentenceZh": "這杯咖啡味道很濃。"
+        },
+        {
+          "jp": "続く",
+          "hiragana": "つづく",
+          "zh": "持續",
+          "pos": "動詞",
+          "sentenceBlank": "この道は駅までまっすぐ＿。",
+          "sentence": "この道は駅までまっすぐ続く。",
+          "sentenceZh": "這條路一直通到車站。"
+        },
+        {
+          "jp": "都合",
+          "hiragana": "つごう",
+          "zh": "方便／情況",
+          "pos": "名詞",
+          "sentenceBlank": "明日は＿が悪い。",
+          "sentence": "明日は都合が悪い。",
+          "sentenceZh": "明天不方便。"
+        },
+        {
+          "jp": "珍しい",
+          "hiragana": "めずらしい",
+          "zh": "少見的／珍奇的",
+          "pos": "い形容詞",
+          "sentenceBlank": "これはとても＿花だ。",
+          "sentence": "これはとても珍しい花だ。",
+          "sentenceZh": "這是非常少見的花。"
+        },
+        {
+          "jp": "続ける",
+          "hiragana": "つづける",
+          "zh": "繼續",
+          "pos": "動詞",
+          "sentenceBlank": "忙しくても日本語の勉強を＿。",
+          "sentence": "忙しくても日本語の勉強を続ける。",
+          "sentenceZh": "就算很忙也繼續日文學習。"
+        },
+        {
+          "jp": "準備",
+          "hiragana": "じゅんび",
+          "zh": "準備",
+          "pos": "名詞・する動詞",
+          "sentenceBlank": "出発の前に荷物を＿する。",
+          "sentence": "出発の前に荷物を準備する。",
+          "sentenceZh": "出發前準備行李。"
+        },
+        {
+          "jp": "連絡",
+          "hiragana": "れんらく",
+          "zh": "聯絡",
+          "pos": "名詞",
+          "sentenceBlank": "駅に着いたら友達に＿する。",
+          "sentence": "駅に着いたら友達に連絡する。",
+          "sentenceZh": "到車站後聯絡朋友。"
+        },
+        {
+          "jp": "だんだん",
+          "hiragana": "だんだん",
+          "zh": "漸漸",
+          "pos": "副詞",
+          "sentenceBlank": "日本語が＿わかるようになった。",
+          "sentence": "日本語がだんだんわかるようになった。",
+          "sentenceZh": "漸漸變得懂日文了。"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "title": "第六關",
+      "words": [
+        {
+          "jp": "残す",
+          "hiragana": "のこす",
+          "zh": "留下",
+          "pos": "動詞",
+          "sentenceBlank": "友達のためにメモを＿。",
+          "sentence": "友達のためにメモを残す。",
+          "sentenceZh": "為了朋友留下便條。"
+        },
+        {
+          "jp": "返事",
+          "hiragana": "へんじ",
+          "zh": "回覆",
+          "pos": "名詞",
+          "sentenceBlank": "先生からの＿を待っている。",
+          "sentence": "先生からの返事を待っている。",
+          "sentenceZh": "正在等老師的回覆。"
+        },
+        {
+          "jp": "正しい",
+          "hiragana": "ただしい",
+          "zh": "正確的",
+          "pos": "い形容詞",
+          "sentenceBlank": "＿答えを選ぶ。",
+          "sentence": "正しい答えを選ぶ。",
+          "sentenceZh": "選擇正確答案。"
+        },
+        {
+          "jp": "残る",
+          "hiragana": "のこる",
+          "zh": "留下／剩下",
+          "pos": "動詞",
+          "sentenceBlank": "冷蔵庫にケーキが少し＿。",
+          "sentence": "冷蔵庫にケーキが少し残る。",
+          "sentenceZh": "冰箱裡還剩一點蛋糕。"
+        },
+        {
+          "jp": "理由",
+          "hiragana": "りゆう",
+          "zh": "理由",
+          "pos": "名詞",
+          "sentenceBlank": "休む＿を先生に話す。",
+          "sentence": "休む理由を先生に話す。",
+          "sentenceZh": "向老師說明請假的理由。"
+        },
+        {
+          "jp": "読みづらい",
+          "hiragana": "よみづらい",
+          "zh": "難讀的",
+          "pos": "い形容詞",
+          "sentenceBlank": "この字は小さくて＿。",
+          "sentence": "この字は小さくて読みづらい。",
+          "sentenceZh": "這個字很小，很難讀。"
+        },
+        {
+          "jp": "上げる",
+          "hiragana": "あげる",
+          "zh": "舉起／提高",
+          "pos": "動詞",
+          "sentenceBlank": "質問がある時は手を＿。",
+          "sentence": "質問がある時は手を上げる。",
+          "sentenceZh": "有問題時舉起／提高手。"
+        },
+        {
+          "jp": "説明",
+          "hiragana": "せつめい",
+          "zh": "說明",
+          "pos": "名詞・する動詞",
+          "sentenceBlank": "先生が使い方を＿する。",
+          "sentence": "先生が使い方を説明する。",
+          "sentenceZh": "老師說明使用方法。"
+        },
+        {
+          "jp": "方法",
+          "hiragana": "ほうほう",
+          "zh": "方法",
+          "pos": "名詞",
+          "sentenceBlank": "いい勉強の＿を探している。",
+          "sentence": "いい勉強の方法を探している。",
+          "sentenceZh": "正在找好的學習方法。"
+        },
+        {
+          "jp": "どんどん",
+          "hiragana": "どんどん",
+          "zh": "不斷地／越來越",
+          "pos": "副詞",
+          "sentenceBlank": "町が＿便利になる。",
+          "sentence": "町がどんどん便利になる。",
+          "sentenceZh": "城市變得越來越方便。"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "title": "第七關",
+      "words": [
+        {
+          "jp": "下げる",
+          "hiragana": "さげる",
+          "zh": "降低／放低",
+          "pos": "動詞",
+          "sentenceBlank": "夜なのでテレビの音を＿。",
+          "sentence": "夜なのでテレビの音を下げる。",
+          "sentenceZh": "因為是晚上，所以降低／放低電視音量。"
+        },
+        {
+          "jp": "意見",
+          "hiragana": "いけん",
+          "zh": "意見",
+          "pos": "名詞",
+          "sentenceBlank": "会議で自分の＿を言う。",
+          "sentence": "会議で自分の意見を言う。",
+          "sentenceZh": "在會議中說自己的意見。"
+        },
+        {
+          "jp": "眠い",
+          "hiragana": "ねむい",
+          "zh": "想睡的",
+          "pos": "い形容詞",
+          "sentenceBlank": "今日は朝からとても＿。",
+          "sentence": "今日は朝からとても眠い。",
+          "sentenceZh": "今天從早上開始就很想睡。"
+        },
+        {
+          "jp": "足りる",
+          "hiragana": "たりる",
+          "zh": "足夠",
+          "pos": "動詞",
+          "sentenceBlank": "このお金で昼ご飯は＿。",
+          "sentence": "このお金で昼ご飯は足りる。",
+          "sentenceZh": "這些錢夠吃午餐。"
+        },
+        {
+          "jp": "意味",
+          "hiragana": "いみ",
+          "zh": "意思",
+          "pos": "名詞",
+          "sentenceBlank": "この文の＿は簡単だ。",
+          "sentence": "この文の意味は簡単だ。",
+          "sentenceZh": "這個句子的意思很簡單。"
+        },
+        {
+          "jp": "恥ずかしい",
+          "hiragana": "はずかしい",
+          "zh": "害羞／丟臉",
+          "pos": "い形容詞",
+          "sentenceBlank": "人前で話すのは少し＿。",
+          "sentence": "人前で話すのは少し恥ずかしい。",
+          "sentenceZh": "在人前說話有點害羞。"
+        },
+        {
+          "jp": "増やす",
+          "hiragana": "ふやす",
+          "zh": "增加",
+          "pos": "動詞",
+          "sentenceBlank": "試験の前に練習の時間を＿。",
+          "sentence": "試験の前に練習の時間を増やす。",
+          "sentenceZh": "考試前增加練習時間。"
+        },
+        {
+          "jp": "質問",
+          "hiragana": "しつもん",
+          "zh": "提問",
+          "pos": "名詞・する動詞",
+          "sentenceBlank": "わからない時に文法を＿する。",
+          "sentence": "わからない時に文法を質問する。",
+          "sentenceZh": "不懂的時候提問文法。"
+        },
+        {
+          "jp": "文化",
+          "hiragana": "ぶんか",
+          "zh": "文化",
+          "pos": "名詞",
+          "sentenceBlank": "日本の＿に興味がある。",
+          "sentence": "日本の文化に興味がある。",
+          "sentenceZh": "對日本文化有興趣。"
+        },
+        {
+          "jp": "はっきり",
+          "hiragana": "はっきり",
+          "zh": "清楚地",
+          "pos": "副詞",
+          "sentenceBlank": "大きな声で＿話してください。",
+          "sentence": "大きな声ではっきり話してください。",
+          "sentenceZh": "請大聲清楚地說。"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "title": "第八關",
+      "words": [
+        {
+          "jp": "減らす",
+          "hiragana": "へらす",
+          "zh": "減少",
+          "pos": "動詞",
+          "sentenceBlank": "健康のために砂糖を＿。",
+          "sentence": "健康のために砂糖を減らす。",
+          "sentenceZh": "為了健康減少糖。"
+        },
+        {
+          "jp": "習慣",
+          "hiragana": "しゅうかん",
+          "zh": "習慣",
+          "pos": "名詞",
+          "sentenceBlank": "朝早く起きる＿をつける。",
+          "sentence": "朝早く起きる習慣をつける。",
+          "sentenceZh": "養成早起的習慣。"
+        },
+        {
+          "jp": "寂しい",
+          "hiragana": "さびしい",
+          "zh": "寂寞的",
+          "pos": "い形容詞",
+          "sentenceBlank": "一人で暮らすと時々＿。",
+          "sentence": "一人で暮らすと時々寂しい。",
+          "sentenceZh": "一個人生活時有時會寂寞。"
+        },
+        {
+          "jp": "急ぐ",
+          "hiragana": "いそぐ",
+          "zh": "趕急",
+          "pos": "動詞",
+          "sentenceBlank": "電車の時間が近いので駅まで＿。",
+          "sentence": "電車の時間が近いので駅まで急ぐ。",
+          "sentenceZh": "因為電車時間快到了，所以趕去車站。"
+        },
+        {
+          "jp": "生活",
+          "hiragana": "せいかつ",
+          "zh": "生活",
+          "pos": "名詞",
+          "sentenceBlank": "新しい町での＿に慣れる。",
+          "sentence": "新しい町での生活に慣れる。",
+          "sentenceZh": "習慣在新城市的生活。"
+        },
+        {
+          "jp": "怖い",
+          "hiragana": "こわい",
+          "zh": "可怕的",
+          "pos": "い形容詞",
+          "sentenceBlank": "夜の森は少し＿。",
+          "sentence": "夜の森は少し怖い。",
+          "sentenceZh": "夜晚的森林有點可怕。"
+        },
+        {
+          "jp": "温める",
+          "hiragana": "あたためる",
+          "zh": "加熱",
+          "pos": "動詞",
+          "sentenceBlank": "寒い日にスープを＿。",
+          "sentence": "寒い日にスープを温める。",
+          "sentenceZh": "冷天加熱湯。"
+        },
+        {
+          "jp": "確認",
+          "hiragana": "かくにん",
+          "zh": "確認",
+          "pos": "名詞・する動詞",
+          "sentenceBlank": "出かける前に電車の時間を＿する。",
+          "sentence": "出かける前に電車の時間を確認する。",
+          "sentenceZh": "出門前確認電車時間。"
+        },
+        {
+          "jp": "仕事",
+          "hiragana": "しごと",
+          "zh": "工作",
+          "pos": "名詞",
+          "sentenceBlank": "明日の＿は朝九時からだ。",
+          "sentence": "明日の仕事は朝九時からだ。",
+          "sentenceZh": "明天的工作從早上九點開始。"
+        },
+        {
+          "jp": "しっかり",
+          "hiragana": "しっかり",
+          "zh": "好好地／扎實地",
+          "pos": "副詞",
+          "sentenceBlank": "試験の前に＿勉強する。",
+          "sentence": "試験の前にしっかり勉強する。",
+          "sentenceZh": "考試前好好讀書。"
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "title": "第九關",
+      "words": [
+        {
+          "jp": "沸かす",
+          "hiragana": "わかす",
+          "zh": "燒開",
+          "pos": "動詞",
+          "sentenceBlank": "朝ご飯の前にお湯を＿。",
+          "sentence": "朝ご飯の前にお湯を沸かす。",
+          "sentenceZh": "早餐前燒開熱水。"
+        },
+        {
+          "jp": "会社",
+          "hiragana": "かいしゃ",
+          "zh": "公司",
+          "pos": "名詞",
+          "sentenceBlank": "父は毎朝＿へ行く。",
+          "sentence": "父は毎朝会社へ行く。",
+          "sentenceZh": "爸爸每天早上去公司。"
+        },
+        {
+          "jp": "苦い",
+          "hiragana": "にがい",
+          "zh": "苦的",
+          "pos": "い形容詞",
+          "sentenceBlank": "この薬はとても＿。",
+          "sentence": "この薬はとても苦い。",
+          "sentenceZh": "這個藥非常苦。"
+        },
+        {
+          "jp": "遅れる",
+          "hiragana": "おくれる",
+          "zh": "遲到／延誤",
+          "pos": "動詞",
+          "sentenceBlank": "雨の日はバスがよく＿。",
+          "sentence": "雨の日はバスがよく遅れる。",
+          "sentenceZh": "雨天公車常常誤點。"
+        },
+        {
+          "jp": "社長",
+          "hiragana": "しゃちょう",
+          "zh": "社長",
+          "pos": "名詞",
+          "sentenceBlank": "＿が新しい計画を話す。",
+          "sentence": "社長が新しい計画を話す。",
+          "sentenceZh": "社長說明新的計畫。"
+        },
+        {
+          "jp": "甘い",
+          "hiragana": "あまい",
+          "zh": "甜的",
+          "pos": "い形容詞",
+          "sentenceBlank": "このケーキはかなり＿。",
+          "sentence": "このケーキはかなり甘い。",
+          "sentenceZh": "這個蛋糕相當甜。"
+        },
+        {
+          "jp": "焼く",
+          "hiragana": "やく",
+          "zh": "烤／煎",
+          "pos": "動詞",
+          "sentenceBlank": "夕食に魚を＿。",
+          "sentence": "夕食に魚を焼く。",
+          "sentenceZh": "晚餐烤／煎魚。"
+        },
+        {
+          "jp": "連絡",
+          "hiragana": "れんらく",
+          "zh": "聯絡",
+          "pos": "名詞・する動詞",
+          "sentenceBlank": "予定が変わったら友達を＿する。",
+          "sentence": "予定が変わったら友達を連絡する。",
+          "sentenceZh": "計畫改變時聯絡朋友。"
+        },
+        {
+          "jp": "部長",
+          "hiragana": "ぶちょう",
+          "zh": "部長",
+          "pos": "名詞",
+          "sentenceBlank": "＿に資料を渡す。",
+          "sentence": "部長に資料を渡す。",
+          "sentenceZh": "把資料交給部長。"
+        },
+        {
+          "jp": "ちゃんと",
+          "hiragana": "ちゃんと",
+          "zh": "確實地／好好地",
+          "pos": "副詞",
+          "sentenceBlank": "出かける前に窓を＿閉める。",
+          "sentence": "出かける前に窓をちゃんと閉める。",
+          "sentenceZh": "出門前確實把窗戶關好。"
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "title": "第十關",
+      "words": [
+        {
+          "jp": "煮る",
+          "hiragana": "にる",
+          "zh": "煮",
+          "pos": "動詞",
+          "sentenceBlank": "鍋で野菜を＿。",
+          "sentence": "鍋で野菜を煮る。",
+          "sentenceZh": "用鍋子煮蔬菜。"
+        },
+        {
+          "jp": "店長",
+          "hiragana": "てんちょう",
+          "zh": "店長",
+          "pos": "名詞",
+          "sentenceBlank": "＿がアルバイトに仕事を教える。",
+          "sentence": "店長がアルバイトに仕事を教える。",
+          "sentenceZh": "店長教打工人員工作。"
+        },
+        {
+          "jp": "辛い",
+          "hiragana": "からい",
+          "zh": "辣的",
+          "pos": "い形容詞",
+          "sentenceBlank": "このカレーはとても＿。",
+          "sentence": "このカレーはとても辛い。",
+          "sentenceZh": "這個咖哩非常辣。"
+        },
+        {
+          "jp": "間に合う",
+          "hiragana": "まにあう",
+          "zh": "來得及",
+          "pos": "動詞",
+          "sentenceBlank": "今出れば授業に＿。",
+          "sentence": "今出れば授業に間に合う。",
+          "sentenceZh": "現在出門的話，上課來得及。"
+        },
+        {
+          "jp": "事務所",
+          "hiragana": "じむしょ",
+          "zh": "事務所／辦公室",
+          "pos": "名詞",
+          "sentenceBlank": "午後に＿で書類を書く。",
+          "sentence": "午後に事務所で書類を書く。",
+          "sentenceZh": "下午在辦公室寫文件。"
+        },
+        {
+          "jp": "酸っぱい",
+          "hiragana": "すっぱい",
+          "zh": "酸的",
+          "pos": "い形容詞",
+          "sentenceBlank": "このみかんは少し＿。",
+          "sentence": "このみかんは少し酸っぱい。",
+          "sentenceZh": "這個橘子有點酸。"
+        },
+        {
+          "jp": "混ぜる",
+          "hiragana": "まぜる",
+          "zh": "攪拌／混合",
+          "pos": "動詞",
+          "sentenceBlank": "ボウルで卵と牛乳を＿。",
+          "sentence": "ボウルで卵と牛乳を混ぜる。",
+          "sentenceZh": "在碗裡攪拌／混合蛋和牛奶。"
+        },
+        {
+          "jp": "相談",
+          "hiragana": "そうだん",
+          "zh": "商量",
+          "pos": "名詞・する動詞",
+          "sentenceBlank": "大事なことは家族を＿する。",
+          "sentence": "大事なことは家族を相談する。",
+          "sentenceZh": "重要的事情商量家人。"
+        },
+        {
+          "jp": "工場",
+          "hiragana": "こうじょう",
+          "zh": "工廠",
+          "pos": "名詞",
+          "sentenceBlank": "この町には大きな＿がある。",
+          "sentence": "この町には大きな工場がある。",
+          "sentenceZh": "這個城市有大工廠。"
+        },
+        {
+          "jp": "なるべく",
+          "hiragana": "なるべく",
+          "zh": "盡量",
+          "pos": "副詞",
+          "sentenceBlank": "健康のために＿歩く。",
+          "sentence": "健康のためになるべく歩く。",
+          "sentenceZh": "為了健康盡量走路。"
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "title": "第十一關",
+      "words": [
+        {
+          "jp": "包む",
+          "hiragana": "つつむ",
+          "zh": "包起來",
+          "pos": "動詞",
+          "sentenceBlank": "きれいな紙でプレゼントを＿。",
+          "sentence": "きれいな紙でプレゼントを包む。",
+          "sentenceZh": "用漂亮的紙包起來禮物。"
+        },
+        {
+          "jp": "美術館",
+          "hiragana": "びじゅつかん",
+          "zh": "美術館",
+          "pos": "名詞",
+          "sentenceBlank": "日曜日に＿で絵を見る。",
+          "sentence": "日曜日に美術館で絵を見る。",
+          "sentenceZh": "星期日在美術館看畫。"
+        },
+        {
+          "jp": "うるさい",
+          "hiragana": "うるさい",
+          "zh": "吵的",
+          "pos": "い形容詞",
+          "sentenceBlank": "隣の部屋が少し＿。",
+          "sentence": "隣の部屋が少しうるさい。",
+          "sentenceZh": "隔壁房間有點吵。"
+        },
+        {
+          "jp": "渡る",
+          "hiragana": "わたる",
+          "zh": "渡過／穿越",
+          "pos": "動詞",
+          "sentenceBlank": "信号が青になってから道を＿。",
+          "sentence": "信号が青になってから道を渡る。",
+          "sentenceZh": "等紅綠燈變綠後再過馬路。"
+        },
+        {
+          "jp": "博物館",
+          "hiragana": "はくぶつかん",
+          "zh": "博物館",
+          "pos": "名詞",
+          "sentenceBlank": "旅行先で＿へ行く。",
+          "sentence": "旅行先で博物館へ行く。",
+          "sentenceZh": "在旅遊地去博物館。"
+        },
+        {
+          "jp": "美しい",
+          "hiragana": "うつくしい",
+          "zh": "美麗的",
+          "pos": "い形容詞",
+          "sentenceBlank": "この町の夜景は＿。",
+          "sentence": "この町の夜景は美しい。",
+          "sentenceZh": "這個城市的夜景很美。"
+        },
+        {
+          "jp": "飾る",
+          "hiragana": "かざる",
+          "zh": "裝飾",
+          "pos": "動詞",
+          "sentenceBlank": "花で部屋を＿。",
+          "sentence": "花で部屋を飾る。",
+          "sentenceZh": "用花裝飾房間。"
+        },
+        {
+          "jp": "招待",
+          "hiragana": "しょうたい",
+          "zh": "邀請",
+          "pos": "名詞・する動詞",
+          "sentenceBlank": "誕生日の会に友達を＿する。",
+          "sentence": "誕生日の会に友達を招待する。",
+          "sentenceZh": "生日會邀請朋友。"
+        },
+        {
+          "jp": "図書館",
+          "hiragana": "としょかん",
+          "zh": "圖書館",
+          "pos": "名詞",
+          "sentenceBlank": "静かな＿で本を読む。",
+          "sentence": "静かな図書館で本を読む。",
+          "sentenceZh": "在安靜的圖書館讀書。"
+        },
+        {
+          "jp": "できるだけ",
+          "hiragana": "できるだけ",
+          "zh": "盡可能",
+          "pos": "副詞",
+          "sentenceBlank": "＿早く返事をする。",
+          "sentence": "できるだけ早く返事をする。",
+          "sentenceZh": "盡可能早點回覆。"
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "title": "第十二關",
+      "words": [
+        {
+          "jp": "運ぶ",
+          "hiragana": "はこぶ",
+          "zh": "搬運",
+          "pos": "動詞",
+          "sentenceBlank": "友達と一緒に重い箱を＿。",
+          "sentence": "友達と一緒に重い箱を運ぶ。",
+          "sentenceZh": "和朋友一起搬運重箱子。"
+        },
+        {
+          "jp": "旅館",
+          "hiragana": "りょかん",
+          "zh": "日式旅館",
+          "pos": "名詞",
+          "sentenceBlank": "温泉の近くの＿に泊まる。",
+          "sentence": "温泉の近くの旅館に泊まる。",
+          "sentenceZh": "住在溫泉附近的日式旅館。"
+        },
+        {
+          "jp": "厳しい",
+          "hiragana": "きびしい",
+          "zh": "嚴格的",
+          "pos": "い形容詞",
+          "sentenceBlank": "先生は少し＿。",
+          "sentence": "先生は少し厳しい。",
+          "sentenceZh": "老師有點嚴格。"
+        },
+        {
+          "jp": "通る",
+          "hiragana": "とおる",
+          "zh": "經過／通過",
+          "pos": "動詞",
+          "sentenceBlank": "毎朝この道を＿。",
+          "sentence": "毎朝この道を通る。",
+          "sentenceZh": "每天早上經過這條路。"
+        },
+        {
+          "jp": "交通",
+          "hiragana": "こうつう",
+          "zh": "交通",
+          "pos": "名詞",
+          "sentenceBlank": "朝の＿はとても混む。",
+          "sentence": "朝の交通はとても混む。",
+          "sentenceZh": "早上的交通非常擁擠。"
+        },
+        {
+          "jp": "優しい",
+          "hiragana": "やさしい",
+          "zh": "溫柔／親切",
+          "pos": "い形容詞",
+          "sentenceBlank": "受付の人はとても＿。",
+          "sentence": "受付の人はとても優しい。",
+          "sentenceZh": "櫃台的人非常親切。"
+        },
+        {
+          "jp": "迎える",
+          "hiragana": "むかえる",
+          "zh": "迎接",
+          "pos": "動詞",
+          "sentenceBlank": "空港で友達を＿。",
+          "sentence": "空港で友達を迎える。",
+          "sentenceZh": "在機場迎接朋友。"
+        },
+        {
+          "jp": "紹介",
+          "hiragana": "しょうかい",
+          "zh": "介紹",
+          "pos": "名詞・する動詞",
+          "sentenceBlank": "新しい友達に先生を＿する。",
+          "sentence": "新しい友達に先生を紹介する。",
+          "sentenceZh": "向新朋友介紹老師。"
+        },
+        {
+          "jp": "地下鉄",
+          "hiragana": "ちかてつ",
+          "zh": "地下鐵",
+          "pos": "名詞",
+          "sentenceBlank": "雨の日は＿で学校へ行く。",
+          "sentence": "雨の日は地下鉄で学校へ行く。",
+          "sentenceZh": "下雨天搭地下鐵去學校。"
+        },
+        {
+          "jp": "たぶん",
+          "hiragana": "たぶん",
+          "zh": "大概／可能",
+          "pos": "副詞",
+          "sentenceBlank": "明日は＿雨だと思う。",
+          "sentence": "明日はたぶん雨だと思う。",
+          "sentenceZh": "我想明天大概會下雨。"
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "title": "第十三關",
+      "words": [
+        {
+          "jp": "送る",
+          "hiragana": "おくる",
+          "zh": "寄送／送",
+          "pos": "動詞",
+          "sentenceBlank": "郵便局から荷物を＿。",
+          "sentence": "郵便局から荷物を送る。",
+          "sentenceZh": "從郵局寄送／送包裹。"
+        },
+        {
+          "jp": "飛行機",
+          "hiragana": "ひこうき",
+          "zh": "飛機",
+          "pos": "名詞",
+          "sentenceBlank": "東京から札幌まで＿で行く。",
+          "sentence": "東京から札幌まで飛行機で行く。",
+          "sentenceZh": "從東京搭飛機去札幌。"
+        },
+        {
+          "jp": "詳しい",
+          "hiragana": "くわしい",
+          "zh": "詳細／熟悉",
+          "pos": "い形容詞",
+          "sentenceBlank": "兄は野球に＿。",
+          "sentence": "兄は野球に詳しい。",
+          "sentenceZh": "哥哥很懂棒球。"
+        },
+        {
+          "jp": "曲がる",
+          "hiragana": "まがる",
+          "zh": "轉彎",
+          "pos": "動詞",
+          "sentenceBlank": "銀行の角を右に＿。",
+          "sentence": "銀行の角を右に曲がる。",
+          "sentenceZh": "在銀行的轉角向右轉。"
+        },
+        {
+          "jp": "船",
+          "hiragana": "ふね",
+          "zh": "船",
+          "pos": "名詞",
+          "sentenceBlank": "港から大きな＿が出る。",
+          "sentence": "港から大きな船が出る。",
+          "sentenceZh": "大船從港口出發。"
+        },
+        {
+          "jp": "正直",
+          "hiragana": "しょうじき",
+          "zh": "誠實",
+          "pos": "な形容詞",
+          "sentenceBlank": "＿な人と一緒に働きたい。",
+          "sentence": "正直な人と一緒に働きたい。",
+          "sentenceZh": "想和誠實的人一起工作。"
+        },
+        {
+          "jp": "届ける",
+          "hiragana": "とどける",
+          "zh": "送達",
+          "pos": "動詞",
+          "sentenceBlank": "会社まで書類を＿。",
+          "sentence": "会社まで書類を届ける。",
+          "sentenceZh": "到公司送達文件。"
+        },
+        {
+          "jp": "注意",
+          "hiragana": "ちゅうい",
+          "zh": "注意／提醒",
+          "pos": "名詞・する動詞",
+          "sentenceBlank": "出発前に忘れ物を＿する。",
+          "sentence": "出発前に忘れ物を注意する。",
+          "sentenceZh": "出發前注意／提醒忘記的東西。"
+        },
+        {
+          "jp": "自転車",
+          "hiragana": "じてんしゃ",
+          "zh": "腳踏車",
+          "pos": "名詞",
+          "sentenceBlank": "駅まで＿で行く。",
+          "sentence": "駅まで自転車で行く。",
+          "sentenceZh": "騎腳踏車去車站。"
+        },
+        {
+          "jp": "きっと",
+          "hiragana": "きっと",
+          "zh": "一定",
+          "pos": "副詞",
+          "sentenceBlank": "彼は＿試験に合格する。",
+          "sentence": "彼はきっと試験に合格する。",
+          "sentenceZh": "他一定會考試合格。"
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "title": "第十四關",
+      "words": [
+        {
+          "jp": "頼む",
+          "hiragana": "たのむ",
+          "zh": "拜託／請求",
+          "pos": "動詞",
+          "sentenceBlank": "先輩に仕事を＿。",
+          "sentence": "先輩に仕事を頼む。",
+          "sentenceZh": "拜託前輩拜託／請求工作。"
+        },
+        {
+          "jp": "バイク",
+          "hiragana": "ばいく",
+          "zh": "機車",
+          "pos": "名詞・外来語",
+          "sentenceBlank": "兄は毎日＿で会社へ行く。",
+          "sentence": "兄は毎日バイクで会社へ行く。",
+          "sentenceZh": "哥哥每天騎機車去公司。"
+        },
+        {
+          "jp": "複雑",
+          "hiragana": "ふくざつ",
+          "zh": "複雜",
+          "pos": "な形容詞",
+          "sentenceBlank": "この説明は少し＿だ。",
+          "sentence": "この説明は少し複雑だ。",
+          "sentenceZh": "這個說明有點複雜。"
+        },
+        {
+          "jp": "上がる",
+          "hiragana": "あがる",
+          "zh": "上升",
+          "pos": "動詞",
+          "sentenceBlank": "春になると気温が少し＿。",
+          "sentence": "春になると気温が少し上がる。",
+          "sentenceZh": "到了春天氣溫會稍微上升。"
+        },
+        {
+          "jp": "道具",
+          "hiragana": "どうぐ",
+          "zh": "工具／道具",
+          "pos": "名詞",
+          "sentenceBlank": "料理にはいろいろな＿を使う。",
+          "sentence": "料理にはいろいろな道具を使う。",
+          "sentenceZh": "料理會用到各種工具。"
+        },
+        {
+          "jp": "特別",
+          "hiragana": "とくべつ",
+          "zh": "特別",
+          "pos": "な形容詞",
+          "sentenceBlank": "今日は私にとって＿な日だ。",
+          "sentence": "今日は私にとって特別な日だ。",
+          "sentenceZh": "今天對我來說是特別的日子。"
+        },
+        {
+          "jp": "手伝う",
+          "hiragana": "てつだう",
+          "zh": "幫忙",
+          "pos": "動詞",
+          "sentenceBlank": "週末に友達の引っ越しを＿。",
+          "sentence": "週末に友達の引っ越しを手伝う。",
+          "sentenceZh": "週末幫忙搬家。"
+        },
+        {
+          "jp": "利用",
+          "hiragana": "りよう",
+          "zh": "利用／使用",
+          "pos": "名詞・する動詞",
+          "sentenceBlank": "旅行の時に駅のロッカーを＿する。",
+          "sentence": "旅行の時に駅のロッカーを利用する。",
+          "sentenceZh": "旅行時利用／使用車站置物櫃。"
+        },
+        {
+          "jp": "機械",
+          "hiragana": "きかい",
+          "zh": "機器／機械",
+          "pos": "名詞",
+          "sentenceBlank": "この＿は使い方が簡単だ。",
+          "sentence": "この機械は使い方が簡単だ。",
+          "sentenceZh": "這台機器的用法很簡單。"
+        },
+        {
+          "jp": "もし",
+          "hiragana": "もし",
+          "zh": "如果",
+          "pos": "副詞",
+          "sentenceBlank": "＿時間があれば電話してください。",
+          "sentence": "もし時間があれば電話してください。",
+          "sentenceZh": "如果有時間，請打電話。"
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "title": "第十五關",
+      "words": [
+        {
+          "jp": "払う",
+          "hiragana": "はらう",
+          "zh": "支付",
+          "pos": "動詞",
+          "sentenceBlank": "レジでお金を＿。",
+          "sentence": "レジでお金を払う。",
+          "sentenceZh": "在收銀台支付錢。"
+        },
+        {
+          "jp": "電気",
+          "hiragana": "でんき",
+          "zh": "電／電燈",
+          "pos": "名詞",
+          "sentenceBlank": "部屋を出る前に＿を消す。",
+          "sentence": "部屋を出る前に電気を消す。",
+          "sentenceZh": "離開房間前關燈。"
+        },
+        {
+          "jp": "普通",
+          "hiragana": "ふつう",
+          "zh": "普通",
+          "pos": "な形容詞",
+          "sentenceBlank": "この店の値段は＿だ。",
+          "sentence": "この店の値段は普通だ。",
+          "sentenceZh": "這家店的價格很普通。"
+        },
+        {
+          "jp": "下がる",
+          "hiragana": "さがる",
+          "zh": "下降",
+          "pos": "動詞",
+          "sentenceBlank": "夜になると気温が＿。",
+          "sentence": "夜になると気温が下がる。",
+          "sentenceZh": "到了晚上氣溫會下降。"
+        },
+        {
+          "jp": "暖房",
+          "hiragana": "だんぼう",
+          "zh": "暖氣",
+          "pos": "名詞",
+          "sentenceBlank": "冬は部屋で＿を使う。",
+          "sentence": "冬は部屋で暖房を使う。",
+          "sentenceZh": "冬天在房間使用暖氣。"
+        },
+        {
+          "jp": "自由",
+          "hiragana": "じゆう",
+          "zh": "自由",
+          "pos": "な形容詞",
+          "sentenceBlank": "休みの日は＿に過ごす。",
+          "sentence": "休みの日は自由に過ごす。",
+          "sentenceZh": "假日自由地度過。"
+        },
+        {
+          "jp": "返す",
+          "hiragana": "かえす",
+          "zh": "歸還",
+          "pos": "動詞",
+          "sentenceBlank": "図書館に借りた本を＿。",
+          "sentence": "図書館に借りた本を返す。",
+          "sentenceZh": "向圖書館歸還借來的書。"
+        },
+        {
+          "jp": "参加",
+          "hiragana": "さんか",
+          "zh": "參加",
+          "pos": "名詞・する動詞",
+          "sentenceBlank": "週末にイベントを＿する。",
+          "sentence": "週末にイベントを参加する。",
+          "sentenceZh": "週末參加活動。"
+        },
+        {
+          "jp": "冷房",
+          "hiragana": "れいぼう",
+          "zh": "冷氣",
+          "pos": "名詞",
+          "sentenceBlank": "暑い日は＿をつける。",
+          "sentence": "暑い日は冷房をつける。",
+          "sentenceZh": "熱天開冷氣。"
+        },
+        {
+          "jp": "ぜひ",
+          "hiragana": "ぜひ",
+          "zh": "務必／一定",
+          "pos": "副詞",
+          "sentenceBlank": "日本へ来たら＿会いましょう。",
+          "sentence": "日本へ来たらぜひ会いましょう。",
+          "sentenceZh": "來日本的話一定見面吧。"
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "title": "第十六關",
+      "words": [
+        {
+          "jp": "貸す",
+          "hiragana": "かす",
+          "zh": "借出",
+          "pos": "動詞",
+          "sentenceBlank": "弟に自転車を＿。",
+          "sentence": "弟に自転車を貸す。",
+          "sentenceZh": "借給弟弟借出腳踏車。"
+        },
+        {
+          "jp": "空気",
+          "hiragana": "くうき",
+          "zh": "空氣",
+          "pos": "名詞",
+          "sentenceBlank": "朝の山の＿はきれいだ。",
+          "sentence": "朝の山の空気はきれいだ。",
+          "sentenceZh": "早上山裡的空氣很清新。"
+        },
+        {
+          "jp": "不便",
+          "hiragana": "ふべん",
+          "zh": "不方便",
+          "pos": "な形容詞",
+          "sentenceBlank": "駅から遠いので少し＿だ。",
+          "sentence": "駅から遠いので少し不便だ。",
+          "sentenceZh": "因為離車站遠，所以有點不方便。"
+        },
+        {
+          "jp": "増える",
+          "hiragana": "ふえる",
+          "zh": "增加",
+          "pos": "動詞",
+          "sentenceBlank": "駅前に新しい店が＿。",
+          "sentence": "駅前に新しい店が増える。",
+          "sentenceZh": "車站前的新店增加了。"
+        },
+        {
+          "jp": "光",
+          "hiragana": "ひかり",
+          "zh": "光",
+          "pos": "名詞",
+          "sentenceBlank": "窓から朝の＿が入る。",
+          "sentence": "窓から朝の光が入る。",
+          "sentenceZh": "早晨的光從窗戶照進來。"
+        },
+        {
+          "jp": "残念",
+          "hiragana": "ざんねん",
+          "zh": "可惜／遺憾",
+          "pos": "な形容詞",
+          "sentenceBlank": "試合が中止になって＿だ。",
+          "sentence": "試合が中止になって残念だ。",
+          "sentenceZh": "比賽取消了，很可惜。"
+        },
+        {
+          "jp": "教える",
+          "hiragana": "おしえる",
+          "zh": "教",
+          "pos": "動詞",
+          "sentenceBlank": "友達に少し日本語を＿。",
+          "sentence": "友達に少し日本語を教える。",
+          "sentenceZh": "稍微教朋友教日文。"
+        },
+        {
+          "jp": "欠席",
+          "hiragana": "けっせき",
+          "zh": "缺席",
+          "pos": "名詞・する動詞",
+          "sentenceBlank": "風邪で授業を＿する。",
+          "sentence": "風邪で授業を欠席する。",
+          "sentenceZh": "因為感冒缺席課。"
+        },
+        {
+          "jp": "音",
+          "hiragana": "おと",
+          "zh": "聲音",
+          "pos": "名詞",
+          "sentenceBlank": "外から大きな＿が聞こえる。",
+          "sentence": "外から大きな音が聞こえる。",
+          "sentenceZh": "外面傳來很大的聲音。"
+        },
+        {
+          "jp": "たしか",
+          "hiragana": "たしか",
+          "zh": "我記得／確實",
+          "pos": "副詞",
+          "sentenceBlank": "＿駅の近くに銀行がある。",
+          "sentence": "たしか駅の近くに銀行がある。",
+          "sentenceZh": "我記得車站附近有銀行。"
+        }
+      ]
+    },
+    {
+      "id": 17,
+      "title": "第十七關",
+      "words": [
+        {
+          "jp": "忘れる",
+          "hiragana": "わすれる",
+          "zh": "忘記",
+          "pos": "動詞",
+          "sentenceBlank": "電車の中に傘を＿。",
+          "sentence": "電車の中に傘を忘れる。",
+          "sentenceZh": "在電車裡忘記傘。"
+        },
+        {
+          "jp": "声",
+          "hiragana": "こえ",
+          "zh": "聲音／嗓音",
+          "pos": "名詞",
+          "sentenceBlank": "先生の＿はよく聞こえる。",
+          "sentence": "先生の声はよく聞こえる。",
+          "sentenceZh": "老師的聲音聽得很清楚。"
+        },
+        {
+          "jp": "心配",
+          "hiragana": "しんぱい",
+          "zh": "擔心",
+          "pos": "な形容詞",
+          "sentenceBlank": "母は弟のことが＿だ。",
+          "sentence": "母は弟のことが心配だ。",
+          "sentenceZh": "媽媽擔心弟弟。"
+        },
+        {
+          "jp": "減る",
+          "hiragana": "へる",
+          "zh": "減少",
+          "pos": "動詞",
+          "sentenceBlank": "運動すると体重が少し＿。",
+          "sentence": "運動すると体重が少し減る。",
+          "sentenceZh": "運動後體重會稍微下降。"
+        },
+        {
+          "jp": "花",
+          "hiragana": "はな",
+          "zh": "花",
+          "pos": "名詞",
+          "sentenceBlank": "庭に赤い＿が咲いている。",
+          "sentence": "庭に赤い花が咲いている。",
+          "sentenceZh": "庭院裡開著紅色的花。"
+        },
+        {
+          "jp": "変",
+          "hiragana": "へん",
+          "zh": "奇怪",
+          "pos": "な形容詞",
+          "sentenceBlank": "この音は少し＿だ。",
+          "sentence": "この音は少し変だ。",
+          "sentenceZh": "這個聲音有點奇怪。"
+        },
+        {
+          "jp": "思い出す",
+          "hiragana": "おもいだす",
+          "zh": "想起",
+          "pos": "動詞",
+          "sentenceBlank": "写真を見て昔のことを＿。",
+          "sentence": "写真を見て昔のことを思い出す。",
+          "sentenceZh": "看照片想起以前的事。"
+        },
+        {
+          "jp": "出席",
+          "hiragana": "しゅっせき",
+          "zh": "出席",
+          "pos": "名詞・する動詞",
+          "sentenceBlank": "午後の会議を＿する。",
+          "sentence": "午後の会議を出席する。",
+          "sentenceZh": "下午出席會議。"
+        },
+        {
+          "jp": "草",
+          "hiragana": "くさ",
+          "zh": "草",
+          "pos": "名詞",
+          "sentenceBlank": "雨の後で＿がよく伸びる。",
+          "sentence": "雨の後で草がよく伸びる。",
+          "sentenceZh": "雨後草長得很快。"
+        },
+        {
+          "jp": "急に",
+          "hiragana": "きゅうに",
+          "zh": "突然",
+          "pos": "副詞",
+          "sentenceBlank": "空が暗くなって＿雨が降った。",
+          "sentence": "空が暗くなって急に雨が降った。",
+          "sentenceZh": "天空變暗後突然下雨了。"
+        }
+      ]
+    },
+    {
+      "id": 18,
+      "title": "第十八關",
+      "words": [
+        {
+          "jp": "考える",
+          "hiragana": "かんがえる",
+          "zh": "思考／考慮",
+          "pos": "動詞",
+          "sentenceBlank": "一人で将来の仕事を＿。",
+          "sentence": "一人で将来の仕事を考える。",
+          "sentenceZh": "一個人思考／考慮未來的工作。"
+        },
+        {
+          "jp": "葉",
+          "hiragana": "は",
+          "zh": "葉子",
+          "pos": "名詞",
+          "sentenceBlank": "秋になると木の＿が赤くなる。",
+          "sentence": "秋になると木の葉が赤くなる。",
+          "sentenceZh": "到了秋天，樹葉會變紅。"
+        },
+        {
+          "jp": "失礼",
+          "hiragana": "しつれい",
+          "zh": "失禮",
+          "pos": "な形容詞",
+          "sentenceBlank": "人の話を止めるのは＿だ。",
+          "sentence": "人の話を止めるのは失礼だ。",
+          "sentenceZh": "打斷別人說話很失禮。"
+        },
+        {
+          "jp": "太る",
+          "hiragana": "ふとる",
+          "zh": "變胖",
+          "pos": "動詞",
+          "sentenceBlank": "甘い物を食べすぎると＿。",
+          "sentence": "甘い物を食べすぎると太る。",
+          "sentenceZh": "甜食吃太多會變胖。"
+        },
+        {
+          "jp": "枝",
+          "hiragana": "えだ",
+          "zh": "樹枝",
+          "pos": "名詞",
+          "sentenceBlank": "風で木の＿が揺れる。",
+          "sentence": "風で木の枝が揺れる。",
+          "sentenceZh": "樹枝被風吹得搖晃。"
+        },
+        {
+          "jp": "親切",
+          "hiragana": "しんせつ",
+          "zh": "親切",
+          "pos": "な形容詞",
+          "sentenceBlank": "駅員さんはとても＿だった。",
+          "sentence": "駅員さんはとても親切だった。",
+          "sentenceZh": "站務員非常親切。"
+        },
+        {
+          "jp": "信じる",
+          "hiragana": "しんじる",
+          "zh": "相信",
+          "pos": "動詞",
+          "sentenceBlank": "私は友達の話を＿。",
+          "sentence": "私は友達の話を信じる。",
+          "sentenceZh": "我相信朋友說的話。"
+        },
+        {
+          "jp": "運転",
+          "hiragana": "うんてん",
+          "zh": "開車",
+          "pos": "名詞・する動詞",
+          "sentenceBlank": "父は毎日車を＿する。",
+          "sentence": "父は毎日車を運転する。",
+          "sentenceZh": "爸爸每天開車車。"
+        },
+        {
+          "jp": "林",
+          "hiragana": "はやし",
+          "zh": "樹林",
+          "pos": "名詞",
+          "sentenceBlank": "学校の後ろに小さな＿がある。",
+          "sentence": "学校の後ろに小さな林がある。",
+          "sentenceZh": "學校後面有小樹林。"
+        },
+        {
+          "jp": "急いで",
+          "hiragana": "いそいで",
+          "zh": "趕快地",
+          "pos": "副詞",
+          "sentenceBlank": "電車に乗るために＿駅へ行く。",
+          "sentence": "電車に乗るために急いで駅へ行く。",
+          "sentenceZh": "為了搭電車趕快去車站。"
+        }
+      ]
+    },
+    {
+      "id": 19,
+      "title": "第十九關",
+      "words": [
+        {
+          "jp": "守る",
+          "hiragana": "まもる",
+          "zh": "遵守／保護",
+          "pos": "動詞",
+          "sentenceBlank": "大切な約束を＿。",
+          "sentence": "大切な約束を守る。",
+          "sentenceZh": "重要地遵守／保護約定。"
+        },
+        {
+          "jp": "森",
+          "hiragana": "もり",
+          "zh": "森林",
+          "pos": "名詞",
+          "sentenceBlank": "週末に家族と＿を歩く。",
+          "sentence": "週末に家族と森を歩く。",
+          "sentenceZh": "週末和家人在森林裡散步。"
+        },
+        {
+          "jp": "丁寧",
+          "hiragana": "ていねい",
+          "zh": "仔細／禮貌",
+          "pos": "な形容詞",
+          "sentenceBlank": "先生は＿に説明する。",
+          "sentence": "先生は丁寧に説明する。",
+          "sentenceZh": "老師仔細地說明。"
+        },
+        {
+          "jp": "痩せる",
+          "hiragana": "やせる",
+          "zh": "變瘦",
+          "pos": "動詞",
+          "sentenceBlank": "毎日走ると少し＿。",
+          "sentence": "毎日走ると少し痩せる。",
+          "sentenceZh": "每天跑步會稍微變瘦。"
+        },
+        {
+          "jp": "島",
+          "hiragana": "しま",
+          "zh": "島",
+          "pos": "名詞",
+          "sentenceBlank": "夏休みに小さな＿へ行く。",
+          "sentence": "夏休みに小さな島へ行く。",
+          "sentenceZh": "暑假去小島。"
+        },
+        {
+          "jp": "必要",
+          "hiragana": "ひつよう",
+          "zh": "必要",
+          "pos": "な形容詞",
+          "sentenceBlank": "海外旅行にはパスポートが＿だ。",
+          "sentence": "海外旅行にはパスポートが必要だ。",
+          "sentenceZh": "海外旅行需要護照。"
+        },
+        {
+          "jp": "投げる",
+          "hiragana": "なげる",
+          "zh": "投／丟",
+          "pos": "動詞",
+          "sentenceBlank": "公園でボールを＿。",
+          "sentence": "公園でボールを投げる。",
+          "sentenceZh": "在公園投／丟球。"
+        },
+        {
+          "jp": "発表",
+          "hiragana": "はっぴょう",
+          "zh": "發表",
+          "pos": "名詞・する動詞",
+          "sentenceBlank": "授業で意見を＿する。",
+          "sentence": "授業で意見を発表する。",
+          "sentenceZh": "在課堂上發表意見。"
+        },
+        {
+          "jp": "湖",
+          "hiragana": "みずうみ",
+          "zh": "湖",
+          "pos": "名詞",
+          "sentenceBlank": "朝の＿はとても静かだ。",
+          "sentence": "朝の湖はとても静かだ。",
+          "sentenceZh": "早晨的湖非常安靜。"
+        },
+        {
+          "jp": "ゆっくり",
+          "hiragana": "ゆっくり",
+          "zh": "慢慢地",
+          "pos": "副詞",
+          "sentenceBlank": "休みの日は家で＿過ごす。",
+          "sentence": "休みの日は家でゆっくり過ごす。",
+          "sentenceZh": "假日在家慢慢度過。"
+        }
+      ]
+    },
+    {
+      "id": 20,
+      "title": "第二十關",
+      "words": [
+        {
+          "jp": "拾う",
+          "hiragana": "ひろう",
+          "zh": "撿起",
+          "pos": "動詞",
+          "sentenceBlank": "道で落ちた財布を＿。",
+          "sentence": "道で落ちた財布を拾う。",
+          "sentenceZh": "在路上撿起掉落的錢包。"
+        },
+        {
+          "jp": "海岸",
+          "hiragana": "かいがん",
+          "zh": "海岸",
+          "pos": "名詞",
+          "sentenceBlank": "夕方に＿を散歩する。",
+          "sentence": "夕方に海岸を散歩する。",
+          "sentenceZh": "傍晚在海岸散步。"
+        },
+        {
+          "jp": "十分",
+          "hiragana": "じゅうぶん",
+          "zh": "充分",
+          "pos": "な形容詞",
+          "sentenceBlank": "この量で二人には＿だ。",
+          "sentence": "この量で二人には十分だ。",
+          "sentenceZh": "這個份量對兩個人來說足夠。"
+        },
+        {
+          "jp": "乾く",
+          "hiragana": "かわく",
+          "zh": "乾",
+          "pos": "動詞",
+          "sentenceBlank": "天気がいい日は洗濯物が早く＿。",
+          "sentence": "天気がいい日は洗濯物が早く乾く。",
+          "sentenceZh": "天氣好的日子衣服很快乾。"
+        },
+        {
+          "jp": "坂",
+          "hiragana": "さか",
+          "zh": "坡道",
+          "pos": "名詞",
+          "sentenceBlank": "この＿は自転車で上るのが大変だ。",
+          "sentence": "この坂は自転車で上るのが大変だ。",
+          "sentenceZh": "這個坡騎腳踏車上去很辛苦。"
+        },
+        {
+          "jp": "急",
+          "hiragana": "きゅう",
+          "zh": "突然／急",
+          "pos": "な形容詞",
+          "sentenceBlank": "＿な雨で服が濡れた。",
+          "sentence": "急な雨で服が濡れた。",
+          "sentenceZh": "突如其來的雨把衣服淋濕了。"
+        },
+        {
+          "jp": "探す",
+          "hiragana": "さがす",
+          "zh": "尋找",
+          "pos": "動詞",
+          "sentenceBlank": "朝からずっと鍵を＿。",
+          "sentence": "朝からずっと鍵を探す。",
+          "sentenceZh": "從早上一直尋找鑰匙。"
+        },
+        {
+          "jp": "復習",
+          "hiragana": "ふくしゅう",
+          "zh": "複習",
+          "pos": "名詞・する動詞",
+          "sentenceBlank": "家に帰ってから今日の文法を＿する。",
+          "sentence": "家に帰ってから今日の文法を復習する。",
+          "sentenceZh": "回家後複習今天的文法。"
+        },
+        {
+          "jp": "交差点",
+          "hiragana": "こうさてん",
+          "zh": "十字路口",
+          "pos": "名詞",
+          "sentenceBlank": "次の＿を左に曲がる。",
+          "sentence": "次の交差点を左に曲がる。",
+          "sentenceZh": "在下一個十字路口左轉。"
+        },
+        {
+          "jp": "すぐ",
+          "hiragana": "すぐ",
+          "zh": "馬上",
+          "pos": "副詞",
+          "sentenceBlank": "雨が降りそうだから＿帰る。",
+          "sentence": "雨が降りそうだからすぐ帰る。",
+          "sentenceZh": "看起來要下雨了，所以馬上回家。"
+        }
+      ]
+    },
+    {
+      "id": 21,
+      "title": "第二十一關",
+      "words": [
+        {
+          "jp": "見つける",
+          "hiragana": "みつける",
+          "zh": "找到",
+          "pos": "動詞",
+          "sentenceBlank": "駅の近くで新しい店を＿。",
+          "sentence": "駅の近くで新しい店を見つける。",
+          "sentenceZh": "在車站附近找到新店。"
+        },
+        {
+          "jp": "信号",
+          "hiragana": "しんごう",
+          "zh": "紅綠燈",
+          "pos": "名詞",
+          "sentenceBlank": "＿が青になるまで待つ。",
+          "sentence": "信号が青になるまで待つ。",
+          "sentenceZh": "等紅綠燈變綠。"
+        },
+        {
+          "jp": "安全",
+          "hiragana": "あんぜん",
+          "zh": "安全",
+          "pos": "な形容詞",
+          "sentenceBlank": "この道は夜でも＿だ。",
+          "sentence": "この道は夜でも安全だ。",
+          "sentenceZh": "這條路晚上也安全。"
+        },
+        {
+          "jp": "濡れる",
+          "hiragana": "ぬれる",
+          "zh": "弄濕",
+          "pos": "動詞",
+          "sentenceBlank": "傘を忘れると服が＿。",
+          "sentence": "傘を忘れると服が濡れる。",
+          "sentenceZh": "忘記帶傘衣服會濕。"
+        },
+        {
+          "jp": "横断歩道",
+          "hiragana": "おうだんほどう",
+          "zh": "斑馬線",
+          "pos": "名詞",
+          "sentenceBlank": "子どもと一緒に＿を渡る。",
+          "sentence": "子どもと一緒に横断歩道を渡る。",
+          "sentenceZh": "和小孩一起走斑馬線。"
+        },
+        {
+          "jp": "危険",
+          "hiragana": "きけん",
+          "zh": "危險",
+          "pos": "な形容詞",
+          "sentenceBlank": "ここで泳ぐのは＿だ。",
+          "sentence": "ここで泳ぐのは危険だ。",
+          "sentenceZh": "在這裡游泳很危險。"
+        },
+        {
+          "jp": "なくす",
+          "hiragana": "なくす",
+          "zh": "弄丟",
+          "pos": "動詞",
+          "sentenceBlank": "旅行中に財布を＿。",
+          "sentence": "旅行中に財布をなくす。",
+          "sentenceZh": "旅行中弄丟錢包。"
+        },
+        {
+          "jp": "予習",
+          "hiragana": "よしゅう",
+          "zh": "預習",
+          "pos": "名詞・する動詞",
+          "sentenceBlank": "授業の前に次の課を＿する。",
+          "sentence": "授業の前に次の課を予習する。",
+          "sentenceZh": "上課前預習下一課。"
+        },
+        {
+          "jp": "駐車場",
+          "hiragana": "ちゅうしゃじょう",
+          "zh": "停車場",
+          "pos": "名詞",
+          "sentenceBlank": "店の前に広い＿がある。",
+          "sentence": "店の前に広い駐車場がある。",
+          "sentenceZh": "店前有寬廣的停車場。"
+        },
+        {
+          "jp": "少しずつ",
+          "hiragana": "すこしずつ",
+          "zh": "一點一點",
+          "pos": "副詞",
+          "sentenceBlank": "毎日＿漢字を覚える。",
+          "sentence": "毎日少しずつ漢字を覚える。",
+          "sentenceZh": "每天一點一點記漢字。"
+        }
+      ]
+    },
+    {
+      "id": 22,
+      "title": "第二十二關",
+      "words": [
+        {
+          "jp": "受ける",
+          "hiragana": "うける",
+          "zh": "參加／接受",
+          "pos": "動詞",
+          "sentenceBlank": "来月試験を＿。",
+          "sentence": "来月試験を受ける。",
+          "sentenceZh": "下個月參加／接受考試。"
+        },
+        {
+          "jp": "入口",
+          "hiragana": "いりぐち",
+          "zh": "入口",
+          "pos": "名詞",
+          "sentenceBlank": "建物の＿で友達を待つ。",
+          "sentence": "建物の入口で友達を待つ。",
+          "sentenceZh": "在建築物入口等朋友。"
+        },
+        {
+          "jp": "簡単",
+          "hiragana": "かんたん",
+          "zh": "簡單",
+          "pos": "な形容詞",
+          "sentenceBlank": "この問題は思ったより＿だった。",
+          "sentence": "この問題は思ったより簡単だった。",
+          "sentenceZh": "這個問題比想像中簡單。"
+        },
+        {
+          "jp": "冷える",
+          "hiragana": "ひえる",
+          "zh": "變冷",
+          "pos": "動詞",
+          "sentenceBlank": "夜になると部屋が＿。",
+          "sentence": "夜になると部屋が冷える。",
+          "sentenceZh": "到了晚上房間會變冷。"
+        },
+        {
+          "jp": "出口",
+          "hiragana": "でぐち",
+          "zh": "出口",
+          "pos": "名詞",
+          "sentenceBlank": "駅の＿を間違える。",
+          "sentence": "駅の出口を間違える。",
+          "sentenceZh": "弄錯車站出口。"
+        },
+        {
+          "jp": "面倒",
+          "hiragana": "めんどう",
+          "zh": "麻煩",
+          "pos": "な形容詞",
+          "sentenceBlank": "この手続きは少し＿だ。",
+          "sentence": "この手続きは少し面倒だ。",
+          "sentenceZh": "這個手續有點麻煩。"
+        },
+        {
+          "jp": "落とす",
+          "hiragana": "おとす",
+          "zh": "弄掉",
+          "pos": "動詞",
+          "sentenceBlank": "駅の階段でスマホを＿。",
+          "sentence": "駅の階段でスマホを落とす。",
+          "sentenceZh": "在車站樓梯弄掉手機。"
+        },
+        {
+          "jp": "卒業",
+          "hiragana": "そつぎょう",
+          "zh": "畢業",
+          "pos": "名詞・する動詞",
+          "sentenceBlank": "来年大学を＿する。",
+          "sentence": "来年大学を卒業する。",
+          "sentenceZh": "明年畢業大學。"
+        },
+        {
+          "jp": "階段",
+          "hiragana": "かいだん",
+          "zh": "樓梯",
+          "pos": "名詞",
+          "sentenceBlank": "健康のために＿を使う。",
+          "sentence": "健康のために階段を使う。",
+          "sentenceZh": "為了健康使用樓梯。"
+        },
+        {
+          "jp": "一度",
+          "hiragana": "いちど",
+          "zh": "一次／曾經",
+          "pos": "副詞",
+          "sentenceBlank": "この店に＿行ってみたい。",
+          "sentence": "この店に一度行ってみたい。",
+          "sentenceZh": "想去一次這家店看看。"
+        }
+      ]
+    },
+    {
+      "id": 23,
+      "title": "第二十三關",
+      "words": [
+        {
+          "jp": "間違える",
+          "hiragana": "まちがえる",
+          "zh": "弄錯",
+          "pos": "動詞",
+          "sentenceBlank": "急いでいて出口を＿。",
+          "sentence": "急いでいて出口を間違える。",
+          "sentenceZh": "因為趕時間弄錯出口。"
+        },
+        {
+          "jp": "廊下",
+          "hiragana": "ろうか",
+          "zh": "走廊",
+          "pos": "名詞",
+          "sentenceBlank": "学校の＿を走ってはいけない。",
+          "sentence": "学校の廊下を走ってはいけない。",
+          "sentenceZh": "不可以在學校走廊奔跑。"
+        },
+        {
+          "jp": "便利",
+          "hiragana": "べんり",
+          "zh": "方便",
+          "pos": "な形容詞",
+          "sentenceBlank": "このアプリは旅行の時に＿だ。",
+          "sentence": "このアプリは旅行の時に便利だ。",
+          "sentenceZh": "這個 App 旅行時很方便。"
+        },
+        {
+          "jp": "沸く",
+          "hiragana": "わく",
+          "zh": "沸騰",
+          "pos": "動詞",
+          "sentenceBlank": "やかんのお湯がもうすぐ＿。",
+          "sentence": "やかんのお湯がもうすぐ沸く。",
+          "sentenceZh": "水壺裡的水快要煮開了。"
+        },
+        {
+          "jp": "屋上",
+          "hiragana": "おくじょう",
+          "zh": "屋頂平台",
+          "pos": "名詞",
+          "sentenceBlank": "昼休みに＿で空を見る。",
+          "sentence": "昼休みに屋上で空を見る。",
+          "sentenceZh": "午休時在屋頂平台看天空。"
+        },
+        {
+          "jp": "静か",
+          "hiragana": "しずか",
+          "zh": "安靜",
+          "pos": "な形容詞",
+          "sentenceBlank": "夜の図書館はとても＿だ。",
+          "sentence": "夜の図書館はとても静かだ。",
+          "sentenceZh": "晚上的圖書館非常安靜。"
+        },
+        {
+          "jp": "増す",
+          "hiragana": "ます",
+          "zh": "增加",
+          "pos": "動詞",
+          "sentenceBlank": "最近この店は人気が＿。",
+          "sentence": "最近この店は人気が増す。",
+          "sentenceZh": "最近這家店的人氣增加。"
+        },
+        {
+          "jp": "入学",
+          "hiragana": "にゅうがく",
+          "zh": "入學",
+          "pos": "名詞・する動詞",
+          "sentenceBlank": "春に大学を＿する。",
+          "sentence": "春に大学を入学する。",
+          "sentenceZh": "春天入學大學。"
+        },
+        {
+          "jp": "台所",
+          "hiragana": "だいどころ",
+          "zh": "廚房",
+          "pos": "名詞",
+          "sentenceBlank": "母は＿で夕食を作る。",
+          "sentence": "母は台所で夕食を作る。",
+          "sentenceZh": "媽媽在廚房做晚餐。"
+        },
+        {
+          "jp": "何度も",
+          "hiragana": "なんども",
+          "zh": "好幾次",
+          "pos": "副詞",
+          "sentenceBlank": "大事な文を＿読む。",
+          "sentence": "大事な文を何度も読む。",
+          "sentenceZh": "好幾次讀重要的句子。"
+        }
+      ]
+    },
+    {
+      "id": 24,
+      "title": "第二十四關",
+      "words": [
+        {
+          "jp": "並べる",
+          "hiragana": "ならべる",
+          "zh": "排列",
+          "pos": "動詞",
+          "sentenceBlank": "会議の前に椅子を＿。",
+          "sentence": "会議の前に椅子を並べる。",
+          "sentenceZh": "會議前排列椅子。"
+        },
+        {
+          "jp": "浴室",
+          "hiragana": "よくしつ",
+          "zh": "浴室",
+          "pos": "名詞",
+          "sentenceBlank": "＿をきれいに掃除する。",
+          "sentence": "浴室をきれいに掃除する。",
+          "sentenceZh": "把浴室打掃乾淨。"
+        },
+        {
+          "jp": "有名",
+          "hiragana": "ゆうめい",
+          "zh": "有名",
+          "pos": "な形容詞",
+          "sentenceBlank": "京都には＿なお寺が多い。",
+          "sentence": "京都には有名なお寺が多い。",
+          "sentenceZh": "京都有很多有名的寺廟。"
+        },
+        {
+          "jp": "届く",
+          "hiragana": "とどく",
+          "zh": "送達／到達",
+          "pos": "動詞",
+          "sentenceBlank": "注文した本が明日家に＿。",
+          "sentence": "注文した本が明日家に届く。",
+          "sentenceZh": "訂的書明天會送到家。"
+        },
+        {
+          "jp": "洗面所",
+          "hiragana": "せんめんじょ",
+          "zh": "洗臉台／盥洗室",
+          "pos": "名詞",
+          "sentenceBlank": "朝、＿で顔を洗う。",
+          "sentence": "朝、洗面所で顔を洗う。",
+          "sentenceZh": "早上在盥洗室洗臉。"
+        },
+        {
+          "jp": "大切",
+          "hiragana": "たいせつ",
+          "zh": "重要／珍貴",
+          "pos": "な形容詞",
+          "sentenceBlank": "これは私にとって＿な写真だ。",
+          "sentence": "これは私にとって大切な写真だ。",
+          "sentenceZh": "這對我來說是很珍貴的照片。"
+        },
+        {
+          "jp": "見比べる",
+          "hiragana": "みくらべる",
+          "zh": "比較著看",
+          "pos": "動詞",
+          "sentenceBlank": "旅行の後で友達と写真を＿。",
+          "sentence": "旅行の後で友達と写真を見比べる。",
+          "sentenceZh": "旅行後和朋友比較照片來看。"
+        },
+        {
+          "jp": "入院",
+          "hiragana": "にゅういん",
+          "zh": "住院",
+          "pos": "名詞・する動詞",
+          "sentenceBlank": "けがをして病院を＿する。",
+          "sentence": "けがをして病院を入院する。",
+          "sentenceZh": "受傷後住院醫院。"
+        },
+        {
+          "jp": "押し入れ",
+          "hiragana": "おしいれ",
+          "zh": "壁櫥",
+          "pos": "名詞",
+          "sentenceBlank": "布団を＿に入れる。",
+          "sentence": "布団を押し入れに入れる。",
+          "sentenceZh": "把棉被放進壁櫥。"
+        },
+        {
+          "jp": "たまに",
+          "hiragana": "たまに",
+          "zh": "偶爾",
+          "pos": "副詞",
+          "sentenceBlank": "週末は＿外で朝ご飯を食べる。",
+          "sentence": "週末はたまに外で朝ご飯を食べる。",
+          "sentenceZh": "週末偶爾在外面吃早餐。"
+        }
+      ]
+    },
+    {
+      "id": 25,
+      "title": "第二十五關",
+      "words": [
+        {
+          "jp": "選び直す",
+          "hiragana": "えらびなおす",
+          "zh": "重新選擇",
+          "pos": "動詞",
+          "sentenceBlank": "サイズが合わないので服を＿。",
+          "sentence": "サイズが合わないので服を選び直す。",
+          "sentenceZh": "因為尺寸不合，所以重新選擇衣服。"
+        },
+        {
+          "jp": "畳",
+          "hiragana": "たたみ",
+          "zh": "榻榻米",
+          "pos": "名詞",
+          "sentenceBlank": "この部屋には新しい＿がある。",
+          "sentence": "この部屋には新しい畳がある。",
+          "sentenceZh": "這個房間有新的榻榻米。"
+        },
+        {
+          "jp": "丈夫",
+          "hiragana": "じょうぶ",
+          "zh": "堅固／健康",
+          "pos": "な形容詞",
+          "sentenceBlank": "このかばんはとても＿だ。",
+          "sentence": "このかばんはとても丈夫だ。",
+          "sentenceZh": "這個包包非常堅固。"
+        },
+        {
+          "jp": "慣れる",
+          "hiragana": "なれる",
+          "zh": "習慣",
+          "pos": "動詞",
+          "sentenceBlank": "新しい生活に少しずつ＿。",
+          "sentence": "新しい生活に少しずつ慣れる。",
+          "sentenceZh": "逐漸習慣新的生活。"
+        },
+        {
+          "jp": "布団",
+          "hiragana": "ふとん",
+          "zh": "棉被／被褥",
+          "pos": "名詞",
+          "sentenceBlank": "寝る前に＿を敷く。",
+          "sentence": "寝る前に布団を敷く。",
+          "sentenceZh": "睡前鋪棉被。"
+        },
+        {
+          "jp": "熱心",
+          "hiragana": "ねっしん",
+          "zh": "熱心",
+          "pos": "な形容詞",
+          "sentenceBlank": "彼は日本語の勉強に＿だ。",
+          "sentence": "彼は日本語の勉強に熱心だ。",
+          "sentenceZh": "他很熱心學日文。"
+        },
+        {
+          "jp": "取り替える",
+          "hiragana": "とりかえる",
+          "zh": "更換",
+          "pos": "動詞",
+          "sentenceBlank": "時計が止まったので電池を＿。",
+          "sentence": "時計が止まったので電池を取り替える。",
+          "sentenceZh": "因為時鐘停了，所以更換電池。"
+        },
+        {
+          "jp": "退院",
+          "hiragana": "たいいん",
+          "zh": "出院",
+          "pos": "名詞・する動詞",
+          "sentenceBlank": "元気になって病院を＿する。",
+          "sentence": "元気になって病院を退院する。",
+          "sentenceZh": "恢復健康後出院醫院。"
+        },
+        {
+          "jp": "毛布",
+          "hiragana": "もうふ",
+          "zh": "毛毯",
+          "pos": "名詞",
+          "sentenceBlank": "寒い夜は＿を使う。",
+          "sentence": "寒い夜は毛布を使う。",
+          "sentenceZh": "冷的夜晚使用毛毯。"
+        },
+        {
+          "jp": "ほとんど",
+          "hiragana": "ほとんど",
+          "zh": "幾乎",
+          "pos": "副詞",
+          "sentenceBlank": "今日は仕事が＿終わった。",
+          "sentence": "今日は仕事がほとんど終わった。",
+          "sentenceZh": "今天工作幾乎做完了。"
+        }
+      ]
+    },
+    {
+      "id": 26,
+      "title": "第二十六關",
+      "words": [
+        {
+          "jp": "育てる",
+          "hiragana": "そだてる",
+          "zh": "培育／養育",
+          "pos": "動詞",
+          "sentenceBlank": "ベランダで花を＿。",
+          "sentence": "ベランダで花を育てる。",
+          "sentenceZh": "在陽台培育／養育花。"
+        },
+        {
+          "jp": "鏡",
+          "hiragana": "かがみ",
+          "zh": "鏡子",
+          "pos": "名詞",
+          "sentenceBlank": "出かける前に＿を見る。",
+          "sentence": "出かける前に鏡を見る。",
+          "sentenceZh": "出門前照鏡子。"
+        },
+        {
+          "jp": "真面目",
+          "hiragana": "まじめ",
+          "zh": "認真",
+          "pos": "な形容詞",
+          "sentenceBlank": "彼女はとても＿な学生だ。",
+          "sentence": "彼女はとても真面目な学生だ。",
+          "sentenceZh": "她是非常認真的學生。"
+        },
+        {
+          "jp": "笑う",
+          "hiragana": "わらう",
+          "zh": "笑",
+          "pos": "動詞",
+          "sentenceBlank": "友達の話を聞いてみんなが＿。",
+          "sentence": "友達の話を聞いてみんなが笑う。",
+          "sentenceZh": "大家聽了朋友的話都笑了。"
+        },
+        {
+          "jp": "引き出し",
+          "hiragana": "ひきだし",
+          "zh": "抽屜",
+          "pos": "名詞",
+          "sentenceBlank": "大事な書類を＿に入れる。",
+          "sentence": "大事な書類を引き出しに入れる。",
+          "sentenceZh": "把重要文件放進抽屜。"
+        },
+        {
+          "jp": "にぎやか",
+          "hiragana": "にぎやか",
+          "zh": "熱鬧",
+          "pos": "な形容詞",
+          "sentenceBlank": "夜の駅前は＿だ。",
+          "sentence": "夜の駅前はにぎやかだ。",
+          "sentenceZh": "晚上的車站前很熱鬧。"
+        },
+        {
+          "jp": "植える",
+          "hiragana": "うえる",
+          "zh": "種植",
+          "pos": "動詞",
+          "sentenceBlank": "庭に木を＿。",
+          "sentence": "庭に木を植える。",
+          "sentenceZh": "在庭院種植樹。"
+        },
+        {
+          "jp": "申し込み",
+          "hiragana": "もうしこみ",
+          "zh": "報名／申請",
+          "pos": "名詞・する動詞",
+          "sentenceBlank": "インターネットで試験を＿する。",
+          "sentence": "インターネットで試験を申し込みする。",
+          "sentenceZh": "在網路上報名／申請考試。"
+        },
+        {
+          "jp": "本棚",
+          "hiragana": "ほんだな",
+          "zh": "書架",
+          "pos": "名詞",
+          "sentenceBlank": "読んだ本を＿に戻す。",
+          "sentence": "読んだ本を本棚に戻す。",
+          "sentenceZh": "把讀完的書放回書架。"
+        },
+        {
+          "jp": "だいたい",
+          "hiragana": "だいたい",
+          "zh": "大致／大約",
+          "pos": "副詞",
+          "sentenceBlank": "駅まで＿十分かかる。",
+          "sentence": "駅までだいたい十分かかる。",
+          "sentenceZh": "到車站大約要十分鐘。"
+        }
+      ]
+    },
+    {
+      "id": 27,
+      "title": "第二十七關",
+      "words": [
+        {
+          "jp": "折る",
+          "hiragana": "おる",
+          "zh": "折斷／摺",
+          "pos": "動詞",
+          "sentenceBlank": "授業で紙を＿。",
+          "sentence": "授業で紙を折る。",
+          "sentenceZh": "上課時折斷／摺紙。"
+        },
+        {
+          "jp": "食器",
+          "hiragana": "しょっき",
+          "zh": "餐具",
+          "pos": "名詞",
+          "sentenceBlank": "食事の後で＿を洗う。",
+          "sentence": "食事の後で食器を洗う。",
+          "sentenceZh": "飯後洗餐具。"
+        },
+        {
+          "jp": "不思議",
+          "hiragana": "ふしぎ",
+          "zh": "不可思議／奇妙",
+          "pos": "な形容詞",
+          "sentenceBlank": "この話は少し＿だ。",
+          "sentence": "この話は少し不思議だ。",
+          "sentenceZh": "這個故事有點不可思議。"
+        },
+        {
+          "jp": "泣く",
+          "hiragana": "なく",
+          "zh": "哭",
+          "pos": "動詞",
+          "sentenceBlank": "悲しい映画を見て妹が＿。",
+          "sentence": "悲しい映画を見て妹が泣く。",
+          "sentenceZh": "妹妹看了悲傷的電影後哭了。"
+        },
+        {
+          "jp": "茶碗",
+          "hiragana": "ちゃわん",
+          "zh": "飯碗／茶碗",
+          "pos": "名詞",
+          "sentenceBlank": "新しい＿でご飯を食べる。",
+          "sentence": "新しい茶碗でご飯を食べる。",
+          "sentenceZh": "用新的飯碗吃飯。"
+        },
+        {
+          "jp": "適当",
+          "hiragana": "てきとう",
+          "zh": "適當／隨便",
+          "pos": "な形容詞",
+          "sentenceBlank": "この仕事には＿な人を選ぶ。",
+          "sentence": "この仕事には適当な人を選ぶ。",
+          "sentenceZh": "為這份工作選合適的人。"
+        },
+        {
+          "jp": "折れる",
+          "hiragana": "おれる",
+          "zh": "折斷",
+          "pos": "動詞",
+          "sentenceBlank": "強い風で木の枝が＿。",
+          "sentence": "強い風で木の枝が折れる。",
+          "sentenceZh": "因為強風，樹枝折斷。"
+        },
+        {
+          "jp": "注文",
+          "hiragana": "ちゅうもん",
+          "zh": "點餐／訂購",
+          "pos": "名詞・する動詞",
+          "sentenceBlank": "レストランで料理を＿する。",
+          "sentence": "レストランで料理を注文する。",
+          "sentenceZh": "在餐廳點餐／訂購料理。"
+        },
+        {
+          "jp": "皿",
+          "hiragana": "さら",
+          "zh": "盤子",
+          "pos": "名詞",
+          "sentenceBlank": "料理を白い＿にのせる。",
+          "sentence": "料理を白い皿にのせる。",
+          "sentenceZh": "把料理放在白盤子上。"
+        },
+        {
+          "jp": "ちょうど",
+          "hiragana": "ちょうど",
+          "zh": "正好",
+          "pos": "副詞",
+          "sentenceBlank": "今＿昼休みの時間だ。",
+          "sentence": "今ちょうど昼休みの時間だ。",
+          "sentenceZh": "現在正好是午休時間。"
+        }
+      ]
+    },
+    {
+      "id": 28,
+      "title": "第二十八關",
+      "words": [
+        {
+          "jp": "割る",
+          "hiragana": "わる",
+          "zh": "打破／分開",
+          "pos": "動詞",
+          "sentenceBlank": "朝ご飯のために卵を＿。",
+          "sentence": "朝ご飯のために卵を割る。",
+          "sentenceZh": "為了早餐打破／分開蛋。"
+        },
+        {
+          "jp": "袋",
+          "hiragana": "ふくろ",
+          "zh": "袋子",
+          "pos": "名詞",
+          "sentenceBlank": "買った物を＿に入れる。",
+          "sentence": "買った物を袋に入れる。",
+          "sentenceZh": "把買的東西放進袋子。"
+        },
+        {
+          "jp": "大事",
+          "hiragana": "だいじ",
+          "zh": "重要",
+          "pos": "な形容詞",
+          "sentenceBlank": "家族との時間はとても＿だ。",
+          "sentence": "家族との時間はとても大事だ。",
+          "sentenceZh": "和家人的時間非常重要。"
+        },
+        {
+          "jp": "驚く",
+          "hiragana": "おどろく",
+          "zh": "驚訝",
+          "pos": "動詞",
+          "sentenceBlank": "大きな音を聞いて子どもが＿。",
+          "sentence": "大きな音を聞いて子どもが驚く。",
+          "sentenceZh": "小孩聽到很大的聲音後嚇了一跳。"
+        },
+        {
+          "jp": "財布",
+          "hiragana": "さいふ",
+          "zh": "錢包",
+          "pos": "名詞",
+          "sentenceBlank": "レジで＿を出す。",
+          "sentence": "レジで財布を出す。",
+          "sentenceZh": "在收銀台拿出錢包。"
+        },
+        {
+          "jp": "無理",
+          "hiragana": "むり",
+          "zh": "勉強／不可能",
+          "pos": "な形容詞",
+          "sentenceBlank": "今日中に全部終わらせるのは＿だ。",
+          "sentence": "今日中に全部終わらせるのは無理だ。",
+          "sentenceZh": "今天內全部做完是不可能的。"
+        },
+        {
+          "jp": "割れる",
+          "hiragana": "われる",
+          "zh": "破裂／碎掉",
+          "pos": "動詞",
+          "sentenceBlank": "コップを落とすと＿。",
+          "sentence": "コップを落とすと割れる。",
+          "sentenceZh": "杯子掉下去會破掉。"
+        },
+        {
+          "jp": "配達",
+          "hiragana": "はいたつ",
+          "zh": "配送",
+          "pos": "名詞・する動詞",
+          "sentenceBlank": "店の人が荷物を＿する。",
+          "sentence": "店の人が荷物を配達する。",
+          "sentenceZh": "店員配送包裹。"
+        },
+        {
+          "jp": "手袋",
+          "hiragana": "てぶくろ",
+          "zh": "手套",
+          "pos": "名詞",
+          "sentenceBlank": "冬は＿をして出かける。",
+          "sentence": "冬は手袋をして出かける。",
+          "sentenceZh": "冬天戴手套出門。"
+        },
+        {
+          "jp": "まっすぐ",
+          "hiragana": "まっすぐ",
+          "zh": "直直地",
+          "pos": "副詞",
+          "sentenceBlank": "この道を＿行くと駅がある。",
+          "sentence": "この道をまっすぐ行くと駅がある。",
+          "sentenceZh": "沿著這條路直走就有車站。"
+        }
+      ]
+    },
+    {
+      "id": 29,
+      "title": "第二十九關",
+      "words": [
+        {
+          "jp": "汚す",
+          "hiragana": "よごす",
+          "zh": "弄髒",
+          "pos": "動詞",
+          "sentenceBlank": "食事中に白いシャツを＿。",
+          "sentence": "食事中に白いシャツを汚す。",
+          "sentenceZh": "吃飯時弄髒白襯衫。"
+        },
+        {
+          "jp": "指輪",
+          "hiragana": "ゆびわ",
+          "zh": "戒指",
+          "pos": "名詞",
+          "sentenceBlank": "母は小さな＿をしている。",
+          "sentence": "母は小さな指輪をしている。",
+          "sentenceZh": "媽媽戴著小戒指。"
+        },
+        {
+          "jp": "楽",
+          "hiragana": "らく",
+          "zh": "輕鬆",
+          "pos": "な形容詞",
+          "sentenceBlank": "電車よりタクシーのほうが＿だ。",
+          "sentence": "電車よりタクシーのほうが楽だ。",
+          "sentenceZh": "比起電車，計程車比較輕鬆。"
+        },
+        {
+          "jp": "困る",
+          "hiragana": "こまる",
+          "zh": "困擾",
+          "pos": "動詞",
+          "sentenceBlank": "財布を忘れると本当に＿。",
+          "sentence": "財布を忘れると本当に困る。",
+          "sentenceZh": "忘記錢包真的很困擾。"
+        },
+        {
+          "jp": "眼鏡",
+          "hiragana": "めがね",
+          "zh": "眼鏡",
+          "pos": "名詞",
+          "sentenceBlank": "本を読む時に＿をかける。",
+          "sentence": "本を読む時に眼鏡をかける。",
+          "sentenceZh": "讀書時戴眼鏡。"
+        },
+        {
+          "jp": "苦手",
+          "hiragana": "にがて",
+          "zh": "不擅長",
+          "pos": "な形容詞",
+          "sentenceBlank": "私は漢字を書くのが＿だ。",
+          "sentence": "私は漢字を書くのが苦手だ。",
+          "sentenceZh": "我不擅長寫漢字。"
+        },
+        {
+          "jp": "磨く",
+          "hiragana": "みがく",
+          "zh": "刷／擦亮",
+          "pos": "動詞",
+          "sentenceBlank": "寝る前に歯を＿。",
+          "sentence": "寝る前に歯を磨く。",
+          "sentenceZh": "睡前刷／擦亮牙齒。"
+        },
+        {
+          "jp": "修理",
+          "hiragana": "しゅうり",
+          "zh": "修理",
+          "pos": "名詞・する動詞",
+          "sentenceBlank": "店で自転車を＿する。",
+          "sentence": "店で自転車を修理する。",
+          "sentenceZh": "在店裡修理腳踏車。"
+        },
+        {
+          "jp": "腕時計",
+          "hiragana": "うでどけい",
+          "zh": "手錶",
+          "pos": "名詞",
+          "sentenceBlank": "父は古い＿を大切にしている。",
+          "sentence": "父は古い腕時計を大切にしている。",
+          "sentenceZh": "爸爸很珍惜舊手錶。"
+        },
+        {
+          "jp": "そろそろ",
+          "hiragana": "そろそろ",
+          "zh": "差不多該",
+          "pos": "副詞",
+          "sentenceBlank": "＿出かける時間だ。",
+          "sentence": "そろそろ出かける時間だ。",
+          "sentenceZh": "差不多該出門了。"
+        }
+      ]
+    },
+    {
+      "id": 30,
+      "title": "第三十關",
+      "words": [
+        {
+          "jp": "踊る",
+          "hiragana": "おどる",
+          "zh": "跳舞",
+          "pos": "動詞",
+          "sentenceBlank": "夏祭りで盆踊りを＿。",
+          "sentence": "夏祭りで盆踊りを踊る。",
+          "sentenceZh": "在夏祭跳舞盆舞。"
+        },
+        {
+          "jp": "服装",
+          "hiragana": "ふくそう",
+          "zh": "服裝",
+          "pos": "名詞",
+          "sentenceBlank": "面接にはきちんとした＿で行く。",
+          "sentence": "面接にはきちんとした服装で行く。",
+          "sentenceZh": "面試時穿整齊的服裝去。"
+        },
+        {
+          "jp": "得意",
+          "hiragana": "とくい",
+          "zh": "擅長",
+          "pos": "な形容詞",
+          "sentenceBlank": "兄は料理が＿だ。",
+          "sentence": "兄は料理が得意だ。",
+          "sentenceZh": "哥哥擅長料理。"
+        },
+        {
+          "jp": "迷う",
+          "hiragana": "まよう",
+          "zh": "迷路／猶豫",
+          "pos": "動詞",
+          "sentenceBlank": "知らない駅で出口に＿。",
+          "sentence": "知らない駅で出口に迷う。",
+          "sentenceZh": "在不熟的車站找不到出口。"
+        },
+        {
+          "jp": "上着",
+          "hiragana": "うわぎ",
+          "zh": "外套",
+          "pos": "名詞",
+          "sentenceBlank": "寒いので＿を着る。",
+          "sentence": "寒いので上着を着る。",
+          "sentenceZh": "因為冷，所以穿外套。"
+        },
+        {
+          "jp": "安心",
+          "hiragana": "あんしん",
+          "zh": "安心",
+          "pos": "な形容詞",
+          "sentenceBlank": "友達から連絡が来て＿した。",
+          "sentence": "友達から連絡が来て安心した。",
+          "sentenceZh": "朋友聯絡我後安心了。"
+        },
+        {
+          "jp": "踏む",
+          "hiragana": "ふむ",
+          "zh": "踩",
+          "pos": "動詞",
+          "sentenceBlank": "電車の中で足を＿。",
+          "sentence": "電車の中で足を踏む。",
+          "sentenceZh": "在電車裡踩腳。"
+        },
+        {
+          "jp": "洗濯",
+          "hiragana": "せんたく",
+          "zh": "洗衣",
+          "pos": "名詞・する動詞",
+          "sentenceBlank": "日曜日に服を＿する。",
+          "sentence": "日曜日に服を洗濯する。",
+          "sentenceZh": "星期日洗衣衣服。"
+        },
+        {
+          "jp": "下着",
+          "hiragana": "したぎ",
+          "zh": "內衣",
+          "pos": "名詞",
+          "sentenceBlank": "旅行の前に＿を準備する。",
+          "sentence": "旅行の前に下着を準備する。",
+          "sentenceZh": "旅行前準備內衣。"
+        },
+        {
+          "jp": "とうとう",
+          "hiragana": "とうとう",
+          "zh": "終於",
+          "pos": "副詞",
+          "sentenceBlank": "長い工事が＿終わった。",
+          "sentence": "長い工事がとうとう終わった。",
+          "sentenceZh": "長時間的工程終於結束了。"
+        }
+      ]
+    },
+    {
+      "id": 31,
+      "title": "第三十一關",
+      "words": [
+        {
+          "jp": "叩く",
+          "hiragana": "たたく",
+          "zh": "敲／拍",
+          "pos": "動詞",
+          "sentenceBlank": "部屋に入る前にドアを＿。",
+          "sentence": "部屋に入る前にドアを叩く。",
+          "sentenceZh": "進房間前敲／拍門。"
+        },
+        {
+          "jp": "水着",
+          "hiragana": "みずぎ",
+          "zh": "泳衣",
+          "pos": "名詞",
+          "sentenceBlank": "海へ行くので＿を買う。",
+          "sentence": "海へ行くので水着を買う。",
+          "sentenceZh": "因為要去海邊，所以買泳衣。"
+        },
+        {
+          "jp": "不安",
+          "hiragana": "ふあん",
+          "zh": "不安",
+          "pos": "な形容詞",
+          "sentenceBlank": "初めての一人旅で少し＿だ。",
+          "sentence": "初めての一人旅で少し不安だ。",
+          "sentenceZh": "第一次一個人旅行有點不安。"
+        },
+        {
+          "jp": "勝つ",
+          "hiragana": "かつ",
+          "zh": "贏",
+          "pos": "動詞",
+          "sentenceBlank": "練習すれば次の試合に＿。",
+          "sentence": "練習すれば次の試合に勝つ。",
+          "sentenceZh": "好好練習的話，下場比賽會贏。"
+        },
+        {
+          "jp": "靴下",
+          "hiragana": "くつした",
+          "zh": "襪子",
+          "pos": "名詞",
+          "sentenceBlank": "洗濯した＿をたたむ。",
+          "sentence": "洗濯した靴下をたたむ。",
+          "sentenceZh": "把洗好的襪子摺好。"
+        },
+        {
+          "jp": "元気",
+          "hiragana": "げんき",
+          "zh": "有精神／健康",
+          "pos": "な形容詞",
+          "sentenceBlank": "祖母は今もとても＿だ。",
+          "sentence": "祖母は今もとても元気だ。",
+          "sentenceZh": "祖母現在也很健康。"
+        },
+        {
+          "jp": "噛む",
+          "hiragana": "かむ",
+          "zh": "咬／咀嚼",
+          "pos": "動詞",
+          "sentenceBlank": "よく肉を＿。",
+          "sentence": "よく肉を噛む。",
+          "sentenceZh": "好好地咬／咀嚼肉。"
+        },
+        {
+          "jp": "掃除",
+          "hiragana": "そうじ",
+          "zh": "打掃",
+          "pos": "名詞・する動詞",
+          "sentenceBlank": "朝から部屋を＿する。",
+          "sentence": "朝から部屋を掃除する。",
+          "sentenceZh": "從早上開始打掃房間。"
+        },
+        {
+          "jp": "髪",
+          "hiragana": "かみ",
+          "zh": "頭髮",
+          "pos": "名詞",
+          "sentenceBlank": "朝、＿をきれいにする。",
+          "sentence": "朝、髪をきれいにする。",
+          "sentenceZh": "早上整理頭髮。"
+        },
+        {
+          "jp": "やっと",
+          "hiragana": "やっと",
+          "zh": "終於／好不容易",
+          "pos": "副詞",
+          "sentenceBlank": "忙しい一週間が＿終わった。",
+          "sentence": "忙しい一週間がやっと終わった。",
+          "sentenceZh": "忙碌的一週終於結束了。"
+        }
+      ]
+    },
+    {
+      "id": 32,
+      "title": "第三十二關",
+      "words": [
+        {
+          "jp": "誘う",
+          "hiragana": "さそう",
+          "zh": "邀約",
+          "pos": "動詞",
+          "sentenceBlank": "映画に友達を＿。",
+          "sentence": "映画に友達を誘う。",
+          "sentenceZh": "去看電影時邀約朋友。"
+        },
+        {
+          "jp": "首",
+          "hiragana": "くび",
+          "zh": "脖子",
+          "pos": "名詞",
+          "sentenceBlank": "寒い日は＿にマフラーを巻く。",
+          "sentence": "寒い日は首にマフラーを巻く。",
+          "sentenceZh": "冷天把圍巾圍在脖子上。"
+        },
+        {
+          "jp": "無事",
+          "hiragana": "ぶじ",
+          "zh": "平安無事",
+          "pos": "な形容詞",
+          "sentenceBlank": "友達は＿に家へ帰った。",
+          "sentence": "友達は無事に家へ帰った。",
+          "sentenceZh": "朋友平安回家了。"
+        },
+        {
+          "jp": "負ける",
+          "hiragana": "まける",
+          "zh": "輸",
+          "pos": "動詞",
+          "sentenceBlank": "強いチームと戦うと時々＿。",
+          "sentence": "強いチームと戦うと時々負ける。",
+          "sentenceZh": "和強隊比賽時有時會輸。"
+        },
+        {
+          "jp": "肩",
+          "hiragana": "かた",
+          "zh": "肩膀",
+          "pos": "名詞",
+          "sentenceBlank": "重い荷物で＿が痛い。",
+          "sentence": "重い荷物で肩が痛い。",
+          "sentenceZh": "因為重行李，肩膀很痛。"
+        },
+        {
+          "jp": "残酷",
+          "hiragana": "ざんこく",
+          "zh": "殘酷",
+          "pos": "な形容詞",
+          "sentenceBlank": "この映画の最後は少し＿だ。",
+          "sentence": "この映画の最後は少し残酷だ。",
+          "sentenceZh": "這部電影的結尾有點殘酷。"
+        },
+        {
+          "jp": "断る",
+          "hiragana": "ことわる",
+          "zh": "拒絕",
+          "pos": "動詞",
+          "sentenceBlank": "用事があるので誘いを＿。",
+          "sentence": "用事があるので誘いを断る。",
+          "sentenceZh": "因為有事，所以拒絕邀約。"
+        },
+        {
+          "jp": "計画",
+          "hiragana": "けいかく",
+          "zh": "計畫",
+          "pos": "名詞・する動詞",
+          "sentenceBlank": "友達と旅行を＿する。",
+          "sentence": "友達と旅行を計画する。",
+          "sentenceZh": "和朋友計畫旅行。"
+        },
+        {
+          "jp": "背中",
+          "hiragana": "せなか",
+          "zh": "背部",
+          "pos": "名詞",
+          "sentenceBlank": "長く座っていると＿が疲れる。",
+          "sentence": "長く座っていると背中が疲れる。",
+          "sentenceZh": "坐太久背會累。"
+        },
+        {
+          "jp": "なるほど",
+          "hiragana": "なるほど",
+          "zh": "原來如此",
+          "pos": "副詞",
+          "sentenceBlank": "説明を聞いて＿と思った。",
+          "sentence": "説明を聞いてなるほどと思った。",
+          "sentenceZh": "聽了說明後覺得原來如此。"
+        }
+      ]
+    },
+    {
+      "id": 33,
+      "title": "第三十三關",
+      "words": [
+        {
+          "jp": "褒める",
+          "hiragana": "ほめる",
+          "zh": "稱讚",
+          "pos": "動詞",
+          "sentenceBlank": "先生が学生を＿。",
+          "sentence": "先生が学生を褒める。",
+          "sentenceZh": "老師稱讚學生。"
+        },
+        {
+          "jp": "指",
+          "hiragana": "ゆび",
+          "zh": "手指",
+          "pos": "名詞",
+          "sentenceBlank": "料理中に＿を切らないようにする。",
+          "sentence": "料理中に指を切らないようにする。",
+          "sentenceZh": "料理時注意不要切到手指。"
+        },
+        {
+          "jp": "新鮮",
+          "hiragana": "しんせん",
+          "zh": "新鮮",
+          "pos": "な形容詞",
+          "sentenceBlank": "市場で＿な魚を買う。",
+          "sentence": "市場で新鮮な魚を買う。",
+          "sentenceZh": "在市場買新鮮的魚。"
+        },
+        {
+          "jp": "進む",
+          "hiragana": "すすむ",
+          "zh": "前進／進展",
+          "pos": "動詞",
+          "sentenceBlank": "工事は予定どおり＿。",
+          "sentence": "工事は予定どおり進む。",
+          "sentenceZh": "工程照預定進行。"
+        },
+        {
+          "jp": "歯",
+          "hiragana": "は",
+          "zh": "牙齒",
+          "pos": "名詞",
+          "sentenceBlank": "寝る前に＿を磨く。",
+          "sentence": "寝る前に歯を磨く。",
+          "sentenceZh": "睡前刷牙。"
+        },
+        {
+          "jp": "確実",
+          "hiragana": "かくじつ",
+          "zh": "確實",
+          "pos": "な形容詞",
+          "sentenceBlank": "＿な方法で連絡する。",
+          "sentence": "確実な方法で連絡する。",
+          "sentenceZh": "用確實的方法聯絡。"
+        },
+        {
+          "jp": "叱る",
+          "hiragana": "しかる",
+          "zh": "責備",
+          "pos": "動詞",
+          "sentenceBlank": "危ないことをしたので子どもを＿。",
+          "sentence": "危ないことをしたので子どもを叱る。",
+          "sentenceZh": "因為做了危險的事，所以責備小孩。"
+        },
+        {
+          "jp": "経験",
+          "hiragana": "けいけん",
+          "zh": "經驗／體驗",
+          "pos": "名詞・する動詞",
+          "sentenceBlank": "去年初めて一人旅を＿する。",
+          "sentence": "去年初めて一人旅を経験する。",
+          "sentenceZh": "去年第一次經驗／體驗一個人旅行。"
+        },
+        {
+          "jp": "熱",
+          "hiragana": "ねつ",
+          "zh": "發燒／熱度",
+          "pos": "名詞",
+          "sentenceBlank": "朝から＿がある。",
+          "sentence": "朝から熱がある。",
+          "sentenceZh": "從早上開始發燒。"
+        },
+        {
+          "jp": "もちろん",
+          "hiragana": "もちろん",
+          "zh": "當然",
+          "pos": "副詞",
+          "sentenceBlank": "時間があれば＿行く。",
+          "sentence": "時間があればもちろん行く。",
+          "sentenceZh": "有時間的話當然去。"
+        }
+      ]
+    },
+    {
+      "id": 34,
+      "title": "第三十四關",
+      "words": [
+        {
+          "jp": "許す",
+          "hiragana": "ゆるす",
+          "zh": "原諒／允許",
+          "pos": "動詞",
+          "sentenceBlank": "母は私の失敗を＿。",
+          "sentence": "母は私の失敗を許す。",
+          "sentenceZh": "媽媽原諒／允許失敗。"
+        },
+        {
+          "jp": "風邪",
+          "hiragana": "かぜ",
+          "zh": "感冒",
+          "pos": "名詞",
+          "sentenceBlank": "＿をひいたので家で休む。",
+          "sentence": "風邪をひいたので家で休む。",
+          "sentenceZh": "因為感冒，所以在家休息。"
+        },
+        {
+          "jp": "派手",
+          "hiragana": "はで",
+          "zh": "華麗／花俏",
+          "pos": "な形容詞",
+          "sentenceBlank": "このシャツは少し＿だ。",
+          "sentence": "このシャツは少し派手だ。",
+          "sentenceZh": "這件襯衫有點花俏。"
+        },
+        {
+          "jp": "戻る",
+          "hiragana": "もどる",
+          "zh": "返回",
+          "pos": "動詞",
+          "sentenceBlank": "忘れ物を取りに家へ＿。",
+          "sentence": "忘れ物を取りに家へ戻る。",
+          "sentenceZh": "回家拿忘記的東西。"
+        },
+        {
+          "jp": "薬",
+          "hiragana": "くすり",
+          "zh": "藥",
+          "pos": "名詞",
+          "sentenceBlank": "食後に＿を飲む。",
+          "sentence": "食後に薬を飲む。",
+          "sentenceZh": "飯後吃藥。"
+        },
+        {
+          "jp": "地味",
+          "hiragana": "じみ",
+          "zh": "樸素",
+          "pos": "な形容詞",
+          "sentenceBlank": "面接には＿な服で行く。",
+          "sentence": "面接には地味な服で行く。",
+          "sentenceZh": "面試時穿樸素的衣服去。"
+        },
+        {
+          "jp": "育つ",
+          "hiragana": "そだつ",
+          "zh": "成長",
+          "pos": "動詞",
+          "sentenceBlank": "子どもはこの町で＿。",
+          "sentence": "子どもはこの町で育つ。",
+          "sentenceZh": "小孩在這個城市長大。"
+        },
+        {
+          "jp": "研究",
+          "hiragana": "けんきゅう",
+          "zh": "研究",
+          "pos": "名詞・する動詞",
+          "sentenceBlank": "大学で日本の文化を＿する。",
+          "sentence": "大学で日本の文化を研究する。",
+          "sentenceZh": "在大學研究日本文化。"
+        },
+        {
+          "jp": "けが",
+          "hiragana": "けが",
+          "zh": "受傷",
+          "pos": "名詞",
+          "sentenceBlank": "運動中に足に＿をする。",
+          "sentence": "運動中に足にけがをする。",
+          "sentenceZh": "運動時腳受傷。"
+        },
+        {
+          "jp": "ぜんぜん",
+          "hiragana": "ぜんぜん",
+          "zh": "完全不",
+          "pos": "副詞",
+          "sentenceBlank": "この問題は＿難しくない。",
+          "sentence": "この問題はぜんぜん難しくない。",
+          "sentenceZh": "這個問題完全不難。"
+        }
+      ]
+    },
+    {
+      "id": 35,
+      "title": "第三十五關",
+      "words": [
+        {
+          "jp": "助ける",
+          "hiragana": "たすける",
+          "zh": "幫助",
+          "pos": "動詞",
+          "sentenceBlank": "駅で困っている人を＿。",
+          "sentence": "駅で困っている人を助ける。",
+          "sentenceZh": "在車站幫助有困難的人。"
+        },
+        {
+          "jp": "病気",
+          "hiragana": "びょうき",
+          "zh": "疾病",
+          "pos": "名詞",
+          "sentenceBlank": "＿の時は無理をしない。",
+          "sentence": "病気の時は無理をしない。",
+          "sentenceZh": "生病時不要勉強。"
+        },
+        {
+          "jp": "自然",
+          "hiragana": "しぜん",
+          "zh": "自然",
+          "pos": "な形容詞",
+          "sentenceBlank": "この日本語はとても＿だ。",
+          "sentence": "この日本語はとても自然だ。",
+          "sentenceZh": "這句日文非常自然。"
+        },
+        {
+          "jp": "眠る",
+          "hiragana": "ねむる",
+          "zh": "睡覺／入睡",
+          "pos": "動詞",
+          "sentenceBlank": "私は毎晩11時ごろに＿。",
+          "sentence": "私は毎晩11時ごろに眠る。",
+          "sentenceZh": "我每天晚上大約11點睡覺。"
+        },
+        {
+          "jp": "原因",
+          "hiragana": "げんいん",
+          "zh": "原因",
+          "pos": "名詞",
+          "sentenceBlank": "頭痛の＿がわからない。",
+          "sentence": "頭痛の原因がわからない。",
+          "sentenceZh": "不知道頭痛的原因。"
+        },
+        {
+          "jp": "暖かい",
+          "hiragana": "あたたかい",
+          "zh": "溫暖",
+          "pos": "い形容詞",
+          "sentenceBlank": "今日は春のように＿。",
+          "sentence": "今日は春のように暖かい。",
+          "sentenceZh": "今天像春天一樣溫暖。"
+        },
+        {
+          "jp": "建てる",
+          "hiragana": "たてる",
+          "zh": "建造",
+          "pos": "動詞",
+          "sentenceBlank": "郊外に家を＿。",
+          "sentence": "郊外に家を建てる。",
+          "sentenceZh": "在郊區建造房子。"
+        },
+        {
+          "jp": "発音",
+          "hiragana": "はつおん",
+          "zh": "發音",
+          "pos": "名詞・する動詞",
+          "sentenceBlank": "何度も難しい言葉を＿する。",
+          "sentence": "何度も難しい言葉を発音する。",
+          "sentenceZh": "反覆發音難唸的詞。"
+        },
+        {
+          "jp": "安全",
+          "hiragana": "あんぜん",
+          "zh": "安全",
+          "pos": "名詞・な形容詞",
+          "sentenceBlank": "子どもの＿を守る。",
+          "sentence": "子どもの安全を守る。",
+          "sentenceZh": "保護孩子的安全。"
+        },
+        {
+          "jp": "もしも",
+          "hiragana": "もしも",
+          "zh": "萬一／如果",
+          "pos": "副詞",
+          "sentenceBlank": "＿雨なら家で勉強する。",
+          "sentence": "もしも雨なら家で勉強する。",
+          "sentenceZh": "如果下雨的話就在家讀書。"
+        }
+      ]
+    },
+    {
+      "id": 36,
+      "title": "第三十六關",
+      "words": [
+        {
+          "jp": "壊す",
+          "hiragana": "こわす",
+          "zh": "弄壞",
+          "pos": "動詞",
+          "sentenceBlank": "運ぶ時に古い椅子を＿。",
+          "sentence": "運ぶ時に古い椅子を壊す。",
+          "sentenceZh": "搬運時弄壞舊椅子。"
+        },
+        {
+          "jp": "危険",
+          "hiragana": "きけん",
+          "zh": "危險",
+          "pos": "名詞・な形容詞",
+          "sentenceBlank": "この道は夜になると＿だ。",
+          "sentence": "この道は夜になると危険だ。",
+          "sentenceZh": "這條路到了晚上很危險。"
+        },
+        {
+          "jp": "涼しい",
+          "hiragana": "すずしい",
+          "zh": "涼爽",
+          "pos": "い形容詞",
+          "sentenceBlank": "夕方の風は＿。",
+          "sentence": "夕方の風は涼しい。",
+          "sentenceZh": "傍晚的風很涼爽。"
+        },
+        {
+          "jp": "起こる",
+          "hiragana": "おこる",
+          "zh": "發生",
+          "pos": "動詞",
+          "sentenceBlank": "駅前で小さな事故が＿。",
+          "sentence": "駅前で小さな事故が起こる。",
+          "sentenceZh": "車站前發生小事故。"
+        },
+        {
+          "jp": "火事",
+          "hiragana": "かじ",
+          "zh": "火災",
+          "pos": "名詞",
+          "sentenceBlank": "近所で＿があった。",
+          "sentence": "近所で火事があった。",
+          "sentenceZh": "附近發生火災。"
+        },
+        {
+          "jp": "眠たい",
+          "hiragana": "ねむたい",
+          "zh": "想睡",
+          "pos": "い形容詞",
+          "sentenceBlank": "昼ご飯の後は少し＿。",
+          "sentence": "昼ご飯の後は少し眠たい。",
+          "sentenceZh": "午餐後有點想睡。"
+        },
+        {
+          "jp": "止める",
+          "hiragana": "とめる",
+          "zh": "停下／阻止",
+          "pos": "動詞",
+          "sentenceBlank": "店の前に車を＿。",
+          "sentence": "店の前に車を止める。",
+          "sentenceZh": "在店前停下／阻止車。"
+        },
+        {
+          "jp": "翻訳",
+          "hiragana": "ほんやく",
+          "zh": "翻譯",
+          "pos": "名詞・する動詞",
+          "sentenceBlank": "日本語から中国語に文章を＿する。",
+          "sentence": "日本語から中国語に文章を翻訳する。",
+          "sentenceZh": "從日文翻成中文翻譯文章。"
+        },
+        {
+          "jp": "地震",
+          "hiragana": "じしん",
+          "zh": "地震",
+          "pos": "名詞",
+          "sentenceBlank": "大きな＿の時は机の下に入る。",
+          "sentence": "大きな地震の時は机の下に入る。",
+          "sentenceZh": "大地震時躲到桌子下。"
+        },
+        {
+          "jp": "なるべく早く",
+          "hiragana": "なるべくはやく",
+          "zh": "盡量早",
+          "pos": "副詞",
+          "sentenceBlank": "＿家に帰る。",
+          "sentence": "なるべく早く家に帰る。",
+          "sentenceZh": "盡量早點回家。"
+        }
+      ]
+    },
+    {
+      "id": 37,
+      "title": "第三十七關",
+      "words": [
+        {
+          "jp": "進める",
+          "hiragana": "すすめる",
+          "zh": "推進／前進",
+          "pos": "動詞",
+          "sentenceBlank": "少しずつ計画を＿。",
+          "sentence": "少しずつ計画を進める。",
+          "sentenceZh": "一點一點推進／前進計畫。"
+        },
+        {
+          "jp": "台風",
+          "hiragana": "たいふう",
+          "zh": "颱風",
+          "pos": "名詞",
+          "sentenceBlank": "＿の日は外に出ない。",
+          "sentence": "台風の日は外に出ない。",
+          "sentenceZh": "颱風天不出門。"
+        },
+        {
+          "jp": "若い",
+          "hiragana": "わかい",
+          "zh": "年輕",
+          "pos": "い形容詞",
+          "sentenceBlank": "このチームには＿選手が多い。",
+          "sentence": "このチームには若い選手が多い。",
+          "sentenceZh": "這支隊伍有很多年輕選手。"
+        },
+        {
+          "jp": "間違う",
+          "hiragana": "まちがう",
+          "zh": "弄錯／錯",
+          "pos": "動詞",
+          "sentenceBlank": "急いでいると道を＿。",
+          "sentence": "急いでいると道を間違う。",
+          "sentenceZh": "趕時間時會走錯路。"
+        },
+        {
+          "jp": "天気予報",
+          "hiragana": "てんきよほう",
+          "zh": "天氣預報",
+          "pos": "名詞",
+          "sentenceBlank": "朝、＿を見て傘を持つ。",
+          "sentence": "朝、天気予報を見て傘を持つ。",
+          "sentenceZh": "早上看天氣預報後帶傘。"
+        },
+        {
+          "jp": "細長い",
+          "hiragana": "ほそながい",
+          "zh": "細長",
+          "pos": "い形容詞",
+          "sentenceBlank": "この箱は＿。",
+          "sentence": "この箱は細長い。",
+          "sentenceZh": "這個盒子是細長的。"
+        },
+        {
+          "jp": "戻す",
+          "hiragana": "もどす",
+          "zh": "放回／恢復",
+          "pos": "動詞",
+          "sentenceBlank": "読んだ後で棚に本を＿。",
+          "sentence": "読んだ後で棚に本を戻す。",
+          "sentenceZh": "讀完後放回書架放回／恢復書。"
+        },
+        {
+          "jp": "印刷",
+          "hiragana": "いんさつ",
+          "zh": "列印",
+          "pos": "名詞・する動詞",
+          "sentenceBlank": "会議の前に資料を＿する。",
+          "sentence": "会議の前に資料を印刷する。",
+          "sentenceZh": "會議前列印資料。"
+        },
+        {
+          "jp": "気温",
+          "hiragana": "きおん",
+          "zh": "氣溫",
+          "pos": "名詞",
+          "sentenceBlank": "今日は昨日より＿が高い。",
+          "sentence": "今日は昨日より気温が高い。",
+          "sentenceZh": "今天氣溫比昨天高。"
+        },
+        {
+          "jp": "しばしば",
+          "hiragana": "しばしば",
+          "zh": "時常",
+          "pos": "副詞",
+          "sentenceBlank": "この町では＿雪が降る。",
+          "sentence": "この町ではしばしば雪が降る。",
+          "sentenceZh": "這個城市時常下雪。"
+        }
+      ]
+    },
+    {
+      "id": 38,
+      "title": "第三十八關",
+      "words": [
+        {
+          "jp": "乾かす",
+          "hiragana": "かわかす",
+          "zh": "弄乾",
+          "pos": "動詞",
+          "sentenceBlank": "ドライヤーで髪を＿。",
+          "sentence": "ドライヤーで髪を乾かす。",
+          "sentenceZh": "用吹風機弄乾頭髮。"
+        },
+        {
+          "jp": "湿度",
+          "hiragana": "しつど",
+          "zh": "濕度",
+          "pos": "名詞",
+          "sentenceBlank": "夏の台湾は＿が高い。",
+          "sentence": "夏の台湾は湿度が高い。",
+          "sentenceZh": "台灣夏天濕度很高。"
+        },
+        {
+          "jp": "丸い",
+          "hiragana": "まるい",
+          "zh": "圓的",
+          "pos": "い形容詞",
+          "sentenceBlank": "テーブルの上に＿皿がある。",
+          "sentence": "テーブルの上に丸い皿がある。",
+          "sentenceZh": "桌上有圓盤子。"
+        },
+        {
+          "jp": "直る",
+          "hiragana": "なおる",
+          "zh": "修好／恢復",
+          "pos": "動詞",
+          "sentenceBlank": "壊れた自転車がやっと＿。",
+          "sentence": "壊れた自転車がやっと直る。",
+          "sentenceZh": "壞掉的腳踏車終於修好了。"
+        },
+        {
+          "jp": "道路",
+          "hiragana": "どうろ",
+          "zh": "道路",
+          "pos": "名詞",
+          "sentenceBlank": "朝の＿は車が多い。",
+          "sentence": "朝の道路は車が多い。",
+          "sentenceZh": "早上的道路車很多。"
+        },
+        {
+          "jp": "つまらない",
+          "hiragana": "つまらない",
+          "zh": "無聊的",
+          "pos": "い形容詞",
+          "sentenceBlank": "この映画は少し＿。",
+          "sentence": "この映画は少しつまらない。",
+          "sentenceZh": "這部電影有點無聊。"
+        },
+        {
+          "jp": "濡らす",
+          "hiragana": "ぬらす",
+          "zh": "弄濕",
+          "pos": "動詞",
+          "sentenceBlank": "水でタオルを＿。",
+          "sentence": "水でタオルを濡らす。",
+          "sentenceZh": "用水弄濕毛巾。"
+        },
+        {
+          "jp": "保存",
+          "hiragana": "ほぞん",
+          "zh": "保存",
+          "pos": "名詞・する動詞",
+          "sentenceBlank": "スマホに写真を＿する。",
+          "sentence": "スマホに写真を保存する。",
+          "sentenceZh": "在手機裡保存照片。"
+        },
+        {
+          "jp": "橋",
+          "hiragana": "はし",
+          "zh": "橋",
+          "pos": "名詞",
+          "sentenceBlank": "川の上に長い＿がある。",
+          "sentence": "川の上に長い橋がある。",
+          "sentenceZh": "河上有一座長橋。"
+        },
+        {
+          "jp": "一生懸命",
+          "hiragana": "いっしょうけんめい",
+          "zh": "拼命／努力",
+          "pos": "副詞",
+          "sentenceBlank": "試験のために＿勉強する。",
+          "sentence": "試験のために一生懸命勉強する。",
+          "sentenceZh": "為了考試努力讀書。"
+        }
+      ]
+    },
+    {
+      "id": 39,
+      "title": "第三十九關",
+      "words": [
+        {
+          "jp": "冷ます",
+          "hiragana": "さます",
+          "zh": "弄涼",
+          "pos": "動詞",
+          "sentenceBlank": "少しお茶を＿。",
+          "sentence": "少しお茶を冷ます。",
+          "sentenceZh": "稍微弄涼茶。"
+        },
+        {
+          "jp": "建物",
+          "hiragana": "たてもの",
+          "zh": "建築物",
+          "pos": "名詞",
+          "sentenceBlank": "駅前に高い＿がある。",
+          "sentence": "駅前に高い建物がある。",
+          "sentenceZh": "車站前有高樓。"
+        },
+        {
+          "jp": "すばらしい",
+          "hiragana": "すばらしい",
+          "zh": "很棒的",
+          "pos": "い形容詞",
+          "sentenceBlank": "今日の試合は＿。",
+          "sentence": "今日の試合はすばらしい。",
+          "sentenceZh": "今天的比賽很精彩。"
+        },
+        {
+          "jp": "込む",
+          "hiragana": "こむ",
+          "zh": "擁擠",
+          "pos": "動詞",
+          "sentenceBlank": "朝の電車はとても＿。",
+          "sentence": "朝の電車はとても込む。",
+          "sentenceZh": "早上的電車非常擁擠。"
+        },
+        {
+          "jp": "屋根",
+          "hiragana": "やね",
+          "zh": "屋頂",
+          "pos": "名詞",
+          "sentenceBlank": "雨の音が＿に当たる。",
+          "sentence": "雨の音が屋根に当たる。",
+          "sentenceZh": "雨聲打在屋頂上。"
+        },
+        {
+          "jp": "おかしい",
+          "hiragana": "おかしい",
+          "zh": "奇怪的／好笑的",
+          "pos": "い形容詞",
+          "sentenceBlank": "この説明は少し＿。",
+          "sentence": "この説明は少しおかしい。",
+          "sentenceZh": "這個說明有點奇怪。"
+        },
+        {
+          "jp": "鳴らす",
+          "hiragana": "ならす",
+          "zh": "弄響",
+          "pos": "動詞",
+          "sentenceBlank": "玄関でベルを＿。",
+          "sentence": "玄関でベルを鳴らす。",
+          "sentenceZh": "在玄關弄響鈴。"
+        },
+        {
+          "jp": "検索",
+          "hiragana": "けんさく",
+          "zh": "搜尋",
+          "pos": "名詞・する動詞",
+          "sentenceBlank": "スマホで店の名前を＿する。",
+          "sentence": "スマホで店の名前を検索する。",
+          "sentenceZh": "用手機搜尋店名。"
+        },
+        {
+          "jp": "壁",
+          "hiragana": "かべ",
+          "zh": "牆壁",
+          "pos": "名詞",
+          "sentenceBlank": "部屋の＿に写真を飾る。",
+          "sentence": "部屋の壁に写真を飾る。",
+          "sentenceZh": "在房間牆上裝飾照片。"
+        },
+        {
+          "jp": "できれば",
+          "hiragana": "できれば",
+          "zh": "可以的話",
+          "pos": "副詞",
+          "sentenceBlank": "＿明日の午前中に会いたい。",
+          "sentence": "できれば明日の午前中に会いたい。",
+          "sentenceZh": "可以的話想明天上午見面。"
+        }
+      ]
+    },
+    {
+      "id": 40,
+      "title": "第四十關",
+      "words": [
+        {
+          "jp": "畳む",
+          "hiragana": "たたむ",
+          "zh": "摺疊",
+          "pos": "動詞",
+          "sentenceBlank": "洗濯の後で服を＿。",
+          "sentence": "洗濯の後で服を畳む。",
+          "sentenceZh": "洗衣後摺疊衣服。"
+        },
+        {
+          "jp": "床",
+          "hiragana": "ゆか",
+          "zh": "地板",
+          "pos": "名詞",
+          "sentenceBlank": "朝、＿をきれいに掃除する。",
+          "sentence": "朝、床をきれいに掃除する。",
+          "sentenceZh": "早上把地板打掃乾淨。"
+        },
+        {
+          "jp": "もったいない",
+          "hiragana": "もったいない",
+          "zh": "可惜／浪費",
+          "pos": "い形容詞",
+          "sentenceBlank": "まだ使えるのに捨てるのは＿。",
+          "sentence": "まだ使えるのに捨てるのはもったいない。",
+          "sentenceZh": "明明還能用卻丟掉很可惜。"
+        },
+        {
+          "jp": "空く",
+          "hiragana": "すく",
+          "zh": "空／不擁擠",
+          "pos": "動詞",
+          "sentenceBlank": "午後になると店が少し＿。",
+          "sentence": "午後になると店が少し空く。",
+          "sentenceZh": "到了下午店裡會稍微空一點。"
+        },
+        {
+          "jp": "天井",
+          "hiragana": "てんじょう",
+          "zh": "天花板",
+          "pos": "名詞",
+          "sentenceBlank": "この部屋の＿は高い。",
+          "sentence": "この部屋の天井は高い。",
+          "sentenceZh": "這個房間的天花板很高。"
+        },
+        {
+          "jp": "ひどい",
+          "hiragana": "ひどい",
+          "zh": "嚴重／過分",
+          "pos": "い形容詞",
+          "sentenceBlank": "昨日の雨はとても＿。",
+          "sentence": "昨日の雨はとてもひどい。",
+          "sentenceZh": "昨天的雨非常大。"
+        },
+        {
+          "jp": "写す",
+          "hiragana": "うつす",
+          "zh": "抄寫／拍下",
+          "pos": "動詞",
+          "sentenceBlank": "ノートに黒板の字を＿。",
+          "sentence": "ノートに黒板の字を写す。",
+          "sentenceZh": "在筆記本抄寫／拍下黑板上的字。"
+        },
+        {
+          "jp": "整理",
+          "hiragana": "せいり",
+          "zh": "整理",
+          "pos": "名詞・する動詞",
+          "sentenceBlank": "仕事の後で机の上を＿する。",
+          "sentence": "仕事の後で机の上を整理する。",
+          "sentenceZh": "工作後整理桌上。"
+        },
+        {
+          "jp": "窓口",
+          "hiragana": "まどぐち",
+          "zh": "窗口／櫃台",
+          "pos": "名詞",
+          "sentenceBlank": "駅の＿で切符を買う。",
+          "sentence": "駅の窓口で切符を買う。",
+          "sentenceZh": "在車站窗口買票。"
+        },
+        {
+          "jp": "必ず",
+          "hiragana": "かならず",
+          "zh": "一定／必定",
+          "pos": "副詞",
+          "sentenceBlank": "出かける前に＿電気を消す。",
+          "sentence": "出かける前に必ず電気を消す。",
+          "sentenceZh": "出門前一定關燈。"
+        }
+      ]
+    }
+  ]
+}
