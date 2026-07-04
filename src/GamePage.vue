@@ -1,135 +1,236 @@
 <script setup>
-import { ref ,onMounted, computed} from 'vue';
+import { ref, onMounted, computed } from 'vue'
 import { useAppStore } from './stores/appStore'
 
-const appStore = useAppStore();
+
+const appStore = useAppStore()
 const isDev = import.meta.env.DEV
 
 
-// 2) 遊戲狀態
-let queue = ref([]);         // 佇列：目前這輪還沒「答對完成」的題
-let current = ref(null);          // 當前題目 {jp, zh}
-let choices = ref([]);            // 這題的三個選項（中文）
-let correctIndex = ref(-1);       // 正確答案在 choices 的索引
-let total = ref(0);               // 原始題數（10）
-let answeredCorrect = ref(0);     // 答對數（完成題）
-let correctCount = ref(0);
-let wrongCount = ref(0);
-let msg = ref("");
-let question = ref("—");
-let progress = ref("第 0/0 題");
-let c0 = ref("");
-let c1 = ref("");
-let c2 = ref("");
-let skipBtn = ref("跳過（當作答錯丟到最後)");
-let ButtonsDisabled = ref(false);
-let stats = ref("對：0｜錯：0");
-let queueColor = ref("msg");
-let selectedIndex = ref(null);
-let clearRecorded = ref(false);
+// 遊戲狀態
+const queue = ref([])
+const current = ref(null)
+const choices = ref([])
+const correctIndex = ref(-1)
+const total = ref(0)
 
-let isRoundComplete = ref(false);//控制上一個單字，跳過?繼續?
-let firstWrongQuestionIds = ref([]);//第一次就答對的題目
+
+const correctCount = ref(0)
+const wrongCount = ref(0)
+
+
+const msg = ref('')
+const queueColor = ref('msg')
+
+
+const question = ref('—')
+
+
+const selectedIndex = ref(null)
+const buttonsDisabled = ref(false)
+
+
+const clearRecorded = ref(false)
+const isRoundComplete = ref(false)
+
+
+const firstWrongQuestionIds = ref([])
 
 
 const props = defineProps({
-  level: Object,
-});//接收傳進來的資料
-
-const emit = defineEmits(["back","prevCard","backCard",]);
-
-const currentWord = computed(() => {
-  return current.value?.word
+  level: Object
 })
 
+
+/*
+  優先使用父元件傳來的 level。
+  沒有的話，就使用 Pinia 裡目前選取的關卡。
+*/
+const activeLevel = computed(() => {
+  return props.level || appStore.selectedLevel
+})
+
+
+const levelNumber = computed(() => {
+  return activeLevel.value?.id ?? '—'
+})
+
+
+const levelSubtitle = computed(() => {
+  return activeLevel.value?.title || activeLevel.value?.jlpt || ''
+})
+
+
+const currentWord = computed(() => {
+  return current.value?.word || null
+})
+
+
+/*
+  queue 裡的是「還沒有答對完成」的題目。
+
+
+  原始題數 - queue 長度
+  就是真正完成的題目數。
+*/
+const completedQuestionCount = computed(() => {
+  if (total.value === 0) return 0
+
+
+  return total.value - queue.value.length
+})
+
+
+const progressPercent = computed(() => {
+  if (total.value === 0) return 0
+
+
+  const percent =
+    completedQuestionCount.value /
+    total.value *
+    100
+
+
+  return Math.min(100, Math.round(percent))
+})
+
+
+const progressText = computed(() => {
+  return `${completedQuestionCount.value} / ${total.value}`
+})
+
+
 function speak(text) {
-  if(!text) return;
+  if (!text) return
 
-  speechSynthesis.cancel();
-  
-  const utterance = new SpeechSynthesisUtterance(text);
-  utterance.lang = "ja-JP";
 
-  utterance.rate = 0.6;
+  speechSynthesis.cancel()
 
-  speechSynthesis.speak(utterance);
-}//按播放後念句子
+
+  const utterance =
+    new SpeechSynthesisUtterance(text)
+
+
+  utterance.lang = 'ja-JP'
+  utterance.rate = 0.6
+
+
+  speechSynthesis.speak(utterance)
+}
+
 
 function playSound(src) {
-  const audio = new Audio(src);
-  audio.volume = 0.15;
-  audio.play();
-}//播放音效
+  const audio = new Audio(src)
+
+
+  audio.volume = 0.15
+  audio.play()
+}
+
+
+function shuffle(arr) {
+  const copiedArray = arr.slice()
+
+
+  for (
+    let i = copiedArray.length - 1;
+    i > 0;
+    i--
+  ) {
+    const j = Math.floor(
+      Math.random() * (i + 1)
+    )
+
+
+    ;[
+      copiedArray[i],
+      copiedArray[j]
+    ] = [
+      copiedArray[j],
+      copiedArray[i]
+    ]
+  }
+
+
+  return copiedArray
+}
+
+
+onMounted(() => {
+  if (appStore.gameState) {
+    restore(appStore.gameState)
+  } else {
+    restart()
+  }
+})
+
 
 function debugFinishRound() {
   if (queue.value.length === 0) return
 
+
   queue.value = []
   render()
-}//通關測試
+}
 
 
-function shuffle(arr){
-  const a = arr.slice();
-  for(let i=a.length-1;i>0;i--){
-    const j = Math.floor(Math.random()*(i+1));
-    [a[i], a[j]] = [a[j], a[i]];
-  }
-  return a;
-}//陣列洗牌用
-
-//進關卡
-onMounted(()=>{
-  if(appStore.gameState){
-    restore(appStore.gameState)//有存檔資料執行restore(props.saveState)跑讀檔函式
-  }else{
-    restart();//沒存檔資料執行restart()重頭開始
-  }
-});
-
-let goReviewCard = function(){
+function goReviewCard() {
   appStore.backCard({
-    lastWord : appStore.lastWord,
-    queue : queue.value,
-    correctCount : correctCount.value,
-    wrongCount : wrongCount.value,
-    firstWrongQuestionIds: [...firstWrongQuestionIds.value]
+    lastWord: appStore.lastWord,
+    queue: queue.value,
+    correctCount: correctCount.value,
+    wrongCount: wrongCount.value,
+    firstWrongQuestionIds: [
+      ...firstWrongQuestionIds.value
+    ]
   })
 }
 
 
-//題目生成器
-let generateQuestions = function(words){
-  let questions = []
+function generateQuestions(words) {
+  const questions = []
 
 
-  for(const w of words){
-
-
+  for (const word of words) {
     questions.push({
-      id: `${w.jlpt}-${w.levelId}-${w.jp}-jp-to-zh`,
-      type: "jp-to-zh",
-      question: w.jp,
-      answer: w.zh,
-      word: w
+      id:
+        `${word.jlpt}-` +
+        `${word.levelId}-` +
+        `${word.jp}-jp-to-zh`,
+
+
+      type: 'jp-to-zh',
+      question: word.jp,
+      answer: word.zh,
+      word
     })
 
 
     questions.push({
-      id: `${w.jlpt}-${w.levelId}-${w.jp}-zh-to-jp`,
-      type: "zh-to-jp",
-      question: w.zh,
-      answer: w.jp,
-      word: w
+      id:
+        `${word.jlpt}-` +
+        `${word.levelId}-` +
+        `${word.jp}-zh-to-jp`,
+
+
+      type: 'zh-to-jp',
+      question: word.zh,
+      answer: word.jp,
+      word
     })
 
 
     questions.push({
-      id: `${w.jlpt}-${w.levelId}-${w.jp}-fill`,
-      type: "fill",
-      question: w.sentenceBlank,
-      answer: w.jp,
-      word: w
+      id:
+        `${word.jlpt}-` +
+        `${word.levelId}-` +
+        `${word.jp}-fill`,
+
+
+      type: 'fill',
+      question: word.sentenceBlank,
+      answer: word.jp,
+      word
     })
   }
 
@@ -138,163 +239,262 @@ let generateQuestions = function(words){
 }
 
 
-function pickWrongZh(correctZh){
-      const pool = appStore.selectedLevel.words
-        .map(w => w.zh)
-        .filter(zh => zh !== correctZh);
-      const shuffled = shuffle(pool);
-      return [shuffled[0], shuffled[1]];
-    }//把正確的中文拿走，剩下的洗牌留第0個第1個
-    
-function pickWrongJp(correctJp){
-  const pool = appStore.selectedLevel.words
-    .map(w => w.jp)
-    .filter(jp => jp !== correctJp);
+function pickWrongZh(correctZh) {
+  const words = activeLevel.value?.words || []
 
-  return shuffle(pool).slice(0,2);
+
+  const pool = words
+    .map(word => word.zh)
+    .filter(zh => zh !== correctZh)
+
+
+  return shuffle(pool).slice(0, 2)
 }
 
-function recordFirstWrong(question) {//第一次答錯打題目放到firstWrongQuestionIds陣列
-  if (!firstWrongQuestionIds.value.includes(question.id)) {
-    firstWrongQuestionIds.value.push(question.id)
+
+function pickWrongJp(correctJp) {
+  const words = activeLevel.value?.words || []
+
+
+  const pool = words
+    .map(word => word.jp)
+    .filter(jp => jp !== correctJp)
+
+
+  return shuffle(pool).slice(0, 2)
+}
+
+
+function recordFirstWrong(questionItem) {
+  const alreadyRecorded =
+    firstWrongQuestionIds.value.includes(
+      questionItem.id
+    )
+
+
+  if (!alreadyRecorded) {
+    firstWrongQuestionIds.value.push(
+      questionItem.id
+    )
   }
 }
 
 
-function render(){
+function render() {
+  /*
+    queue 清空，代表全部題目都已答對完成。
+  */
   if (queue.value.length === 0) {
-  if (!clearRecorded.value) {
-    appStore.recordLevelClear(appStore.selectedLevel)//更新關卡狀態
-    clearRecorded.value = true//防止執行兩次
+    if (
+      !clearRecorded.value &&
+      activeLevel.value
+    ) {
+      appStore.recordLevelClear(
+        activeLevel.value
+      )
+
+
+      clearRecorded.value = true
+    }
+
+
+    isRoundComplete.value = true
+    buttonsDisabled.value = true
+    selectedIndex.value = null
+
+
+    current.value = null
+    choices.value = []
+
+
+    question.value = '🎉 完成一輪'
+
+
+    msg.value =
+      '這輪完成了，村莊又往前蓋了一點。'
+
+
+    queueColor.value = 'ok'
+
+
+    return
   }
 
 
-  isRoundComplete.value = true//控制上一個單字，跳過?繼續?這裡是繼續
-
-  //更新畫面
-  question.value = "🎉 完成一輪"
-  queueColor.value = "ok"
-  progress.value = `第 ${total.value}/${total.value} 題`
-  msg.value = "這輪完成了。人類記憶力勉強還能運作。"
-  ButtonsDisabled.value = true
+  isRoundComplete.value = false
+  selectedIndex.value = null
+  buttonsDisabled.value = false
 
 
-  return
-}
+  current.value = queue.value[0]
 
 
-  selectedIndex.value = null;//清除答題選項
-  ButtonsDisabled.value = false;//所有按鈕可以按
-  current.value = queue.value[0];//第一題
+  const currentQuestion = current.value
 
-  const q = current.value;//q是當前題目
 
-  if(q.type === "jp-to-zh"){//這題如果是題目日文選項中文
-    question.value = q.question;//把日文放到題目顯示
-    const wrongs = pickWrongZh(q.answer);
-    //去單字資料庫把正確中文除外後洗牌出兩個錯的中文當選項wrongs會是一個陣列內容是兩個錯的中文
-    choices.value = shuffle([q.answer, ...wrongs]);
-    //兩個錯的中文跟正確中文洗牌變成一個陣列放到choices.value
+  question.value = currentQuestion.question
 
-  }else if(q.type === "zh-to-jp"){
-    question.value = q.question;
-    const wrongs = pickWrongJp(q.answer);
-    choices.value = shuffle([q.answer, ...wrongs]);
 
-  }else if(q.type === "fill"){
-    question.value = q.question;
-    const wrongs = pickWrongJp(q.answer);
-    choices.value = shuffle([q.answer, ...wrongs]);
+  if (
+    currentQuestion.type === 'jp-to-zh'
+  ) {
+    const wrongAnswers = pickWrongZh(
+      currentQuestion.answer
+    )
+
+
+    choices.value = shuffle([
+      currentQuestion.answer,
+      ...wrongAnswers
+    ])
+  } else {
+    const wrongAnswers = pickWrongJp(
+      currentQuestion.answer
+    )
+
+
+    choices.value = shuffle([
+      currentQuestion.answer,
+      ...wrongAnswers
+    ])
   }
 
-  // 產生 3 選 1：1 正確 + 2 干擾
-  correctIndex.value = choices.value.indexOf(q.answer);//correctIndex=正確的選項會被洗到的位置
 
-  // 畫面更新
-  c0.value = "A. " + choices.value[0];
-  c1.value = "B. " + choices.value[1];
-  c2.value = "C. " + choices.value[2];
+  correctIndex.value =
+    choices.value.indexOf(
+      currentQuestion.answer
+    )
 
-  // 進度：已完成（答對移出）多少題
-  answeredCorrect.value = total.value - queue.value.length;
-  progress.value = `第 ${answeredCorrect.value+1}/${total.value} 題（剩餘 ${queue.value.length}）`;
-  stats.value = `對：${correctCount.value}｜錯：${wrongCount.value}`;
-  msg.value = "";
-  
+
+  msg.value = ''
+  queueColor.value = 'msg'
 }
 
-function pick(i){
-  if(queue.value.length === 0) return;
 
-  selectedIndex.value = i;//記錄我的答題選項
+function pick(index) {
+  if (queue.value.length === 0) return
+  if (buttonsDisabled.value) return
 
-  const isCorrect = (i === correctIndex.value);
-  if(isCorrect){
-    playSound("/sounds/correct.mp3");
 
-    const correctItem = queue.value.shift();
-    speak(correctItem.word.jp);
-    appStore.lastWord = correctItem.word;
-    correctCount.value++;
-    msg.value = "✅ 對了。下一題。";
-    queueColor.value = "ok"
-    // 小延遲讓你看到回饋
-    ButtonsDisabled.value = true;
-    setTimeout(render, 1150);
-  }else{
-  playSound("/sounds/wrong.mp3")
+  selectedIndex.value = index
+
+
+  const isCorrect =
+    index === correctIndex.value
+
+
+  if (isCorrect) {
+    playSound('/sounds/correct.mp3')
+
+
+    const correctItem =
+      queue.value.shift()
+
+
+    speak(correctItem.word.jp)
+
+
+    appStore.lastWord =
+      correctItem.word
+
+
+    correctCount.value++
+
+
+    msg.value = '✅ 答對了'
+    queueColor.value = 'ok'
+    buttonsDisabled.value = true
+
+
+    setTimeout(render, 1000)
+
+
+    return
+  }
+
+
+  playSound('/sounds/wrong.mp3')
 
 
   wrongCount.value++
 
 
-  const wrongItem = queue.value.shift()
+  const wrongItem =
+    queue.value.shift()
+
+
   recordFirstWrong(wrongItem)
 
 
-  appStore.lastWord = wrongItem.word
+  appStore.lastWord =
+    wrongItem.word
+
+
   queue.value.push(wrongItem)
 
 
-  msg.value = "❌ 錯。它去隊尾排隊，等等再來煩你。"
-  queueColor.value = "ng"
-  ButtonsDisabled.value = true
+  msg.value = '❌ 再複習一次'
+  queueColor.value = 'ng'
+  buttonsDisabled.value = true
 
 
-  setTimeout(goReviewCard, 1150)
-  }
-
-  stats.value = `對：${correctCount.value}｜錯：${wrongCount.value}`;}
-
-
-  function skip(){
-  // 跳過 = 當作答錯（丟隊尾）
-  if(queue.value.length === 0) return;
-  wrongCount.value++;
-  const item = queue.value.shift();
-  recordFirstWrong(item);
-  appStore.lastWord = item.word;
-  queue.value.push(item);
-  msg.value = "⏭️ 跳過。它去後面等你。";
-  queueColor.value = "ng"
-  ButtonsDisabled.value = true;
-  setTimeout(render, 300);
-  stats.value = `對：${correctCount.value}｜錯：${wrongCount.value}`;
+  setTimeout(goReviewCard, 1000)
 }
 
+
+function skip() {
+  if (queue.value.length === 0) return
+  if (buttonsDisabled.value) return
+
+
+  wrongCount.value++
+
+
+  const skippedItem =
+    queue.value.shift()
+
+
+  recordFirstWrong(skippedItem)
+
+
+  appStore.lastWord =
+    skippedItem.word
+
+
+  queue.value.push(skippedItem)
+
+
+  msg.value = '⏭️ 已跳過'
+  queueColor.value = 'ng'
+  buttonsDisabled.value = true
+
+
+  setTimeout(render, 300)
+}
+
+
 function goResultPage() {
-  const record = appStore.getLevelRecord(appStore.selectedLevel)
+  if (!activeLevel.value) return
 
 
-  const firstCorrectCount = total.value - firstWrongQuestionIds.value.length
+  const record =
+    appStore.getLevelRecord(
+      activeLevel.value
+    )
+
+
+  const firstCorrectCount =
+    total.value -
+    firstWrongQuestionIds.value.length
 
 
   appStore.setGameResult({
-    level: appStore.selectedLevel,
+    level: activeLevel.value,
     totalQuestions: total.value,
     firstCorrectCount,
     clearCount: record.clearCount,
-    nextAvailableAt: record.nextAvailableAt,
+    nextAvailableAt:
+      record.nextAvailableAt,
     completed: record.completed
   })
 
@@ -303,611 +503,1250 @@ function goResultPage() {
 }
 
 
-let restart=function(){
-  if(!appStore.selectedLevel)return
+function restart() {
+  if (!activeLevel.value) return
 
 
-  queue.value = generateQuestions(appStore.selectedLevel.words)
-  total.value = appStore.selectedLevel.words.length * 3
+  queue.value = generateQuestions(
+    activeLevel.value.words
+  )
 
 
-  clearRecorded.value = false//讓記錄過關次數的涵式是可以執行的狀態
-  isRoundComplete.value = false//ui按鈕顯示跳過跟上一個單字
-  firstWrongQuestionIds.value = []//錯題記錄清空
+  total.value =
+    activeLevel.value.words.length * 3
+
+
+  appStore.lastWord = null
+
+
+  clearRecorded.value = false
+  isRoundComplete.value = false
+
+
+  firstWrongQuestionIds.value = []
 
 
   correctCount.value = 0
   wrongCount.value = 0
-  msg.value = ""//提示詞清空
-  queueColor.value = "msg"//修改css屬性
-  ButtonsDisabled.value = false//解鎖按鈕
+
+
+  msg.value = ''
+  queueColor.value = 'msg'
+
+
+  selectedIndex.value = null
+  buttonsDisabled.value = false
 
 
   render()
 }
 
 
-let restore = function(saveState){
-  queue.value = saveState.queue
-  total.value = appStore.selectedLevel.words.length * 3
-  correctCount.value = saveState.correctCount
-  wrongCount.value = saveState.wrongCount
-  firstWrongQuestionIds.value = saveState.firstWrongQuestionIds || []
-  appStore.lastWord = saveState.lastWord
+function restore(saveState) {
+  if (!activeLevel.value) return
 
 
-  isRoundComplete.value = false
+  queue.value =
+    saveState.queue || []
+
+
+  total.value =
+    activeLevel.value.words.length * 3
+
+
+  correctCount.value =
+    saveState.correctCount || 0
+
+
+  wrongCount.value =
+    saveState.wrongCount || 0
+
+
+  firstWrongQuestionIds.value =
+    saveState.firstWrongQuestionIds || []
+
+
+  appStore.lastWord =
+    saveState.lastWord || null
+
+
   clearRecorded.value = false
-  ButtonsDisabled.value = false
+  isRoundComplete.value = false
+  buttonsDisabled.value = false
 
 
   render()
 }
-
-;
 </script>
+
 
 <template>
   <div class="game-page">
-    <!-- 頂部 -->
     <header class="game-header">
-      <button class="header-icon" @click="appStore.backMenu" :disabled="isRoundComplete" >×</button>
+      <button
+        class="header-icon"
+        :disabled="isRoundComplete"
+        @click="appStore.backMenu"
+      >
+        ×
+      </button>
+
 
       <div class="header-title">
-        <div class="level-title">地塊 61</div>
-        <div class="level-subtitle">Lv.3</div>
+        <div class="level-title">
+          地塊 {{ levelNumber }}
+        </div>
+
+
+        <div class="level-subtitle">
+          {{ levelSubtitle }}
+        </div>
       </div>
 
-      <button class="header-icon music-icon">♫</button>
+
+      <button class="header-icon music-icon">
+        ♫
+      </button>
     </header>
 
-    <!-- 進度條 -->
+
     <div class="progress-row">
       <div class="progress-track">
-        <div class="progress-fill"></div>
+        <div
+          class="progress-fill"
+          :style="{
+            width: progressPercent + '%'
+          }"
+        ></div>
       </div>
-      <span class="progress-text">{{ progress }}</span>
+
+
+      <span class="progress-text">
+        {{ progressText }}
+      </span>
     </div>
 
-    <!-- 題目卡 -->
+
     <main class="quiz-card">
       <div class="card-top">
         <button
           class="bookmark-btn"
-          :class="{ active: currentWord && appStore.isFavorite(currentWord) }"
+          :class="{
+            active:
+              currentWord &&
+              appStore.isFavorite(
+                currentWord
+              )
+          }"
           :disabled="!currentWord"
-          @click="appStore.toggleFavorite(currentWord)"
-          >
-          {{ currentWord && appStore.isFavorite(currentWord) ? '♥' : '♡' }}
+          @click="
+            currentWord &&
+            appStore.toggleFavorite(
+              currentWord
+            )
+          "
+        >
+          {{
+            currentWord &&
+            appStore.isFavorite(
+              currentWord
+            )
+              ? '♥'
+              : '♡'
+          }}
         </button>
 
-        <button class="sound-btn" @click="speak(question)">🔊</button>
+
+        <button
+          class="sound-btn"
+          :disabled="
+            !currentWord ||
+            isRoundComplete
+          "
+          @click="speak(question)"
+        >
+          🔊
+        </button>
       </div>
+
 
       <div class="question-area">
-        <div class="question-text"
-        :class="{sentence:current && current.type === 'fill'}"
-        >{{ question }}</div>
-        <div class="question-type">請選擇最適合的答案</div>
+        <div
+          class="question-text"
+          :class="{
+            sentence:
+              current &&
+              current.type === 'fill',
+
+
+            complete:
+              isRoundComplete
+          }"
+        >
+          {{ question }}
+        </div>
+
+
+        <div
+          v-if="!isRoundComplete"
+          class="question-type"
+        >
+          請選擇最適合的答案
+        </div>
       </div>
 
-      <div class="divider-row">
-        <span></span>
-        <p>三選一測驗</p>
-        <span></span>
-      </div>
 
-      <div class="options">
-        <button
-          :disabled="ButtonsDisabled"
-          class="choice"
-          :class="{
-            correct: selectedIndex !== null && correctIndex === 0,
-            wrong: selectedIndex === 0 && correctIndex !== 0
-          }"
-          @click="pick(0)"
+      <template v-if="!isRoundComplete">
+        <div class="divider-row">
+          <span></span>
+          <p>三選一測驗</p>
+          <span></span>
+        </div>
+
+
+        <div class="options">
+          <button
+            v-for="(
+              choice,
+              index
+            ) in choices"
+            :key="
+              choice + '-' + index
+            "
+            class="choice"
+            :disabled="
+              buttonsDisabled
+            "
+            :class="{
+              correct:
+                selectedIndex !== null &&
+                correctIndex === index,
+
+
+              wrong:
+                selectedIndex === index &&
+                correctIndex !== index
+            }"
+            @click="pick(index)"
+          >
+            {{ choice }}
+          </button>
+        </div>
+      </template>
+
+
+      <div class="message-slot">
+        <div
+          v-if="msg"
+          :class="[
+            'message',
+            queueColor
+          ]"
         >
-          {{ c0.replace('A. ', '') }}
-        </button>
-
-        <button
-          :disabled="ButtonsDisabled"
-          class="choice"
-          :class="{
-            correct: selectedIndex !== null && correctIndex === 1,
-            wrong: selectedIndex === 1 && correctIndex !== 1
-          }"
-          @click="pick(1)"
-        >
-          {{ c1.replace('B. ', '') }}
-        </button>
-
-        <button
-          :disabled="ButtonsDisabled"
-          class="choice"
-          :class="{
-            correct: selectedIndex !== null && correctIndex === 2,
-            wrong: selectedIndex === 2 && correctIndex !== 2
-          }"
-          @click="pick(2)"
-        >
-          {{ c2.replace('C. ', '') }}
-        </button>
-      </div>
-
-      <div :class="['message', queueColor]">
-        {{ msg || '答錯會回到單字卡複習，這就是知識的復仇。' }}
+          {{ msg }}
+        </div>
       </div>
     </main>
 
-    <!-- 狸貓提示區，先用 emoji 當佔位 -->
+
     <section class="mascot-area">
-      <div class="tanuki">🦝</div>
+      <div class="tanuki">
+        🦝
+      </div>
+
+
       <div class="talk-bubble">
-        {{ appStore.lastWord ? '上一個：' + appStore.lastWord.jp : '這題我先放著～' }}
-      </div>
-      <div class="stone-light">🏮</div>
-    </section>
-
-    <!-- 底部狀態卡 -->
-    <section class="bottom-status">
-      <div class="status-item">
-        <div class="status-icon">🌳</div>
-        <div>
-          <span>村莊等級</span>
-          <strong>Lv.3</strong>
-        </div>
+        {{
+          appStore.lastWord
+            ? '上一個：' +
+              appStore.lastWord.jp
+            : '這題我先放著～'
+        }}
       </div>
 
-      <div class="status-item">
-        <div class="status-icon">🪙</div>
-        <div>
-          <span>答題狀態</span>
-          <strong>{{ stats }}</strong>
-        </div>
-      </div>
 
-      <div class="status-item">
-        <div class="status-icon">🏠</div>
-        <div>
-          <span>小屋進度</span>
-          <strong>45%</strong>
-        </div>
+      <div class="stone-light">
+        🏮
       </div>
     </section>
 
-    <!-- 底部操作 -->
+
     <footer class="game-footer">
       <button
-        class="footer-btn"
+        v-if="!isRoundComplete"
+        class="footer-btn previous-btn"
+        :disabled="
+          queue.length === 0 ||
+          !appStore.lastWord
+        "
         @click="goReviewCard"
-        v-if="!isRoundComplete"
-        :disabled="queue.length === 0 || !appStore.lastWord"
-        >
-        {{ !appStore.lastWord ? '上一個單字' : '上一個｜' + appStore.lastWord.jp }}
+      >
+        {{
+          !appStore.lastWord
+            ? '上一個單字'
+            : '上一個｜' +
+              appStore.lastWord.jp
+        }}
       </button>
 
+
       <button
-        class="footer-btn"
-        :disabled="ButtonsDisabled"
         v-if="!isRoundComplete"
+        class="footer-btn skip-btn"
+        :disabled="buttonsDisabled"
         @click="skip"
-        >
-        {{ skipBtn }}
+      >
+        跳過
       </button>
 
+
       <button
-        class="continue-btn"
         v-if="isRoundComplete"
+        class="continue-btn"
         @click="goResultPage"
-        >
-        繼續
+      >
+        查看結果
       </button>
 
 
       <button
-        v-if="isDev && !isRoundComplete"
+        v-if="
+          isDev &&
+          !isRoundComplete
+        "
         class="footer-btn debug-btn"
         @click="debugFinishRound"
-        >
+      >
         測試通關
       </button>
-
-
     </footer>
   </div>
 </template>
+
+
 <style scoped>
 .game-page {
   position: relative;
+
+
   width: 100%;
   height: 100%;
+
+
   overflow: hidden;
-  font-family: Arial, "Noto Sans TC", sans-serif;
-  background:
-    radial-gradient(circle at 10% 10%, rgba(190, 170, 120, 0.16), transparent 26%),
-    radial-gradient(circle at 95% 70%, rgba(250, 170, 185, 0.2), transparent 24%),
-    linear-gradient(180deg, #fffdf8 0%, #fbfaf6 58%, #f6efe4 100%);
-  padding: 18px 18px 18px;
   box-sizing: border-box;
+
+
+  display: flex;
+  flex-direction: column;
+
+
+  padding:
+    16px
+    18px
+    14px;
+
+
+  font-family:
+    Arial,
+    "Noto Sans TC",
+    sans-serif;
+
+
+  background:
+    radial-gradient(
+      circle at 10% 10%,
+      rgba(190, 170, 120, 0.16),
+      transparent 26%
+    ),
+    radial-gradient(
+      circle at 95% 70%,
+      rgba(250, 170, 185, 0.2),
+      transparent 24%
+    ),
+    linear-gradient(
+      180deg,
+      #fffdf8 0%,
+      #fbfaf6 58%,
+      #f6efe4 100%
+    );
 }
 
-/* 淡淡鳥居 */
+
 .game-page::before {
   content: "⛩";
+
+
   position: absolute;
   left: 18px;
-  top: 72px;
-  font-size: 58px;
-  opacity: 0.13;
+  top: 68px;
+
+
+  font-size: 56px;
+  opacity: 0.11;
+
+
+  pointer-events: none;
 }
 
-/* 右側竹葉感 */
+
 .game-page::after {
   content: "🎋";
+
+
   position: absolute;
   right: 8px;
-  top: 78px;
-  font-size: 54px;
-  opacity: 0.18;
+  top: 76px;
+
+
+  font-size: 52px;
+  opacity: 0.16;
+
+
+  pointer-events: none;
 }
 
+
 /* 頂部 */
+
+
 .game-header {
   position: relative;
   z-index: 2;
-  height: 72px;
+
+
+  height: 56px;
+  flex-shrink: 0;
+
+
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
 }
 
+
 .header-icon {
-  width: 42px;
-  height: 42px;
+  width: 40px;
+  height: 40px;
+
+
+  padding: 0;
+
+
   border: none;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.78);
+
+
+  background:
+    rgba(255, 255, 255, 0.82);
+
+
   color: #555;
-  font-size: 30px;
+  font-size: 28px;
   line-height: 1;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+
+
+  box-shadow:
+    0 4px 16px
+    rgba(0, 0, 0, 0.08);
+
+
   cursor: pointer;
 }
 
+
+.header-icon:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+
 .music-icon {
-  font-size: 30px;
+  font-size: 25px;
   color: #666;
 }
 
+
 .header-title {
   text-align: center;
-  color: #333;
 }
+
 
 .level-title {
-  font-size: 24px;
+  margin-top: 2px;
+
+
+  color: #342d28;
+
+
+  font-size: 22px;
+  font-weight: 700;
   letter-spacing: 2px;
-  margin-top: 3px;
 }
+
 
 .level-subtitle {
-  font-size: 14px;
-  color: #888;
-  margin-top: 2px;
+  max-width: 210px;
+
+
+  margin-top: 3px;
+
+
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+
+
+  color: #928981;
+  font-size: 12px;
 }
 
-/* 進度 */
+
+/* 進度條 */
+
+
 .progress-row {
   position: relative;
   z-index: 2;
+
+
+  flex-shrink: 0;
+
+
   display: flex;
   align-items: center;
   gap: 10px;
-  margin: 0 18px 16px;
+
+
+  margin:
+    3px
+    8px
+    12px;
 }
+
 
 .progress-track {
   flex: 1;
-  height: 8px;
-  border-radius: 999px;
-  background: rgba(220, 220, 215, 0.8);
+
+
+  height: 9px;
+
+
   overflow: hidden;
+
+
+  border-radius: 999px;
+
+
+  background:
+    rgba(220, 218, 211, 0.9);
 }
+
 
 .progress-fill {
-  width: 42%;
+  width: 0;
   height: 100%;
-  border-radius: 999px;
-  background: #f2c84b;
+
+
+  border-radius: inherit;
+
+
+  background:
+    linear-gradient(
+      90deg,
+      #e8b936,
+      #f4d36c
+    );
+
+
+  transition:
+    width
+    0.3s
+    ease;
 }
+
 
 .progress-text {
-  min-width: 44px;
-  font-size: 13px;
-  color: #b69b38;
+  min-width: 48px;
+
+
+  color: #a98c2c;
+
+
+  text-align: right;
+
+
+  font-size: 12px;
+  font-weight: 700;
 }
 
-/* 主卡片 */
+
+/* 題目卡 */
+
+
 .quiz-card {
   position: relative;
   z-index: 2;
-  height: 410px;
-  background: rgba(255, 255, 255, 0.82);
-  border: 1px solid rgba(220, 220, 220, 0.88);
-  border-radius: 26px;
-  box-shadow: 0 10px 32px rgba(0, 0, 0, 0.08);
-  padding: 18px 18px 20px;
+
+
+  /*
+    重點在這裡。
+
+
+    不再使用 flex: 1 把整個剩餘高度吃光。
+    根據手機高度控制在合理範圍。
+  */
+  height:
+    clamp(
+      390px,
+      52vh,
+      445px
+    );
+
+
+  flex-shrink: 0;
+
+
   box-sizing: border-box;
+
+
+  padding:
+    17px
+    18px
+    14px;
+
+
+  border:
+    1px solid
+    rgba(220, 220, 220, 0.88);
+
+
+  border-radius: 26px;
+
+
+  background:
+    rgba(255, 255, 255, 0.86);
+
+
+  box-shadow:
+    0 10px 32px
+    rgba(0, 0, 0, 0.08);
 }
+
 
 .card-top {
-  height: 34px;
+  height: 38px;
+
+
   display: flex;
-  justify-content: space-between;
   align-items: center;
+  justify-content: space-between;
 }
 
+
 .bookmark-btn {
-  width: 34px;
-  height: 34px;
+  width: 38px;
+  height: 38px;
+
+
+  padding: 0;
+
+
   border: none;
+  border-radius: 50%;
+
+
   background: transparent;
+
+
   color: #888;
-  font-size: 28px;
+  font-size: 29px;
+  line-height: 1;
+
+
   cursor: pointer;
 }
+
+
+.bookmark-btn.active {
+  background: #ffe8ec;
+  color: #e85d75;
+}
+
+
+.bookmark-btn:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
 
 .sound-btn {
   width: 42px;
   height: 42px;
+
+
+  padding: 0;
+
+
   border: none;
   border-radius: 50%;
-  background: rgba(238, 238, 238, 0.92);
+
+
+  background:
+    rgba(238, 238, 238, 0.94);
+
+
   color: #777;
+
+
   font-size: 18px;
+
+
   cursor: pointer;
 }
 
-/* 題目區 */
-.question-area {
-  text-align: center;
-  margin: 30px 0 20px;
+
+.sound-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
 }
+
+
+/* 題目 */
+
+
+.question-area {
+  margin:
+    20px
+    0
+    14px;
+
+
+  text-align: center;
+}
+
 
 .question-text {
-  font-size: 38px;
-  font-weight: 500;
+  min-height: 52px;
+
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+
   color: #3d352f;
-  line-height: 1.25;
-  min-height: 48px;
+
+
+  font-size: 36px;
+  font-weight: 500;
+  line-height: 1.3;
 }
+
 
 .question-text.sentence {
+  min-height: 64px;
+
+
+  padding: 0 4px;
+
+
   font-size: 18px;
-  font-weight: 500;
-  color: #3d352f;
-  line-height: 1.25;
-  min-height: 48px;
+  line-height: 1.55;
 }
 
-.question-type {
-  margin-top: 10px;
-  font-size: 15px;
-  color: #888;
+
+.question-text.complete {
+  min-height: 110px;
+
+
+  font-size: 28px;
+  font-weight: 700;
 }
+
+
+.question-type {
+  margin-top: 8px;
+
+
+  color: #8d857d;
+
+
+  font-size: 14px;
+}
+
 
 .divider-row {
   display: flex;
   align-items: center;
   gap: 12px;
-  margin: 16px 0 14px;
+
+
+  margin:
+    13px
+    0
+    13px;
 }
+
 
 .divider-row span {
   flex: 1;
+
+
   height: 1px;
+
+
   background: #e0ded8;
 }
 
+
 .divider-row p {
   margin: 0;
-  font-size: 13px;
+
+
   color: #8a8178;
+
+
+  font-size: 12px;
 }
 
+
 /* 選項 */
+
+
 .options {
   display: grid;
-  gap: 12px;
+  gap: 13px;
 }
+
 
 .choice {
   width: 100%;
-  height: 52px;
-  border-radius: 14px;
-  border: 1px solid #e1e1e1;
-  background: rgba(255, 255, 255, 0.92);
-  color: #222;
+  min-height: 58px;
+
+
+  box-sizing: border-box;
+
+
+  padding:
+    10px
+    14px;
+
+
+  border:
+    1px solid
+    #dedbd6;
+
+
+  border-radius: 16px;
+
+
+  background:
+    rgba(255, 255, 255, 0.96);
+
+
+  color: #29231f;
+
+
   font-size: 20px;
+  line-height: 1.3;
   text-align: center;
+
+
+  box-shadow:
+    0 4px 11px
+    rgba(0, 0, 0, 0.045);
+
+
   cursor: pointer;
-  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.04);
 }
+
 
 .choice:hover {
-  background: #f8f8f8;
+  background: #faf8f4;
 }
 
+
 .choice:disabled {
-  opacity: 0.8;
+  opacity: 0.85;
   cursor: not-allowed;
 }
 
-/* 答題回饋 */
+
 .choice.correct {
-  background: #e8f6f7;
   border-color: #55aaa7;
+
+
+  background: #e8f6f7;
+
+
   color: #0d80a6;
+
+
   font-weight: 700;
 }
+
 
 .choice.wrong {
-  background: #f7e8e8;
   border-color: #aa5555;
+
+
+  background: #f7e8e8;
+
+
   color: #a60d0d;
+
+
   font-weight: 700;
 }
 
-.message {
+
+/* 答題訊息 */
+
+
+.message-slot {
   min-height: 24px;
-  margin-top: 14px;
+
+
+  margin-top: 10px;
+}
+
+
+.message {
   text-align: center;
+
+
   font-size: 13px;
+  font-weight: 600;
+  line-height: 1.4;
+
+
   color: #777;
 }
 
+
 .message.ok {
-  color: #0a7a0a;
+  color: #14815d;
 }
+
 
 .message.ng {
-  color: #b00020;
+  color: #b43c47;
 }
 
-/* 狸貓提示 */
+
+/* 狸貓 */
+
+
 .mascot-area {
   position: relative;
   z-index: 3;
-  height: 92px;
-  margin-top: -4px;
+
+
+  height: 78px;
+  flex-shrink: 0;
+
+
+  margin-top: 3px;
 }
+
 
 .tanuki {
   position: absolute;
-  left: 4px;
+
+
+  left: 5px;
   bottom: 0;
-  font-size: 58px;
+
+
+  font-size: 55px;
   line-height: 1;
 }
 
+
 .talk-bubble {
   position: absolute;
-  left: 82px;
-  bottom: 22px;
+
+
+  left: 73px;
+  bottom: 19px;
+
+
   max-width: 190px;
-  background: rgba(255, 255, 255, 0.88);
-  border-radius: 999px;
-  padding: 11px 16px;
-  color: #5f5650;
-  font-size: 14px;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
-  white-space: nowrap;
+
+
+  box-sizing: border-box;
+
+
   overflow: hidden;
+
+
+  padding:
+    10px
+    14px;
+
+
+  border-radius: 999px;
+
+
+  background:
+    rgba(255, 255, 255, 0.92);
+
+
+  box-shadow:
+    0 4px 15px
+    rgba(0, 0, 0, 0.075);
+
+
+  color: #5f5650;
+
+
+  font-size: 13px;
+
+
+  white-space: nowrap;
   text-overflow: ellipsis;
 }
 
+
 .stone-light {
   position: absolute;
-  right: 16px;
-  bottom: 8px;
-  font-size: 48px;
-  opacity: 0.9;
+
+
+  right: 13px;
+  bottom: 5px;
+
+
+  font-size: 44px;
+
+
+  opacity: 0.88;
 }
 
-/* 底部狀態 */
-.bottom-status {
-  position: relative;
-  z-index: 4;
-  height: 68px;
-  margin-top: -4px;
-  background: rgba(255, 255, 255, 0.92);
-  border-radius: 24px;
-  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.12);
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  align-items: center;
-  padding: 0 12px;
-  box-sizing: border-box;
-}
-
-.status-item {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 7px;
-}
-
-.status-icon {
-  font-size: 24px;
-}
-
-.status-item span {
-  display: block;
-  color: #777;
-  font-size: 11px;
-}
-
-.status-item strong {
-  display: block;
-  color: #3d352f;
-  font-size: 14px;
-  line-height: 1.2;
-}
 
 /* 底部操作 */
+
+
 .game-footer {
-  position: absolute;
+  position: relative;
   z-index: 5;
-  left: 18px;
-  right: 18px;
-  bottom: 14px;
+
+
+  min-height: 46px;
+  flex-shrink: 0;
+
+
   display: flex;
-  gap: 10px;
+  gap: 9px;
+
+
+  margin-top: auto;
 }
 
-.footer-btn {
-  flex: 1;
-  height: 44px;
+
+.footer-btn,
+.continue-btn {
+  height: 46px;
+  min-width: 0;
+
+
+  padding:
+    0
+    13px;
+
+
   border: none;
   border-radius: 999px;
-  background: rgba(205, 226, 155, 0.96);
+
+
   color: #fff;
+
+
   font-size: 13px;
-  font-weight: 600;
+  font-weight: 700;
+
+
+  box-shadow:
+    0 5px 16px
+    rgba(0, 0, 0, 0.09);
+
+
   cursor: pointer;
-  box-shadow: 0 5px 16px rgba(0, 0, 0, 0.08);
 }
 
+
+.previous-btn {
+  flex: 1;
+
+
+  overflow: hidden;
+
+
+  background: #aeca72;
+
+
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+
+.skip-btn {
+  flex:
+    0
+    0
+    90px;
+
+
+  background: #d7b36b;
+}
+
+
 .footer-btn:disabled {
-  opacity: 0.5;
+  opacity: 0.46;
   cursor: not-allowed;
 }
 
-.bookmark-btn.active {
-  background: #ffe8ec;
-  color: #e85d75;
-  border-radius: 50%;
-}
-
-.debug-btn {
-  background: #bbb;
-  color: #fff;
-}
 
 .continue-btn {
   flex: 1;
-  height: 44px;
-  border: none;
-  border-radius: 999px;
-  background: #68d0d8;
-  color: #fff;
+
+
+  background: #68c9d2;
+
+
   font-size: 15px;
-  font-weight: 700;
-  cursor: pointer;
-  box-shadow: 0 5px 16px rgba(0, 0, 0, 0.08);
 }
 
 
+.debug-btn {
+  flex:
+    0
+    0
+    82px;
 
+
+  padding: 0 8px;
+
+
+  background: #aaa;
+
+
+  font-size: 11px;
+}
+
+
+/* 比較矮的手機 */
+
+
+@media (max-height: 720px) {
+  .game-page {
+    padding-top: 12px;
+  }
+
+
+  .game-header {
+    height: 51px;
+  }
+
+
+  .progress-row {
+    margin-bottom: 9px;
+  }
+
+
+  .quiz-card {
+    height: 372px;
+
+
+    padding:
+      14px
+      16px
+      11px;
+  }
+
+
+  .question-area {
+    margin:
+      14px
+      0
+      10px;
+  }
+
+
+  .question-text {
+    font-size: 31px;
+  }
+
+
+  .question-text.sentence {
+    font-size: 16px;
+  }
+
+
+  .divider-row {
+    margin:
+      9px
+      0
+      10px;
+  }
+
+
+  .options {
+    gap: 9px;
+  }
+
+
+  .choice {
+    min-height: 49px;
+
+
+    padding:
+      7px
+      11px;
+
+
+    font-size: 18px;
+  }
+
+
+  .message-slot {
+    margin-top: 7px;
+  }
+
+
+  .mascot-area {
+    height: 66px;
+  }
+
+
+  .tanuki {
+    font-size: 48px;
+  }
+
+
+  .talk-bubble {
+    left: 64px;
+    bottom: 14px;
+
+
+    padding:
+      8px
+      12px;
+
+
+    font-size: 12px;
+  }
+
+
+  .stone-light {
+    font-size: 38px;
+  }
+
+
+  .footer-btn,
+  .continue-btn {
+    height: 42px;
+  }
+}
 </style>
+

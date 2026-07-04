@@ -12,6 +12,17 @@ const props = defineProps({
   }
 })
 
+const selectedWordIndex = ref(null)
+
+
+function toggleWordDetail(index) {
+  if (selectedWordIndex.value === index) {
+    selectedWordIndex.value = null
+  } else {
+    selectedWordIndex.value = index
+  }
+}
+
 const emit = defineEmits(['close', 'start'])
 
 const now = ref(Date.now())//第一次近來先抓區一次目前時間
@@ -26,6 +37,23 @@ onMounted(() => {//每分鐘更新最新時間
 onUnmounted(() => {//關閉後停止更新時間
   clearInterval(timerId)
 })
+
+const showWordList = ref(false)
+
+const levelWords = computed(() => {
+  return props.level.words.map(word => {
+    return {
+      ...word,
+      jlpt: props.level.jlpt,
+      levelId: props.level.id,
+      levelTitle: props.level.title
+    }
+  })
+})
+
+function toggleWordList() {
+  showWordList.value = !showWordList.value
+}
 
 const record = computed(() => {//拿關卡記錄
   return appStore.getLevelRecord(props.level)
@@ -116,25 +144,86 @@ function formatRemainingTime(ms) {//ms是剩餘冷卻時間的參數，涵式跑
       </div>
 
       <div class="panel-actions">
-        <button class="word-list-btn">
-            ☰ 本關單字列表
+        <button
+          class="word-list-btn"
+          @click="toggleWordList"
+          >
+          {{ showWordList ? '收起單字列表' : '☰ 本關單字列表' }}
         </button>
 
         <button
-            class="start-btn"
-            :disabled="!canPlay"
-            @click="emit('start')"
+          class="start-btn"
+          :disabled="!canPlay"
+          @click="emit('start')"
+          >
+          {{ canPlay ? '開始學習' : '冷卻中' }}
+        </button>
+      </div>
+
+      <section
+        v-if="showWordList"
+        class="level-word-list"
+        >
+        <article
+          v-for="(word, index) in levelWords"
+          :key="word.levelId + '-' + word.jp"
+          class="level-word-row"
+          >
+          <div class="level-word-main">
+            <div class="level-word-top">
+              <strong class="level-word-jp">
+                {{ word.jp }}
+              </strong>
+              <span class="level-word-hiragana">
+                {{ word.hiragana }}
+              </span>
+            </div>
+            <div class="level-word-meta">
+              <span class="level-word-pos">
+                {{ word.pos }}
+              </span>
+              <span class="level-word-zh">
+                {{ word.zh }}
+              </span>
+            </div>
+            <div
+              v-if="selectedWordIndex === index"
+              class="level-word-detail"
+              >
+              <p class="detail-sentence">
+                {{ word.sentence }}
+              </p>
+              <p class="detail-sentence-zh">
+                {{ word.sentenceZh }}
+              </p>
+            </div>
+          </div>
+
+          <div class="level-word-actions">
+            <button
+              class="mini-heart-btn"
+              :class="{ active: appStore.isFavorite(word) }"
+              @click.stop="appStore.toggleFavorite(word)"
             >
-            {{ canPlay ? '開始學習' : '冷卻中' }}
-        </button>
-        </div>
+              {{ appStore.isFavorite(word) ? '♥' : '♡' }}
+            </button>
 
-        <div v-if="isDev" class="debug-box">
+
+            <button
+              class="mini-detail-btn"
+              @click.stop="toggleWordDetail(index)"
+            >
+              {{ selectedWordIndex === index ? '收起' : '查看' }}
+            </button>
+          </div>
+        </article>
+      </section>
+
+      <div v-if="isDev" class="debug-box">
         <button @click="appStore.debugAdvanceCooldown(level, 1)">
-            冷卻快轉 1 小時
+          冷卻快轉 1 小時
         </button>
-        </div>
-
+      </div>
     </section>
   </div>
 </template>
@@ -284,5 +373,138 @@ function formatRemainingTime(ms) {//ms是剩餘冷卻時間的參數，涵式跑
   color: #666;
   font-size: 12px;
   cursor: pointer;
+}
+
+.level-word-list {
+  margin-top: 14px;
+  max-height: 260px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.level-word-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 10px;
+  align-items: center;
+  background: #fff;
+  border: 1px solid #e6e0d8;
+  border-radius: 14px;
+  padding: 10px 12px;
+  margin-bottom: 8px;
+}
+
+.level-word-main {
+  min-width: 0;
+}
+
+.level-word-top {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 5px;
+}
+
+.level-word-jp {
+  font-size: 18px;
+  color: #2d9fb0;
+  line-height: 1.2;
+}
+
+.level-word-hiragana {
+  font-size: 12px;
+  color: #8a8178;
+}
+
+.level-word-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.level-word-pos {
+  font-size: 11px;
+  color: #776f67;
+  background: #f2eee8;
+  border-radius: 999px;
+  padding: 3px 8px;
+  flex-shrink: 0;
+}
+
+.level-word-zh {
+  font-size: 14px;
+  color: #3d352f;
+  line-height: 1.35;
+  word-break: keep-all;
+}
+
+.level-word-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.mini-heart-btn {
+  width: 30px;
+  height: 30px;
+  border: none;
+  border-radius: 50%;
+  background: #f2eee8;
+  color: #aaa;
+  font-size: 18px;
+  cursor: pointer;
+  line-height: 1;
+}
+
+.mini-heart-btn.active {
+  background: #ffe8ec;
+  color: #e85d75;
+}
+
+.mini-detail-btn {
+  border: none;
+  border-radius: 999px;
+  background: #2d9fb0;
+  color: #fff;
+  padding: 6px 10px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.level-word-list::-webkit-scrollbar {
+  width: 4px;
+}
+
+.level-word-list::-webkit-scrollbar-thumb {
+  background: rgba(120, 100, 80, 0.25);
+  border-radius: 999px;
+}
+
+.level-word-list::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.level-word-detail {
+  margin-top: 8px;
+  padding: 9px 10px;
+  border-radius: 12px;
+  background: #fbfaf6;
+  border: 1px solid #eee5da;
+}
+
+.detail-sentence {
+  margin: 0 0 5px;
+  font-size: 13px;
+  color: #3d352f;
+  line-height: 1.45;
+}
+
+.detail-sentence-zh {
+  margin: 0;
+  font-size: 12px;
+  color: #8a8178;
+  line-height: 1.45;
 }
 </style>

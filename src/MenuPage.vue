@@ -4,12 +4,53 @@ import { useAppStore } from './stores/appStore'
 import VillagePanel from './VillagePanel.vue'//村莊
 import SettingsPanel from './SettingsPanel.vue'
 import LevelInfoPanel from './LevelInfoPanel.vue'
+import RecordPanel from './RecordPanel.vue'
 const appStore = useAppStore()
 const showLevelInfoPanel = ref(false)
 const infoLevel = ref(null)
+const showRecordPanel = ref(false)
 
 const showVillagePanel = ref(false)//村莊選取頁面開關
 const showSettingsPanel = ref(false)
+
+const villageStats = computed(() => {//抓取總破關數等資料
+  const levels = appStore.levels
+  const totalLevels = levels.length
+  const maxClearCount = totalLevels * 7
+
+
+  let startedCount = 0
+  let completedCount = 0
+  let totalClearCount = 0
+
+
+  for (const level of levels) {
+    const record = appStore.getLevelRecord(level)
+    const clearCount = Math.min(record.clearCount, 7)
+
+
+    if (clearCount >= 1) {
+      startedCount++
+    }
+
+
+    if (clearCount >= 7) {
+      completedCount++
+    }
+
+
+    totalClearCount += clearCount
+  }
+
+
+  return {
+    totalLevels,
+    startedCount,
+    completedCount,
+    totalClearCount,
+    maxClearCount
+  }
+})
 
 const levelIcons = [
   '', // 0 次：空地
@@ -22,7 +63,12 @@ const levelIcons = [
   '🏰'  // 7 次：完成
 ]
 
-function getLevelIcon(level) {
+function openRecordPanel() {
+  showRecordPanel.value = true
+  playSound("/sounds/button.mp3")
+}
+
+function getLevelIcon(level) {//看過關地幾次對應顯示的圖案
   const record = appStore.getLevelRecord(level)
   const clearCount = Math.min(record.clearCount, 7)
 
@@ -30,13 +76,13 @@ function getLevelIcon(level) {
   return levelIcons[clearCount]
 }
 
-function isLevelCompleted(level) {
+function isLevelCompleted(level) {//過完7次回傳true
   const record = appStore.getLevelRecord(level)
   return record.completed
 }
 
 
-function getLevelClearText(level) {
+function getLevelClearText(level) {//顯示過關幾次
   const record = appStore.getLevelRecord(level)
   return `${record.clearCount} / 7`
 }
@@ -57,28 +103,28 @@ function startSelectedLevel() {
   closeLevelInfo()//關閉關卡資訊面板
 }
 
-function playSound(src) {
+function playSound(src) {//播放音效
   const audio = new Audio(src);
   audio.volume = 0.2;
   audio.play();
-}//播放音效
+}
 
-function showVillagePanelButtun(){
+function showVillagePanelButtun(){//卡起村莊選擇面板
   showVillagePanel.value = true;
   playSound("/sounds/button.mp3");
 }
 
-function showSettingsPanelButtun(){
+function showSettingsPanelButtun(){//開啟設定面板
   showSettingsPanel.value = true;
   playSound("/sounds/button.mp3");
 }
 
-function wordList(){
+function wordList(){//開啟字庫
   playSound("/sounds/button.mp3");
   appStore.page = "wordList"
 }
 
-function getLevelClearCount(level) {
+function getLevelClearCount(level) {//抓過關次數
   const record = appStore.getLevelRecord(level)
   return Math.min(record.clearCount, 7)
 }
@@ -96,18 +142,24 @@ function getLevelClearCount(level) {
 
     <section class="status-card">
       <div class="status-item">
-        <span>村莊等級</span>
-        <strong>Lv.3</strong>
+        <span>拓荒地塊</span>
+        <strong>
+          {{ villageStats.startedCount }}/{{ villageStats.totalLevels }}
+        </strong>
       </div>
 
       <div class="status-item">
-        <span>今日成就</span>
-        <strong>12/20</strong>
+        <span>完成建造</span>
+        <strong>
+          {{ villageStats.completedCount }}/{{ villageStats.totalLevels }}
+        </strong>
       </div>
 
       <div class="status-item">
-        <span>小屋進度</span>
-        <strong>45%</strong>
+        <span>建造進度</span>
+        <strong>
+          {{ villageStats.totalClearCount }}/{{ villageStats.maxClearCount }}
+        </strong>
       </div>
     </section>
 
@@ -115,7 +167,7 @@ function getLevelClearCount(level) {
       <div class="map-title">
         <div class="house-icon">🏰</div>
         <h2>選擇地塊</h2>
-        <p>選擇一塊地，開始學習單字吧！</p>
+        <p>建設你的村莊，開始學習單字吧！</p>
       </div>
 
       <div class="tile-grid">
@@ -152,7 +204,7 @@ function getLevelClearCount(level) {
 
     <div class="tanuki-talk">
       <div class="tanuki">🦝</div>
-      <div class="bubble">選擇一塊地塊開始吧!</div>
+      <div class="bubble">選擇一塊地塊開始拓荒吧!</div>
     </div>
 
     <nav class="bottom-nav">
@@ -166,9 +218,9 @@ function getLevelClearCount(level) {
         <span>字庫</span>
       </button>
 
-      <button>
-        <span class="nav-icon">♡</span>
-        <span>收藏</span>
+      <button @click = "openRecordPanel">
+        <span class="nav-icon">📊</span>
+        <span>記錄</span>
       </button>
 
       <button  @click="showSettingsPanelButtun()">
@@ -180,6 +232,10 @@ function getLevelClearCount(level) {
     <VillagePanel
       v-if="showVillagePanel"
       @close="showVillagePanel = false"
+    />
+    <RecordPanel
+      v-if="showRecordPanel"
+      @close="showRecordPanel = false"
     />
     <SettingsPanel
       v-if="showSettingsPanel"
