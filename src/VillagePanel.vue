@@ -1,5 +1,6 @@
-<script setup>
+<script setup lang="ts">
 import { useAppStore } from './stores/appStore'
+import type { Jlpt } from './types/app'
 
 
 const appStore = useAppStore()
@@ -8,7 +9,7 @@ const appStore = useAppStore()
 const emit = defineEmits(['close'])
 
 
-async function selectVillage(jlpt) {//選擇村莊等級資料
+async function selectVillage(jlpt:Jlpt):Promise<void> {//選擇村莊等級資料
   await appStore.changeJlpt(jlpt)
   emit('close')//關掉這個頁面返回主選單
 }
